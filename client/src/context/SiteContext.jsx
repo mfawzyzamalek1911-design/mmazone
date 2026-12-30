@@ -9,11 +9,11 @@ const defaultSettings = {
   taglineEn: 'Technology & Business Solutions',
   taglineAr: 'حلول التكنولوجيا والأعمال',
   seoTitleEn: 'MMA Zone — Technology & Business Solutions',
-  seoTitleAr: 'نيكسورا — حلول التكنولوجيا والأعمال',
+  seoTitleAr: 'MMA Zone — حلول التكنولوجيا والأعمال',
   seoDescriptionEn:
     'MMA Zone delivers custom software development and professional accounting services for modern businesses.',
   seoDescriptionAr:
-    'تقدم نيكسورا خدمات تطوير البرمجيات والمحاسبة الاحترافية لدعم الشركات الحديثة.',
+    'تقدم MMA Zone خدمات تطوير البرمجيات والمحاسبة الاحترافية لدعم الشركات الحديثة.',
 };
 
 export function SiteProvider({ children }) {

@@ -104,7 +104,7 @@ const services = [
     descriptionEn:
       'Off-the-shelf tools force companies to adapt their operations to rigid templates. MMA Zone builds custom business systems that unify sales, purchasing, invoicing, HR, approvals, and executive reporting into one cohesive, dependable platform.',
     descriptionAr:
-      'تجبر البرامج الجاهزة الشركات أحياناً على تغيير طريقة عملها لتناسب قوالب جامدة. تبني نيكسورا أنظمة أعمال مخصصة توحد المبيعات والمشتريات والفوترة والموافقات والتقارير التنفيذية في منصة واحدة متماسكة.',
+      'تجبر البرامج الجاهزة الشركات أحياناً على تغيير طريقة عملها لتناسب قوالب جامدة. تبني MMA Zone أنظمة أعمال مخصصة توحد المبيعات والمشتريات والفوترة والموافقات والتقارير التنفيذية في منصة واحدة متماسكة.',
     featuresEn: [
       'Process mapping matched to your workflows',
       'Multi-branch and multi-role permissions',
@@ -367,7 +367,7 @@ const services = [
     descriptionEn:
       'Because MMA Zone combines software engineering and financial expertise, we help businesses build disciplined financial workflows—supporting budgeting, cost structure clarity, operational KPIs, and smooth alignment between accounting teams and digital systems.',
     descriptionAr:
-      'لأن نيكسورا تجمع بين الخبرة البرمجية والمحاسبية، نساعد الشركات على بناء بيئة مالية منضبطة تدعم إعداد الموازنات، وضبط هيكل التكاليف، وتحديد مؤشرات الأداء التشغيلية، وتحقيق التكامل السلس بين الفريق المالي والأنظمة الرقمية.',
+      'لأن MMA Zone تجمع بين الخبرة البرمجية والمحاسبية، نساعد الشركات على بناء بيئة مالية منضبطة تدعم إعداد الموازنات، وضبط هيكل التكاليف، وتحديد مؤشرات الأداء التشغيلية، وتحقيق التكامل السلس بين الفريق المالي والأنظمة الرقمية.',
     featuresEn: [
       'Operational budgeting and cost review',
       'Profitability and margin analysis',
@@ -409,7 +409,7 @@ const contentBlocks = [
     valueEn:
       'MMA Zone partners with ambitious organizations to build reliable software systems, structured dashboards, and disciplined accounting workflows under one roof.',
     valueAr:
-      'تتعاون نيكسورا مع الشركات الطموحة لبناء أنظمة برمجية موثوقة ولوحات تحكم منظمة ودورة محاسبية دقيقة تحت سقف واحد.',
+      'تتعاون MMA Zone مع الشركات الطموحة لبناء أنظمة برمجية موثوقة ولوحات تحكم منظمة ودورة محاسبية دقيقة تحت سقف واحد.',
   },
   {
     key: 'about.mission',
@@ -436,7 +436,7 @@ const contentBlocks = [
     valueEn:
       'MMA Zone brings together software engineering and professional accounting because modern companies rarely need one without the other. From custom web platforms and business systems to electronic invoicing, tax readiness, and financial reporting, we deliver practical foundations that help teams work clearly and grow sustainably.',
     valueAr:
-      'تجمع نيكسورا بين هندسة البرمجيات والمحاسبة الاحترافية لأن الشركات الحديثة تحتاج إليهما معاً. بدءاً من منصات الويب وأنظمة الأعمال المخصصة وحتى الفاتورة الإلكترونية والجاهزية الضريبية والتقارير المالية، نبني أسساً عملية تساعد الفرق على العمل بوضوح ونمو مستدام.',
+      'تجمع MMA Zone بين هندسة البرمجيات والمحاسبة الاحترافية لأن الشركات الحديثة تحتاج إليهما معاً. بدءاً من منصات الويب وأنظمة الأعمال المخصصة وحتى الفاتورة الإلكترونية والجاهزية الضريبية والتقارير المالية، نبني أسساً عملية تساعد الفرق على العمل بوضوح ونمو مستدام.',
   },
   {
     key: 'cta.title',
@@ -452,7 +452,7 @@ const contentBlocks = [
     valueEn:
       'Share your requirements with the MMA Zone team. We will review your goals and respond with a clear, structured next step.',
     valueAr:
-      'شارك متطلباتك مع فريق نيكسورا، وسنقوم بمراجعة أهدافك والتواصل معك بخطوة عملية واضحة ومنظمة.',
+      'شارك متطلباتك مع فريق MMA Zone، وسنقوم بمراجعة أهدافك والتواصل معك بخطوة عملية واضحة ومنظمة.',
   },
 ];
 
@@ -500,11 +500,11 @@ async function main() {
       taglineEn: 'Technology & Business Solutions',
       taglineAr: 'حلول التكنولوجيا والأعمال',
       seoTitleEn: 'MMA Zone — Technology & Business Solutions',
-      seoTitleAr: 'نيكسورا — حلول التكنولوجيا والأعمال',
+      seoTitleAr: 'MMA Zone — حلول التكنولوجيا والأعمال',
       seoDescriptionEn:
         'MMA Zone provides custom software development, web and desktop applications, admin dashboards, electronic invoicing, tax services, bookkeeping, and financial reporting.',
       seoDescriptionAr:
-        'تقدم نيكسورا تطوير البرمجيات، وتطبيقات الويب وسطح المكتب، ولوحات التحكم، والفاتورة الإلكترونية، والخدمات الضريبية، وإمساك الدفاتر، والتقارير المالية.',
+        'تقدم MMA Zone تطوير البرمجيات، وتطبيقات الويب وسطح المكتب، ولوحات التحكم، والفاتورة الإلكترونية، والخدمات الضريبية، وإمساك الدفاتر، والتقارير المالية.',
     },
   });
   console.log('Ensured default site settings.');

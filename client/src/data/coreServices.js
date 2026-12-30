@@ -108,7 +108,7 @@ export const coreServicesCatalog = [
     descriptionEn:
       'Off-the-shelf tools force companies to adapt their operations to rigid templates. MMA Zone builds custom business systems that unify sales, purchasing, invoicing, HR, approvals, and executive reporting into one cohesive, dependable platform.',
     descriptionAr:
-      'تجبر البرامج الجاهزة الشركات أحياناً على تغيير طريقة عملها لتناسب قوالب جامدة. تبني نيكسورا أنظمة أعمال مخصصة توحد المبيعات والمشتريات والفوترة والموافقات والتقارير التنفيذية في منصة واحدة متماسكة.',
+      'تجبر البرامج الجاهزة الشركات أحياناً على تغيير طريقة عملها لتناسب قوالب جامدة. تبني MMA Zone أنظمة أعمال مخصصة توحد المبيعات والمشتريات والفوترة والموافقات والتقارير التنفيذية في منصة واحدة متماسكة.',
     featuresEn: [
       'Process mapping matched to your workflows',
       'Multi-branch and multi-role permissions',
@@ -387,7 +387,7 @@ export const coreServicesCatalog = [
     descriptionEn:
       'Because MMA Zone combines software engineering and financial expertise, we help businesses build disciplined financial workflows—supporting budgeting, cost structure clarity, operational KPIs, and smooth alignment between accounting teams and digital systems.',
     descriptionAr:
-      'لأن نيكسورا تجمع بين الخبرة البرمجية والمحاسبية، نساعد الشركات على بناء بيئة مالية منضبطة تدعم إعداد الموازنات، وضبط هيكل التكاليف، وتحديد مؤشرات الأداء التشغيلية، وتحقيق التكامل السلس بين الفريق المالي والأنظمة الرقمية.',
+      'لأن MMA Zone تجمع بين الخبرة البرمجية والمحاسبية، نساعد الشركات على بناء بيئة مالية منضبطة تدعم إعداد الموازنات، وضبط هيكل التكاليف، وتحديد مؤشرات الأداء التشغيلية، وتحقيق التكامل السلس بين الفريق المالي والأنظمة الرقمية.',
     featuresEn: [
       'Operational budgeting and cost review',
       'Profitability and margin analysis',
