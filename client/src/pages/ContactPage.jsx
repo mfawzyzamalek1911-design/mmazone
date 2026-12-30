@@ -117,7 +117,7 @@ export function ContactPage() {
           /* storage unavailable: the account still exists, they can log in */
         }
       }
-      setReqSuccess({ ...res.request, routedTo: res.routedTo || null });
+      setReqSuccess({ ...res.request, routedTo: res.routedTo || null, clientToken: res.clientToken || null, client: res.client || null });
       setReqForm({
         customerName: '',
         phone: '',
