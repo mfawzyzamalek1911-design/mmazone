@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import bcrypt from 'bcryptjs';
 import { prisma } from '../lib/prisma.js';
 import { uploadImage } from '../lib/upload.js';
 import {
@@ -171,6 +172,65 @@ router.delete('/projects/:id', async (req, res, next) => {
 });
 
 // Service Requests management
+
+// ---------------------------------------------------------------- clients ---
+// Client accounts are separate from admin users. The owner can see them and set
+// a new password to read out over the phone, since no mail goes to clients.
+function readablePassword() {
+  const alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
+  const pick = (n) =>
+    Array.from({ length: n }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join('');
+  return `${pick(4)}-${pick(4)}`;
+}
+
+router.get('/clients', async (_req, res, next) => {
+  try {
+    const clients = await prisma.client.findMany({
+      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        phone: true,
+        createdAt: true,
+        _count: { select: { requests: true } },
+      },
+    });
+    res.json({
+      clients: clients.map((c) => ({
+        id: c.id,
+        name: c.name,
+        email: c.email,
+        phone: c.phone,
+        createdAt: c.createdAt,
+        requestCount: c._count.requests,
+      })),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/clients/:id/password', async (req, res, next) => {
+  try {
+    const client = await prisma.client.findUnique({ where: { id: req.params.id } });
+    if (!client) return res.status(404).json({ error: 'Client not found.' });
+    const supplied = typeof req.body?.password === 'string' ? req.body.password.trim() : '';
+    if (supplied && supplied.length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+    }
+    const password = supplied || readablePassword();
+    const passwordHash = await bcrypt.hash(password, 10);
+    await prisma.client.update({ where: { id: client.id }, data: { passwordHash } });
+    // The plain password is returned once, for the owner to pass on. It is never stored.
+    res.json({ client: { id: client.id, email: client.email, name: client.name }, password });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ------------------------------------------------------------- end clients --
+
 router.get('/requests', async (req, res, next) => {
   try {
     const { status } = req.query;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
+import { CLIENT_SESSION_EVENT } from '../hooks/useClientSession';
 
 const TOKEN_KEY = 'mmazone_client_token';
 
@@ -62,6 +63,7 @@ export function AccountPage() {
       }
       setToken(res.token);
       setPassword('');
+      window.dispatchEvent(new Event(CLIENT_SESSION_EVENT));
     } catch (err) {
       setError(err.status === 401 ? c.badCredentials : c.loginFailed);
     } finally {
@@ -78,6 +80,7 @@ export function AccountPage() {
     setToken('');
     setClient(null);
     setRequests([]);
+    window.dispatchEvent(new Event(CLIENT_SESSION_EVENT));
   }
 
   const statusLabel = (s) => (c.statuses && c.statuses[s]) || s;

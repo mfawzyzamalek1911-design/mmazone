@@ -48,6 +48,7 @@ export function AdminLayout() {
     { to: '/admin/services', icon: Briefcase, label: t.admin.services },
     { to: '/admin/projects', icon: FolderKanban, label: t.admin.projects },
     { to: '/admin/requests', icon: Inbox, label: t.admin.requests },
+    { to: '/admin/clients', icon: Users, label: t.admin.clientsNav },
     { to: '/admin/messages', icon: Mail, label: t.admin.messages },
     { to: '/admin/team', icon: Users, label: t.admin.team },
     { to: '/admin/testimonials', icon: MessageSquareQuote, label: t.admin.testimonials },

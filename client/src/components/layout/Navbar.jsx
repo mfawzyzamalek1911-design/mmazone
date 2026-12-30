@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Globe, Menu, X } from 'lucide-react';
+import { Globe, Menu, UserRound, X } from 'lucide-react';
 import { MmaZoneLogo } from '../ui/MmaZoneLogo';
 import { useLanguage } from '../../context/LanguageContext';
+import { useClientSession } from '../../hooks/useClientSession';
 
 export function Navbar() {
+  const clientSignedIn = useClientSession();
   const { t, toggleLang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -76,6 +78,14 @@ export function Navbar() {
           </button>
 
           <Link
+            to="/account"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 text-xs font-medium text-[#94A3B8] transition-colors hover:text-white focus-ring xl:text-sm"
+          >
+            <UserRound className="h-4 w-4 shrink-0" />
+            <span>{clientSignedIn ? t.nav.account : t.nav.clientLogin}</span>
+          </Link>
+
+          <Link
             to="/contact?tab=request"
             className="aurora-btn-primary inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold focus-ring xl:px-4 xl:py-2.5 xl:text-sm"
           >
@@ -133,6 +143,13 @@ export function Navbar() {
                 </NavLink>
               ))}
               <div className="mt-4 flex flex-col gap-2.5 border-t border-white/10 pt-4">
+                <Link
+                  to="/account"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 px-5 py-2.5 text-sm font-medium text-[#CBD5E1]"
+                >
+                  <UserRound className="h-4 w-4" />
+                  {clientSignedIn ? t.nav.account : t.nav.clientLogin}
+                </Link>
                 <Link
                   to="/contact?tab=request"
                   className="aurora-btn-primary inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold"

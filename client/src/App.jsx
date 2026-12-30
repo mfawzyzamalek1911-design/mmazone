@@ -24,6 +24,7 @@ import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
 import { AdminServicesPage } from './pages/admin/AdminServicesPage';
 import { AdminProjectsPage } from './pages/admin/AdminProjectsPage';
 import { AdminRequestsPage } from './pages/admin/AdminRequestsPage';
+import { AdminClientsPage } from './pages/admin/AdminClientsPage';
 import { AdminMessagesPage } from './pages/admin/AdminMessagesPage';
 import { AdminTeamPage } from './pages/admin/AdminTeamPage';
 import { AdminTestimonialsPage } from './pages/admin/AdminTestimonialsPage';
@@ -59,6 +60,7 @@ export default function App() {
                   <Route path="services" element={<AdminServicesPage />} />
                   <Route path="projects" element={<AdminProjectsPage />} />
                   <Route path="requests" element={<AdminRequestsPage />} />
+                  <Route path="clients" element={<AdminClientsPage />} />
                   <Route path="messages" element={<AdminMessagesPage />} />
                   <Route path="team" element={<AdminTeamPage />} />
                   <Route path="testimonials" element={<AdminTestimonialsPage />} />

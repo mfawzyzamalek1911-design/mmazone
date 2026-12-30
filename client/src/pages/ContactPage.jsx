@@ -113,6 +113,7 @@ export function ContactPage() {
       if (res.clientToken) {
         try {
           localStorage.setItem('mmazone_client_token', res.clientToken);
+          window.dispatchEvent(new Event('mmazone-client-session'));
         } catch {
           /* storage unavailable: the account still exists, they can log in */
         }
