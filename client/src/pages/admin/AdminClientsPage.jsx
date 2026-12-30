@@ -11,6 +11,7 @@ export function AdminClientsPage() {
   const [error, setError] = useState('');
   const [issued, setIssued] = useState(null);
   const [busy, setBusy] = useState('');
+  const [confirming, setConfirming] = useState('');
 
   async function load() {
     setLoading(true);
@@ -30,7 +31,7 @@ export function AdminClientsPage() {
   }, []);
 
   async function resetPassword(client) {
-    if (!window.confirm(c.confirmReset.replace('{name}', client.name || client.email))) return;
+    setConfirming('');
     setBusy(client.id);
     setError('');
     try {
@@ -92,14 +93,34 @@ export function AdminClientsPage() {
                   <td className="px-5 py-4 text-xs text-[#CBD5E1]" dir="ltr">{cl.phone || '—'}</td>
                   <td className="px-5 py-4 text-xs text-[#94A3B8]">{cl.requestCount}</td>
                   <td className="px-5 py-4 text-end">
-                    <button
-                      type="button"
-                      disabled={busy === cl.id}
-                      onClick={() => resetPassword(cl)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#CBD5E1] hover:border-[#06B6D4]/50 hover:text-white disabled:opacity-50"
-                    >
-                      <KeyRound className="h-3.5 w-3.5" /> {c.reset}
-                    </button>
+                    {confirming === cl.id ? (
+                      <span className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={busy === cl.id}
+                          onClick={() => resetPassword(cl)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#06B6D4]/50 bg-[#06B6D4]/15 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+                        >
+                          <KeyRound className="h-3.5 w-3.5" /> {c.confirmYes}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirming('')}
+                          className="rounded-lg border border-white/10 px-2.5 py-1.5 text-xs font-semibold text-[#94A3B8] hover:text-white"
+                        >
+                          {t.common.cancel}
+                        </button>
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={busy === cl.id}
+                        onClick={() => setConfirming(cl.id)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#CBD5E1] hover:border-[#06B6D4]/50 hover:text-white disabled:opacity-50"
+                      >
+                        <KeyRound className="h-3.5 w-3.5" /> {c.reset}
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))
