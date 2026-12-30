@@ -207,7 +207,19 @@ router.post('/service-requests', formLimiter, async (req, res, next) => {
     }
 
     const category = service?.category || null;
-    const notified = await notifyServiceRequest({ request, service, category });
+    const notified = await notifyServiceRequest({
+      request: {
+        ...request,
+        customerName: data.customerName,
+        phone: data.phone,
+        email: data.email,
+        description: data.description,
+        budget: data.budget,
+        preferredMethod: data.preferredMethod,
+      },
+      service,
+      category,
+    });
 
     res.status(201).json({
       message: 'Your service request has been submitted successfully.',
