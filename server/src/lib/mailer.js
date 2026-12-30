@@ -22,15 +22,24 @@ function normalizeWhatsAppNumber(raw) {
   return digits;
 }
 
-export function whatsAppTargets() {
-  return String(process.env.WHATSAPP_ACCOUNTING || '')
+// These numbers are published on the site's contact page, so they are safe
+// defaults. Environment variables override them when set.
+const WHATSAPP_DEFAULTS = {
+  SOFTWARE: '201004995155',
+  ACCOUNTING: '201065471234,201095604095',
+};
+
+export function whatsAppTargets(category = 'ACCOUNTING') {
+  const envKey = category === 'SOFTWARE' ? 'WHATSAPP_SOFTWARE' : 'WHATSAPP_ACCOUNTING';
+  const raw = process.env[envKey] || WHATSAPP_DEFAULTS[category] || '';
+  return String(raw)
     .split(',')
     .map((n) => normalizeWhatsAppNumber(n))
     .filter(Boolean);
 }
 
-export function buildWhatsAppLinks({ request, service }) {
-  const targets = whatsAppTargets();
+export function buildWhatsAppLinks({ request, service, category = 'ACCOUNTING' }) {
+  const targets = whatsAppTargets(category);
   if (targets.length === 0) return [];
   const text = [
     'MMA Zone — طلب خدمة محاسبية جديد',
@@ -102,7 +111,7 @@ function buildBody({ request, service, category }) {
 
 export async function notifyServiceRequest({ request, service, category }) {
   if (category === 'ACCOUNTING') {
-    const links = buildWhatsAppLinks({ request, service });
+    const links = buildWhatsAppLinks({ request, service, category });
     if (links.length === 0) {
       console.warn(`[notify] request ${request.id}: WHATSAPP_ACCOUNTING is empty, stored only`);
       return { channel: 'whatsapp', delivered: false, reason: 'no_recipient_configured', to: [], whatsappLinks: [] };
@@ -128,13 +137,13 @@ export async function notifyServiceRequest({ request, service, category }) {
 
   if (mode !== 'live') {
     console.log(`[mail:log] would send request ${request.id} to ${recipients.join(', ')} (${envKey})\n${text}`);
-    return { channel: 'email', delivered: false, reason: 'log_mode', to: recipients, whatsappLinks: [] };
+    return { channel: 'email', delivered: false, reason: 'log_mode', to: recipients, whatsappLinks: buildWhatsAppLinks({ request, service, category }) };
   }
 
   const tx = getTransporter();
   if (!tx) {
     console.warn(`[mail] request ${request.id}: MAIL_MODE=live but SMTP is not configured`);
-    return { channel: 'email', delivered: false, reason: 'smtp_not_configured', to: recipients, whatsappLinks: [] };
+    return { channel: 'email', delivered: false, reason: 'smtp_not_configured', to: recipients, whatsappLinks: buildWhatsAppLinks({ request, service, category }) };
   }
 
   try {
@@ -146,7 +155,7 @@ export async function notifyServiceRequest({ request, service, category }) {
       text,
     });
     console.log(`[mail] request ${request.id} delivered to ${recipients.join(', ')}`);
-    return { channel: 'email', delivered: true, to: recipients, whatsappLinks: [] };
+    return { channel: 'email', delivered: true, to: recipients, whatsappLinks: buildWhatsAppLinks({ request, service, category }) };
   } catch (err) {
     console.error(`[mail] request ${request.id} failed: ${err.message}`);
     return { channel: 'email', delivered: false, reason: 'send_failed', to: recipients, whatsappLinks: [] };

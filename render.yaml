@@ -31,3 +31,5 @@ services:
         sync: false
       - key: WHATSAPP_ACCOUNTING
         value: "201065471234,201095604095"
+      - key: WHATSAPP_SOFTWARE
+        value: "201004995155"
