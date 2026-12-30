@@ -255,6 +255,8 @@ export const translations = {
         successDesc: 'Thank you. Your request has been saved and our team will contact you using your preferred method.',
         referenceLabel: 'Reference ID',
         submitAnother: 'Submit another request',
+        whatsappHint: 'Send the same request to the accounting team on WhatsApp:',
+        whatsappButton: 'Send on WhatsApp',
       },
       messageForm: {
         title: 'Send a General Message',
@@ -570,6 +572,8 @@ export const translations = {
         successDesc: 'شكراً لك. تم حفظ طلبك وسيتواصل معك فريقنا عبر وسيلة التواصل التي اخترتها.',
         referenceLabel: 'رقم المرجع',
         submitAnother: 'إرسال طلب آخر',
+        whatsappHint: 'أرسل نفس الطلب لفريق المحاسبة على واتساب:',
+        whatsappButton: 'أرسل على واتساب',
       },
       messageForm: {
         title: 'إرسال رسالة عامة',

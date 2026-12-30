@@ -30,4 +30,4 @@ services:
       - key: MAIL_TO_SOFTWARE
         sync: false
       - key: WHATSAPP_ACCOUNTING
-        sync: false
+        value: "201065471234,201095604095"
