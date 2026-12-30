@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Lock, Mail, MapPin, Phone } from 'lucide-react';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { MmaZoneLogo } from '../ui/MmaZoneLogo';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSite } from '../../context/SiteContext';
@@ -10,6 +11,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   const softwarePreview = services.filter((s) => s.category === 'SOFTWARE').slice(0, 4);
+  const footerContacts = Array.isArray(settings?.contacts) ? settings.contacts : [];
   const accountingPreview = services.filter((s) => s.category === 'ACCOUNTING').slice(0, 4);
   const address = lang === 'ar' ? settings?.addressAr : settings?.addressEn;
 
@@ -90,14 +92,42 @@ export function Footer() {
                     </a>
                   </li>
                 )}
-                {settings?.phone && (
+                {footerContacts.length > 0 ? (
+                  <li className="flex items-start gap-2.5">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />
+                    <ul className="space-y-2">
+                      {footerContacts.map((c) => {
+                        const digits = String(c.phone || '').replace(/[^0-9]/g, '');
+                        const who = lang === 'ar' ? c.nameAr : c.nameEn;
+                        return (
+                          <li key={digits} className="leading-relaxed">
+                            <span className="block text-xs text-[#94A3B8]">{who}</span>
+                            <a href={`tel:+${digits}`} dir="ltr" className="transition-colors hover:text-white">
+                              +{digits}
+                            </a>
+                            <a
+                              href={`https://wa.me/${digits}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`WhatsApp ${who}`}
+                              title={`WhatsApp ${who}`}
+                              className="ms-2 inline-flex h-5 w-5 translate-y-0.5 items-center justify-center rounded text-[#22D3EE] transition-colors hover:text-[#67E8F9]"
+                            >
+                              <WhatsAppIcon className="h-3.5 w-3.5" />
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                ) : settings?.phone ? (
                   <li className="flex items-start gap-2.5">
                     <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />
                     <a href={`tel:${settings.phone}`} dir="ltr" className="transition-colors hover:text-white">
                       {settings.phone}
                     </a>
                   </li>
-                )}
+                ) : null}
                 {address && (
                   <li className="flex items-start gap-2.5">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />

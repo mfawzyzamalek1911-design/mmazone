@@ -11,6 +11,7 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import { apiRequest } from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
 import { useSite } from '../context/SiteContext';
@@ -579,9 +580,11 @@ export function ContactPage() {
                                   href={`https://wa.me/${digits}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="ms-2 text-xs text-[#22D3EE] hover:underline"
+                                  aria-label={`WhatsApp ${lang === 'ar' ? c.nameAr : c.nameEn}`}
+                                  title={`WhatsApp ${lang === 'ar' ? c.nameAr : c.nameEn}`}
+                                  className="ms-2 inline-flex h-6 w-6 items-center justify-center rounded-md text-[#22D3EE] transition-colors hover:bg-[#22D3EE]/10 hover:text-[#67E8F9]"
                                 >
-                                  WhatsApp
+                                  <WhatsAppIcon className="h-4 w-4" />
                                 </a>
                               </li>
                             );
