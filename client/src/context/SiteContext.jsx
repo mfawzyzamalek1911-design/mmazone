@@ -45,7 +45,13 @@ export function SiteProvider({ children }) {
         apiRequest('/api/public/site'),
         apiRequest('/api/public/services'),
       ]);
-      if (siteRes?.settings) setSettings((prev) => ({ ...prev, ...siteRes.settings }));
+      if (siteRes?.settings) {
+        // Keep local defaults for any field the API leaves null/empty.
+        const incoming = Object.fromEntries(
+          Object.entries(siteRes.settings).filter(([, v]) => v !== null && v !== undefined && v !== '')
+        );
+        setSettings((prev) => ({ ...prev, ...incoming }));
+      }
       if (siteRes?.content) setContent(siteRes.content);
       if (siteRes?.stats) setStats(siteRes.stats);
       if (Array.isArray(servicesRes?.services) && servicesRes.services.length > 0) {
