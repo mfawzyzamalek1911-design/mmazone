@@ -164,6 +164,7 @@ export function ContactPage() {
   const accountingServices = services.filter((s) => s.category === 'ACCOUNTING');
   const address = lang === 'ar' ? settings?.addressAr : settings?.addressEn;
   const workingHours = lang === 'ar' ? settings?.workingHoursAr : settings?.workingHoursEn;
+  const contacts = Array.isArray(settings?.contacts) ? settings.contacts : [];
 
   return (
     <>
@@ -576,7 +577,39 @@ export function ContactPage() {
                     </div>
                   )}
 
-                  {settings?.phone && (
+                  {contacts.length > 0 ? (
+                    <div className="flex items-start gap-3.5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#06B6D4]/15 text-[#22D3EE]">
+                        <Phone className="h-5 w-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-[#94A3B8]">{t.contactPage.phoneLabel}</p>
+                        <ul className="mt-1.5 space-y-2">
+                          {contacts.map((c) => {
+                            const digits = String(c.phone || '').replace(/[^0-9]/g, '');
+                            return (
+                              <li key={digits} className="text-sm leading-relaxed">
+                                <span className="font-semibold text-white">{lang === 'ar' ? c.nameAr : c.nameEn}</span>
+                                <span className="text-[#94A3B8]"> · {lang === 'ar' ? c.roleAr : c.roleEn}</span>
+                                <br />
+                                <a href={`tel:+${digits}`} dir="ltr" className="font-semibold text-[#67E8F9] hover:underline">
+                                  +{digits}
+                                </a>
+                                <a
+                                  href={`https://wa.me/${digits}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="ms-2 text-xs text-[#22D3EE] hover:underline"
+                                >
+                                  WhatsApp
+                                </a>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    </div>
+                  ) : settings?.phone ? (
                     <div className="flex items-start gap-3.5">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#06B6D4]/15 text-[#22D3EE]">
                         <Phone className="h-5 w-5" />
@@ -588,7 +621,7 @@ export function ContactPage() {
                         </a>
                       </div>
                     </div>
-                  )}
+                  ) : null}
 
                   {address && (
                     <div className="flex items-start gap-3.5">
@@ -614,7 +647,7 @@ export function ContactPage() {
                     </div>
                   )}
 
-                  {!settings?.email && !settings?.phone && !address && !workingHours && (
+                  {!settings?.email && !settings?.phone && contacts.length === 0 && !address && !workingHours && (
                     <p className="rounded-xl border border-white/10 bg-[#080F1F]/60 p-4 text-xs leading-relaxed text-[#94A3B8]">
                       {t.contactPage.infoNotSet}
                     </p>

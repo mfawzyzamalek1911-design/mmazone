@@ -491,11 +491,20 @@ async function main() {
   console.log(`Seeded ${services.length} services.`);
 
   // 3. Ensure default SiteSetting row exists (no fake contact info or fake stats)
+  const contactFields = {
+    email: 'mfawzyzamalek1911@gmail.com',
+    phone: '+201004995155',
+    whatsapp: '+201004995155',
+    addressEn: 'Kafr El-Sheikh, Egypt',
+    addressAr: 'كفر الشيخ، مصر',
+  };
+
   await prisma.siteSetting.upsert({
     where: { id: 'default' },
-    update: {},
+    update: contactFields,
     create: {
       id: 'default',
+      ...contactFields,
       companyName: 'MMA Zone',
       taglineEn: 'Technology & Business Solutions',
       taglineAr: 'حلول التكنولوجيا والأعمال',

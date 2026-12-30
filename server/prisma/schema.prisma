@@ -191,9 +191,9 @@ model SiteSetting {
   facebookUrl        String?
   instagramUrl       String?
   seoTitleEn         String   @default("MMA Zone — Technology & Business Solutions")
-  seoTitleAr         String   @default("نيكسورا — حلول التكنولوجيا والأعمال")
+  seoTitleAr         String   @default("MMA Zone — حلول التكنولوجيا والأعمال")
   seoDescriptionEn   String   @default("MMA Zone delivers enterprise software development and professional accounting services for modern businesses.")
-  seoDescriptionAr   String   @default("تقدم نيكسورا خدمات تطوير البرمجيات والمحاسبة الاحترافية لدعم الشركات الحديثة.")
+  seoDescriptionAr   String   @default("تقدم MMA Zone خدمات تطوير البرمجيات والمحاسبة الاحترافية لدعم الشركات الحديثة.")
   yearsExperience    String?
   clientsServed      String?
   projectsDelivered  String?

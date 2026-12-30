@@ -14,6 +14,15 @@ const defaultSettings = {
     'MMA Zone delivers custom software development and professional accounting services for modern businesses.',
   seoDescriptionAr:
     'تقدم MMA Zone خدمات تطوير البرمجيات والمحاسبة الاحترافية لدعم الشركات الحديثة.',
+  email: 'mfawzyzamalek1911@gmail.com',
+  phone: '+201004995155',
+  addressEn: 'Kafr El-Sheikh, Egypt',
+  addressAr: 'كفر الشيخ، مصر',
+  contacts: [
+    { nameEn: 'Mahmoud Fawzy', nameAr: 'محمود فوزي', roleEn: 'Software Development', roleAr: 'برمجة وتطوير البرمجيات', phone: '+201004995155' },
+    { nameEn: 'Mohamed Fawzy', nameAr: 'محمد فوزي', roleEn: 'Accounting', roleAr: 'محاسبة', phone: '+201065471234' },
+    { nameEn: 'Abdelfattah Fawzy', nameAr: 'عبدالفتاح فوزي', roleEn: 'Accounting', roleAr: 'محاسبة', phone: '+201095604095' },
+  ],
 };
 
 export function SiteProvider({ children }) {
@@ -36,7 +45,7 @@ export function SiteProvider({ children }) {
         apiRequest('/api/public/site'),
         apiRequest('/api/public/services'),
       ]);
-      if (siteRes?.settings) setSettings(siteRes.settings);
+      if (siteRes?.settings) setSettings((prev) => ({ ...prev, ...siteRes.settings }));
       if (siteRes?.content) setContent(siteRes.content);
       if (siteRes?.stats) setStats(siteRes.stats);
       if (Array.isArray(servicesRes?.services) && servicesRes.services.length > 0) {
