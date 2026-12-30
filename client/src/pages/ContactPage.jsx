@@ -230,7 +230,7 @@ export function ContactPage() {
                       </p>
                       <div className="mt-5 rounded-xl border border-white/10 bg-[#080F1F]/70 px-4 py-2.5 text-xs text-[#CBD5E1]">
                         <span className="text-[#94A3B8]">{t.contactPage.requestForm.referenceLabel}: </span>
-                        <span className="font-mono font-semibold text-[#67E8F9]">{reqSuccess.id}</span>
+                        <span className="font-mono font-semibold text-[#67E8F9]">{reqSuccess.refNo ? `#${String(reqSuccess.refNo).padStart(4, '0')}` : reqSuccess.id}</span>
                       </div>
                       <button
                         type="button"

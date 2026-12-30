@@ -10,6 +10,12 @@
 // With no SMTP configured the mailer records the message in the log instead of
 // sending, so nothing is lost while credentials are pending.
 
+// Human-facing reference: #0001, #0002 ... The database assigns the number
+// (autoincrement column), so it stays unique under concurrent submissions.
+export function formatRef(refNo) {
+  return refNo ? `#${String(refNo).padStart(4, '0')}` : '';
+}
+
 const CATEGORY_TO_ENV = {
   SOFTWARE: 'MAIL_TO_SOFTWARE',
   ACCOUNTING: 'MAIL_TO_ACCOUNTING',
@@ -54,7 +60,7 @@ function buildSubject({ request, category, fallback }) {
   const people = INTENDED_PEOPLE[category];
   const forWhom = people ? ` (لـ ${people.ar})` : '';
   const note = fallback && category === 'ACCOUNTING' ? ' — يرجى تحويلها للمحاسبة' : '';
-  return `[MMA Zone] طلب ${label.ar} — ${request.customerName}${forWhom}${note}`;
+  return `[MMA Zone] طلب ${label.ar} ${formatRef(request.refNo)} — ${request.customerName}${forWhom}${note}`;
 }
 
 function buildText({ request, service, category, fallback }) {
@@ -76,7 +82,7 @@ function buildText({ request, service, category, fallback }) {
     `طريقة التواصل المفضلة: ${request.preferredMethod || 'EMAIL'}`,
     request.budget ? `الميزانية: ${request.budget}` : null,
     `الوقت: ${formatWhen(request.createdAt)} (توقيت القاهرة)`,
-    `رقم الطلب: ${request.id}`,
+    `رقم الطلب: ${formatRef(request.refNo) || request.id}`,
     '',
     'الرسالة:',
     request.description,
@@ -107,7 +113,7 @@ function buildHtml({ request, service, category, fallback }) {
       ${row('طريقة التواصل المفضلة', request.preferredMethod || 'EMAIL')}
       ${request.budget ? row('الميزانية', request.budget) : ''}
       ${row('الوقت', `${formatWhen(request.createdAt)} (توقيت القاهرة)`)}
-      ${row('رقم الطلب', `<span dir="ltr">${request.id}</span>`)}
+      ${row('رقم الطلب', `<span dir="ltr">${formatRef(request.refNo) || request.id}</span>`)}
     </table>
     <div style="padding:4px 20px 20px">
       <div style="font-size:13px;color:#64748b;margin:12px 0 6px">الرسالة</div>

@@ -182,6 +182,7 @@ router.post('/service-requests', formLimiter, async (req, res, next) => {
       },
       select: {
         id: true,
+        refNo: true,
         serviceName: true,
         status: true,
         createdAt: true,

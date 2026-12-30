@@ -104,7 +104,10 @@ export function AdminMessagesPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
           <div className="aurora-panel w-full max-w-xl rounded-3xl p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <h2 className="text-lg font-bold text-white">{active.subject}</h2>
+              <h2 className="text-lg font-bold text-white">
+                {active.refNo ? <span className="me-2 font-mono text-sm text-[#67E8F9]">#{String(active.refNo).padStart(4, '0')}</span> : null}
+                {active.subject}
+              </h2>
               <button type="button" onClick={() => setActive(null)} className="rounded-lg p-1.5 text-[#94A3B8] hover:text-white"><X className="h-5 w-5" /></button>
             </div>
             <div className="mt-5 space-y-4 text-sm">

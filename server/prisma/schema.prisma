@@ -104,6 +104,7 @@ model Project {
 
 model ServiceRequest {
   id              String        @id @default(cuid())
+  refNo           Int           @unique @default(autoincrement())
   customerName    String
   phone           String
   email           String
@@ -143,6 +144,7 @@ model TeamMember {
 
 model ContactMessage {
   id        String        @id @default(cuid())
+  refNo     Int           @unique @default(autoincrement())
   name      String
   email     String
   phone     String?
