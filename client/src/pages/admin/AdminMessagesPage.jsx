@@ -61,8 +61,8 @@ export function AdminMessagesPage() {
           <table className="w-full text-start text-sm">
             <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase text-[#94A3B8]">
               <tr>
-                <th className="px-5 py-3.5 text-start">Sender</th>
-                <th className="px-5 py-3.5 text-start">Subject</th>
+                <th className="px-5 py-3.5 text-start">{t.admin.table.sender}</th>
+                <th className="px-5 py-3.5 text-start">{t.admin.table.subject}</th>
                 <th className="px-5 py-3.5 text-start">{t.common.status}</th>
                 <th className="px-5 py-3.5 text-end">{t.common.actions}</th>
               </tr>
@@ -82,7 +82,7 @@ export function AdminMessagesPage() {
                     <td className="px-5 py-4 text-xs text-[#CBD5E1]">{m.subject}</td>
                     <td className="px-5 py-4">
                       <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${m.status === 'UNREAD' ? 'bg-amber-500/20 text-amber-300' : 'bg-white/10 text-[#CBD5E1]'}`}>
-                        {m.status}
+                        {t.admin.statuses?.[m.status] || m.status}
                       </span>
                     </td>
                     <td className="px-5 py-4 text-end">
@@ -109,9 +109,9 @@ export function AdminMessagesPage() {
             <div className="mt-5 space-y-4 text-sm">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Name</p><p className="text-white">{active.name}</p></div>
-                <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Email</p><p className="text-white" dir="ltr">{active.email}</p></div>
+                <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.table.email}</p><p className="text-white" dir="ltr">{active.email}</p></div>
               </div>
-              {active.phone && <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Phone</p><p className="text-white" dir="ltr">{active.phone}</p></div>}
+              {active.phone && <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.table.phone}</p><p className="text-white" dir="ltr">{active.phone}</p></div>}
               <div className="rounded-xl bg-[#080F1F]/60 p-4"><p className="whitespace-pre-line text-[#CBD5E1]">{active.message}</p></div>
               <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-4">
                 <div className="flex gap-2">

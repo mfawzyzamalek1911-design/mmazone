@@ -153,8 +153,8 @@ export function AdminServicesPage() {
           <table className="w-full text-start text-sm">
             <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase text-[#94A3B8]">
               <tr>
-                <th className="px-5 py-3.5 text-start">Title</th>
-                <th className="px-5 py-3.5 text-start">Category</th>
+                <th className="px-5 py-3.5 text-start">{t.admin.table.title}</th>
+                <th className="px-5 py-3.5 text-start">{t.admin.table.category}</th>
                 <th className="px-5 py-3.5 text-start">{t.common.status}</th>
                 <th className="px-5 py-3.5 text-end">{t.common.actions}</th>
               </tr>

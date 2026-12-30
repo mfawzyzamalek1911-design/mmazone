@@ -141,8 +141,8 @@ export function AdminTeamPage() {
           <table className="w-full text-start text-sm">
             <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase text-[#94A3B8]">
               <tr>
-                <th className="px-5 py-3.5 text-start">Name</th>
-                <th className="px-5 py-3.5 text-start">Role</th>
+                <th className="px-5 py-3.5 text-start">{t.admin.table.name}</th>
+                <th className="px-5 py-3.5 text-start">{t.admin.table.role}</th>
                 <th className="px-5 py-3.5 text-start">{t.common.status}</th>
                 <th className="px-5 py-3.5 text-end">{t.common.actions}</th>
               </tr>

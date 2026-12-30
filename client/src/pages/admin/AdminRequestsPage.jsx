@@ -59,7 +59,7 @@ export function AdminRequestsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-white sm:text-3xl">{t.admin.requests}</h1>
         <select value={filter} onChange={(e) => setFilter(e.target.value)} className="aurora-input w-44 py-2 text-xs">
-          {STATUSES.map((s) => <option key={s} value={s} className="bg-[#080F1F]">{s}</option>)}
+          {STATUSES.map((s) => <option key={s} value={s} className="bg-[#080F1F]">{t.admin.statuses?.[s] || s}</option>)}
         </select>
       </div>
 
@@ -70,9 +70,9 @@ export function AdminRequestsPage() {
           <table className="w-full text-start text-sm">
             <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase text-[#94A3B8]">
               <tr>
-                <th className="px-5 py-3.5 text-start">Customer</th>
-                <th className="px-5 py-3.5 text-start">Service</th>
-                <th className="px-5 py-3.5 text-start">Method</th>
+                <th className="px-5 py-3.5 text-start">{t.admin.table.customer}</th>
+                <th className="px-5 py-3.5 text-start">{t.admin.table.service}</th>
+                <th className="px-5 py-3.5 text-start">{t.admin.table.method}</th>
                 <th className="px-5 py-3.5 text-start">{t.common.status}</th>
                 <th className="px-5 py-3.5 text-end">{t.common.actions}</th>
               </tr>
@@ -90,10 +90,10 @@ export function AdminRequestsPage() {
                       <p className="text-xs text-[#94A3B8]" dir="ltr">{r.email}</p>
                     </td>
                     <td className="px-5 py-4 text-xs text-[#CBD5E1]">{r.serviceName}</td>
-                    <td className="px-5 py-4 text-xs text-[#94A3B8]">{r.preferredMethod}</td>
+                    <td className="px-5 py-4 text-xs text-[#94A3B8]">{t.admin.methods?.[r.preferredMethod] || r.preferredMethod}</td>
                     <td className="px-5 py-4">
                       <span className="rounded-full border border-[#06B6D4]/30 bg-[#06B6D4]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#67E8F9]">
-                        {r.status}
+                        {t.admin.statuses?.[r.status] || r.status}
                       </span>
                     </td>
                     <td className="px-5 py-4 text-end">
@@ -119,8 +119,8 @@ export function AdminRequestsPage() {
             </div>
             <div className="mt-5 space-y-4 text-sm">
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Email</p><p className="text-white" dir="ltr">{active.email}</p></div>
-                <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Phone</p><p className="text-white" dir="ltr">{active.phone}</p></div>
+                <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.table.email}</p><p className="text-white" dir="ltr">{active.email}</p></div>
+                <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.table.phone}</p><p className="text-white" dir="ltr">{active.phone}</p></div>
               </div>
               <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Service</p><p className="font-semibold text-[#67E8F9]">{active.serviceName}</p></div>
               {active.budget && <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Budget</p><p className="text-white">{active.budget}</p></div>}
@@ -129,7 +129,7 @@ export function AdminRequestsPage() {
               <div>
                 <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">{t.common.status}</label>
                 <select value={status} onChange={(e) => setStatus(e.target.value)} className="aurora-input">
-                  {STATUSES.filter((s) => s !== 'ALL').map((s) => <option key={s} value={s} className="bg-[#080F1F]">{s}</option>)}
+                  {STATUSES.filter((s) => s !== 'ALL').map((s) => <option key={s} value={s} className="bg-[#080F1F]">{t.admin.statuses?.[s] || s}</option>)}
                 </select>
               </div>
               <div>
