@@ -22,6 +22,7 @@ enum RequestStatus {
   IN_REVIEW
   CONTACTED
   QUOTED
+  REPLIED
   CLOSED
 }
 

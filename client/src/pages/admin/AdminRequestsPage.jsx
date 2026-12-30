@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Eye, Trash2, X } from 'lucide-react';
+import { AdminContactBlock } from './AdminContactBlock';
 import { apiRequest } from '../../api/client';
 import { useLanguage } from '../../context/LanguageContext';
 
-const STATUSES = ['ALL', 'NEW', 'IN_REVIEW', 'CONTACTED', 'QUOTED', 'CLOSED'];
+const STATUSES = ['ALL', 'NEW', 'IN_REVIEW', 'CONTACTED', 'QUOTED', 'REPLIED', 'CLOSED'];
 
 export function AdminRequestsPage() {
   const { t } = useLanguage();
@@ -125,6 +126,22 @@ export function AdminRequestsPage() {
               <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Service</p><p className="font-semibold text-[#67E8F9]">{active.serviceName}</p></div>
               {active.budget && <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Budget</p><p className="text-white">{active.budget}</p></div>}
               <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Description</p><p className="mt-1 whitespace-pre-line text-[#CBD5E1]">{active.description}</p></div>
+
+              <AdminContactBlock
+                phone={active.phone}
+                email={active.email}
+                subject={`[MMA Zone] ${active.serviceName} — ${active.id}`}
+                quote={`\n\n----\n${active.customerName} wrote:\n${active.description || ''}`}
+                labels={{
+                  heading: t.admin.contactBlock.heading,
+                  call: t.admin.contactBlock.call,
+                  whatsapp: t.admin.contactBlock.whatsapp,
+                  copy: t.admin.contactBlock.copy,
+                  copied: t.admin.contactBlock.copied,
+                  reply: t.admin.contactBlock.reply,
+                  replyHint: t.admin.contactBlock.replyHint,
+                }}
+              />
 
               <div>
                 <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">{t.common.status}</label>

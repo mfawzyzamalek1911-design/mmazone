@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Eye, Trash2, X } from 'lucide-react';
+import { AdminContactBlock } from './AdminContactBlock';
 import { apiRequest } from '../../api/client';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -113,6 +114,22 @@ export function AdminMessagesPage() {
               </div>
               {active.phone && <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.table.phone}</p><p className="text-white" dir="ltr">{active.phone}</p></div>}
               <div className="rounded-xl bg-[#080F1F]/60 p-4"><p className="whitespace-pre-line text-[#CBD5E1]">{active.message}</p></div>
+
+              <AdminContactBlock
+                phone={active.phone}
+                email={active.email}
+                subject={`[MMA Zone] Re: ${active.subject || ''}`}
+                quote={`\n\n----\n${active.name || ''} wrote:\n${active.message || ''}`}
+                labels={{
+                  heading: t.admin.contactBlock.heading,
+                  call: t.admin.contactBlock.call,
+                  whatsapp: t.admin.contactBlock.whatsapp,
+                  copy: t.admin.contactBlock.copy,
+                  copied: t.admin.contactBlock.copied,
+                  reply: t.admin.contactBlock.reply,
+                  replyHint: t.admin.contactBlock.replyHint,
+                }}
+              />
               <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-4">
                 <div className="flex gap-2">
                   {['READ', 'REPLIED', 'ARCHIVED'].map((st) => (

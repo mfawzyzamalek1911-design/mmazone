@@ -155,7 +155,7 @@ export const testimonialSchema = z.object({
 });
 
 export const updateRequestStatusSchema = z.object({
-  status: z.enum(['NEW', 'IN_REVIEW', 'CONTACTED', 'QUOTED', 'CLOSED']),
+  status: z.enum(['NEW', 'IN_REVIEW', 'CONTACTED', 'QUOTED', 'REPLIED', 'CLOSED']),
   internalNotes: optionalString(2000),
 });
 
