@@ -20,18 +20,20 @@ export function ServiceDetailsPage() {
     let active = true;
     async function load() {
       setLoading(true);
+      let resolved = null;
       try {
         const res = await apiRequest(`/api/public/services/${slug}`);
-        if (active && res?.service) {
-          setService(res.service);
-          return;
-        }
+        if (res?.service?.slug) resolved = res.service;
       } catch {
-        // Fallback to context service catalog when API is offline
-        const found = services.find((s) => s.slug === slug);
-        if (active) setService(found || null);
-      } finally {
-        if (active) setLoading(false);
+        // API unreachable — resolved stays null and the catalog below is used.
+      }
+      if (!resolved) {
+        // The local catalog is the source of truth when the API has nothing usable.
+        resolved = services.find((s) => s.slug === slug) || null;
+      }
+      if (active) {
+        setService(resolved);
+        setLoading(false);
       }
     }
     load();

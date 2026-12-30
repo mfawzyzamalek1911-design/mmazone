@@ -66,5 +66,16 @@ export async function apiRequest(path, options = {}) {
     );
   }
 
+  // A static host (Vercel/GitHub Pages) answers unknown /api paths with the SPA shell:
+  // HTTP 200 plus text/html. Treat that as a failure so every caller's existing
+  // catch-based fallback runs instead of silently receiving a page of HTML.
+  const expectsBinary = isFormData || (options.responseType === 'blob');
+  if (!expectsBinary && !contentType.includes('application/json')) {
+    throw new ApiError('API returned a non-JSON response', response.status, {
+      contentType,
+      hint: 'The API is unreachable on this host; falling back to local data.',
+    });
+  }
+
   return payload;
 }
