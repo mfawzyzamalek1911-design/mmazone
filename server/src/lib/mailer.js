@@ -1,5 +1,3 @@
-import nodemailer from 'nodemailer';
-
 // Every service request is delivered by email from the site itself.
 // Recipients are configuration, one list per category:
 //   MAIL_TO_SOFTWARE   -> who receives software requests (the owner)
@@ -124,22 +122,30 @@ function buildHtml({ request, service, category, fallback }) {
 </div>`;
 }
 
-let transporter = null;
-
-function getTransporter() {
-  if (transporter) return transporter;
-  const host = process.env.SMTP_HOST;
-  const port = Number(process.env.SMTP_PORT || 587);
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  if (!host || !user || !pass) return null;
-  transporter = nodemailer.createTransport({
-    host,
-    port,
-    secure: port === 465,
-    auth: { user, pass },
-  });
-  return transporter;
+// Sending goes over HTTPS through Resend's API (port 443). Outbound SMTP is
+// blocked on this host, so an HTTP API is the only reliable path.
+async function sendEmail({ to, subject, text, html, replyTo }) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return { ok: false, reason: 'no_api_key' };
+  const from = process.env.MAIL_FROM || 'MMA Zone <onboarding@resend.dev>';
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ from, to: Array.isArray(to) ? to : [to], subject, text, html, reply_to: replyTo || undefined }),
+      signal: AbortSignal.timeout(15000),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return { ok: false, reason: 'provider_error', status: res.status, message: body?.message || res.statusText };
+    }
+    return { ok: true, id: body?.id };
+  } catch (err) {
+    return { ok: false, reason: 'send_failed', message: err.message };
+  }
 }
 
 export async function notifyServiceRequest({ request, service, category }) {
@@ -155,31 +161,19 @@ export async function notifyServiceRequest({ request, service, category }) {
   const text = buildText({ request, service, category: cat, fallback });
   const html = buildHtml({ request, service, category: cat, fallback });
 
-  const mode = (process.env.MAIL_MODE || (getTransporter() ? 'live' : 'log')).toLowerCase();
+  const mode = (process.env.MAIL_MODE || (process.env.RESEND_API_KEY ? 'live' : 'log')).toLowerCase();
   if (mode !== 'live') {
     console.log(`[mail:log] would send request ${request.id} to ${recipients.join(', ')}\n${text}`);
     return { channel: 'email', delivered: false, reason: 'log_mode', to: recipients };
   }
 
-  const tx = getTransporter();
-  if (!tx) {
-    console.warn(`[mail] request ${request.id}: MAIL_MODE=live but SMTP is not configured`);
-    return { channel: 'email', delivered: false, reason: 'smtp_not_configured', to: recipients };
-  }
-
-  try {
-    await tx.sendMail({
-      from: process.env.MAIL_FROM || process.env.SMTP_USER,
-      to: recipients.join(', '),
-      replyTo: request.email,
-      subject,
-      text,
-      html,
-    });
-    console.log(`[mail] request ${request.id} sent to ${recipients.join(', ')}`);
+  const result = await sendEmail({ to: recipients, subject, text, html, replyTo: request.email });
+  if (result.ok) {
+    console.log(`[mail] request ${request.id} sent to ${recipients.join(', ')} (id ${result.id})`);
     return { channel: 'email', delivered: true, to: recipients, subject };
-  } catch (err) {
-    console.error(`[mail] request ${request.id} failed: ${err.message}`);
-    return { channel: 'email', delivered: false, reason: 'send_failed', to: recipients, error: err.message };
   }
+  console.error(`[mail] request ${request.id} failed: ${result.reason} ${result.message || ''}`);
+  return { channel: 'email', delivered: false, reason: result.reason, to: recipients, error: result.message };
 }
+
+export { sendEmail };
