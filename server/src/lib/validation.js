@@ -62,6 +62,13 @@ export const serviceRequestSchema = z.object({
   description: z.string().trim().min(15, 'Please describe your project (at least 15 characters)').max(3000),
   budget: optionalString(100),
   preferredMethod: z.enum(['EMAIL', 'PHONE', 'WHATSAPP']).default('EMAIL'),
+  // Optional: when present the submission creates the client's account.
+  password: z.string().min(8, 'Password must be at least 8 characters').max(72).optional(),
+});
+
+export const clientLoginSchema = z.object({
+  email: z.string().trim().email('Please enter a valid email address').max(160),
+  password: z.string().min(1, 'Please enter your password').max(72),
 });
 
 export const contactMessageSchema = z.object({

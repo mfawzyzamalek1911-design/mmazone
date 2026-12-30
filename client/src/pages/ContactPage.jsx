@@ -38,6 +38,7 @@ export function ContactPage() {
     serviceSlug: preselectedSlug,
     description: '',
     budget: '',
+    password: '',
     preferredMethod: 'EMAIL',
   });
   const [reqErrors, setReqErrors] = useState({});
@@ -106,8 +107,16 @@ export function ContactPage() {
           description: reqForm.description.trim(),
           budget: reqForm.budget.trim() || null,
           preferredMethod: reqForm.preferredMethod,
+          password: reqForm.password ? reqForm.password : undefined,
         },
       });
+      if (res.clientToken) {
+        try {
+          localStorage.setItem('mmazone_client_token', res.clientToken);
+        } catch {
+          /* storage unavailable: the account still exists, they can log in */
+        }
+      }
       setReqSuccess({ ...res.request, routedTo: res.routedTo || null });
       setReqForm({
         customerName: '',
@@ -116,9 +125,15 @@ export function ContactPage() {
         serviceSlug: '',
         description: '',
         budget: '',
+        password: '',
         preferredMethod: 'EMAIL',
       });
     } catch (err) {
+      if (err && (err.code === 'ACCOUNT_EXISTS' || String(err.message || '').includes('ACCOUNT_EXISTS'))) {
+        setReqErrors({ form: t.contactPage.requestForm.accountExists });
+        setReqSubmitting(false);
+        return;
+      }
       setReqServerError(err.message || t.contactPage.validation.serverError);
     } finally {
       setReqSubmitting(false);
@@ -232,6 +247,14 @@ export function ContactPage() {
                         <span className="text-[#94A3B8]">{t.contactPage.requestForm.referenceLabel}: </span>
                         <span className="font-mono font-semibold text-[#67E8F9]">{reqSuccess.refNo ? `#${String(reqSuccess.refNo).padStart(4, '0')}` : reqSuccess.id}</span>
                       </div>
+                      {reqSuccess.clientToken || reqSuccess.client ? (
+                        <a
+                          href="/account"
+                          className="mt-5 inline-flex rounded-xl border border-[#06B6D4]/40 bg-[#06B6D4]/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#06B6D4]/25"
+                        >
+                          {t.contactPage.requestForm.accountLink}
+                        </a>
+                      ) : null}
                       <button
                         type="button"
                         onClick={() => setReqSuccess(null)}
@@ -355,6 +378,24 @@ export function ContactPage() {
                         {reqErrors.description && (
                           <p className="mt-1.5 text-xs text-red-300">{reqErrors.description}</p>
                         )}
+                      </div>
+
+                      <div>
+                        <label htmlFor="req-password" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
+                          {t.contactPage.requestForm.password}{' '}
+                          <span className="text-xs font-normal text-[#64748B]">({t.common.optional})</span>
+                        </label>
+                        <input
+                          id="req-password"
+                          type="password"
+                          autoComplete="new-password"
+                          value={reqForm.password}
+                          onChange={(e) => setReqForm((p) => ({ ...p, password: e.target.value }))}
+                          placeholder={t.contactPage.requestForm.passwordPlaceholder}
+                          className="aurora-input"
+                          dir="ltr"
+                        />
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">{t.contactPage.requestForm.passwordHint}</p>
                       </div>
 
                       <div className="grid gap-5 sm:grid-cols-2">

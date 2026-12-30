@@ -24,6 +24,41 @@ export function signToken(user) {
   );
 }
 
+export function signClientToken(client) {
+  return jwt.sign(
+    { sub: client.id, email: client.email, role: 'CLIENT' },
+    getJwtSecret(),
+    { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+  );
+}
+
+// Client sessions are their own token type. A client token never opens an admin
+// route, and a client endpoint only ever reads the client id from the token.
+export async function requireClient(req, res, next) {
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({ error: 'Authentication required.' });
+    }
+    const payload = jwt.verify(authHeader.slice(7).trim(), getJwtSecret());
+    if (payload.role !== 'CLIENT') {
+      return res.status(403).json({ error: 'Client account required.' });
+    }
+    const client = await prisma.client.findUnique({
+      where: { id: payload.sub },
+      select: { id: true, name: true, email: true },
+    });
+    if (!client) return res.status(401).json({ error: 'Invalid or expired session.' });
+    req.client = client;
+    next();
+  } catch (err) {
+    if (err.name === 'TokenExpiredError' || err.name === 'JsonWebTokenError') {
+      return res.status(401).json({ error: 'Invalid or expired token.' });
+    }
+    next(err);
+  }
+}
+
 export async function requireAuth(req, res, next) {
   try {
     const authHeader = req.headers.authorization;
@@ -40,6 +75,9 @@ export async function requireAuth(req, res, next) {
     }
 
     const payload = jwt.verify(token, getJwtSecret());
+    if (payload.role === 'CLIENT') {
+      return res.status(403).json({ error: 'Administrator access required.' });
+    }
     const user = await prisma.user.findUnique({
       where: { id: payload.sub },
       select: { id: true, name: true, email: true, role: true },

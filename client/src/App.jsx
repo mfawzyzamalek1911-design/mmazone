@@ -13,6 +13,7 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { AboutPage } from './pages/AboutPage';
 import { TeamPage } from './pages/TeamPage';
 import { ContactPage } from './pages/ContactPage';
+import { AccountPage } from './pages/AccountPage';
 import { ServiceDetailsPage } from './pages/ServiceDetailsPage';
 import { ProjectDetailsPage } from './pages/ProjectDetailsPage';
 
@@ -48,6 +49,7 @@ export default function App() {
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/team" element={<TeamPage />} />
                   <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/account" element={<AccountPage />} />
                 </Route>
 
                 {/* Admin Auth & Dashboard */}

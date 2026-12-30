@@ -102,6 +102,17 @@ model Project {
   @@index([featured, published])
 }
 
+model Client {
+  id           String           @id @default(cuid())
+  name         String
+  email        String           @unique
+  phone        String?
+  passwordHash String
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  requests     ServiceRequest[]
+}
+
 model ServiceRequest {
   id              String        @id @default(cuid())
   refNo           Int           @unique @default(autoincrement())
@@ -110,6 +121,8 @@ model ServiceRequest {
   email           String
   serviceId       String?
   service         Service?      @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  clientId        String?
+  client          Client?       @relation(fields: [clientId], references: [id], onDelete: SetNull)
   serviceName     String
   description     String
   budget          String?
@@ -120,6 +133,7 @@ model ServiceRequest {
   updatedAt       DateTime      @updatedAt
 
   @@index([status, createdAt])
+  @@index([clientId])
 }
 
 model TeamMember {

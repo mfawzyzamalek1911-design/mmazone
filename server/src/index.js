@@ -8,6 +8,7 @@ import { prisma } from './lib/prisma.js';
 import { UPLOADS_DIR } from './lib/upload.js';
 import authRoutes from './routes/auth.js';
 import publicRoutes from './routes/public.js';
+import clientRoutes from './routes/client.js';
 import adminRoutes from './routes/admin.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -49,6 +50,7 @@ app.get('/api/health', async (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/public', publicRoutes);
+app.use('/api/client', clientRoutes);
 app.use('/api/admin', adminRoutes);
 
 app.use('/api/*', (_req, res) => {

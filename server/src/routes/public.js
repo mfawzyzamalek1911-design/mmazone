@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import bcrypt from 'bcryptjs';
+import { signClientToken } from '../middleware/auth.js';
 import rateLimit from 'express-rate-limit';
 import { prisma } from '../lib/prisma.js';
 import { contactMessageSchema, serviceRequestSchema } from '../lib/validation.js';
@@ -169,12 +171,33 @@ router.post('/service-requests', formLimiter, async (req, res, next) => {
       if (existing) resolvedServiceId = existing.id;
     }
 
+    const email = data.email.toLowerCase();
+
+    // Client account: created on first submission when a password is supplied.
+    // An existing account is never overwritten — the client is asked to log in.
+    let client = await prisma.client.findUnique({ where: { email } });
+    let clientToken = null;
+    if (data.password) {
+      if (client) {
+        return res.status(409).json({
+          error: 'ACCOUNT_EXISTS',
+          message: 'هذا البريد له حساب بالفعل. سجّل الدخول لعرض طلباتك. / This email already has an account. Please log in.',
+        });
+      }
+      const passwordHash = await bcrypt.hash(data.password, 10);
+      client = await prisma.client.create({
+        data: { name: data.customerName, email, phone: data.phone, passwordHash },
+      });
+      clientToken = signClientToken(client);
+    }
+
     const request = await prisma.serviceRequest.create({
       data: {
         customerName: data.customerName,
         phone: data.phone,
-        email: data.email.toLowerCase(),
+        email,
         serviceId: resolvedServiceId,
+        clientId: client ? client.id : null,
         serviceName: data.serviceName,
         description: data.description,
         budget: data.budget || null,
@@ -229,6 +252,8 @@ router.post('/service-requests', formLimiter, async (req, res, next) => {
       notified: notified.delivered,
       notifyChannel: notified.channel,
       notifyReason: notified.reason || null,
+      clientToken,
+      client: client ? { id: client.id, name: client.name, email: client.email } : null,
     });
   } catch (err) {
     next(err);
