@@ -198,11 +198,11 @@ export function AdminTeamPage() {
                 <div><label className="mb-1 block text-xs text-[#CBD5E1]">Bio (AR)</label><textarea rows={3} dir="rtl" value={form.bioAr} onChange={(e) => setForm((p) => ({ ...p, bioAr: e.target.value }))} className="aurora-input" /></div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <div><label className="mb-1 block text-xs text-[#CBD5E1]">Email</label><input type="email" dir="ltr" value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} className="aurora-input" /></div>
-                <div><label className="mb-1 block text-xs text-[#CBD5E1]">LinkedIn URL</label><input type="url" dir="ltr" value={form.linkedinUrl} onChange={(e) => setForm((p) => ({ ...p, linkedinUrl: e.target.value }))} className="aurora-input" /></div>
+                <div><label className="mb-1 block text-xs text-[#CBD5E1]">{t.admin.labels.email}</label><input type="email" dir="ltr" value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} className="aurora-input" /></div>
+                <div><label className="mb-1 block text-xs text-[#CBD5E1]">{t.admin.labels.linkedinUrl}</label><input type="url" dir="ltr" value={form.linkedinUrl} onChange={(e) => setForm((p) => ({ ...p, linkedinUrl: e.target.value }))} className="aurora-input" /></div>
               </div>
               <div>
-                <label className="mb-1 block text-xs text-[#CBD5E1]">Photo URL</label>
+                <label className="mb-1 block text-xs text-[#CBD5E1]">{t.admin.labels.photoUrl}</label>
                 <div className="flex gap-2">
                   <input dir="ltr" value={form.imageUrl} onChange={(e) => setForm((p) => ({ ...p, imageUrl: e.target.value }))} className="aurora-input" />
                   <label className="aurora-btn-secondary inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold">

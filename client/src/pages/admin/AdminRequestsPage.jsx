@@ -123,9 +123,9 @@ export function AdminRequestsPage() {
                 <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.table.email}</p><p className="text-white" dir="ltr">{active.email}</p></div>
                 <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.table.phone}</p><p className="text-white" dir="ltr">{active.phone}</p></div>
               </div>
-              <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Service</p><p className="font-semibold text-[#67E8F9]">{active.serviceName}</p></div>
-              {active.budget && <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Budget</p><p className="text-white">{active.budget}</p></div>}
-              <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Description</p><p className="mt-1 whitespace-pre-line text-[#CBD5E1]">{active.description}</p></div>
+              <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.labels.service}</p><p className="font-semibold text-[#67E8F9]">{active.serviceName}</p></div>
+              {active.budget && <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.labels.budget}</p><p className="text-white">{active.budget}</p></div>}
+              <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.labels.description}</p><p className="mt-1 whitespace-pre-line text-[#CBD5E1]">{active.description}</p></div>
 
               <AdminContactBlock
                 phone={active.phone}
@@ -150,7 +150,7 @@ export function AdminRequestsPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">Internal Notes</label>
+                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">{t.admin.labels.internalNotes}</label>
                 <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} className="aurora-input" />
               </div>
 

@@ -207,11 +207,11 @@ export function AdminProjectsPage() {
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">Slug</label>
+                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">{t.admin.labels.slug}</label>
                   <input dir="ltr" required value={form.slug} onChange={(e) => setForm((p) => ({ ...p, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') }))} className="aurora-input" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">Category Key</label>
+                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">{t.admin.labels.categoryKey}</label>
                   <input dir="ltr" required value={form.category} onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))} className="aurora-input" />
                 </div>
               </div>
@@ -273,7 +273,7 @@ export function AdminProjectsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">Project Image URL</label>
+                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">{t.admin.labels.projectImageUrl}</label>
                   <div className="flex gap-2">
                     <input dir="ltr" value={form.imageUrl} onChange={(e) => setForm((p) => ({ ...p, imageUrl: e.target.value }))} placeholder="/uploads/..." className="aurora-input" />
                     <label className="aurora-btn-secondary inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold">

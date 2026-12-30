@@ -109,7 +109,7 @@ export function AdminMessagesPage() {
             </div>
             <div className="mt-5 space-y-4 text-sm">
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">Name</p><p className="text-white">{active.name}</p></div>
+                <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.labels.name}</p><p className="text-white">{active.name}</p></div>
                 <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.table.email}</p><p className="text-white" dir="ltr">{active.email}</p></div>
               </div>
               {active.phone && <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.table.phone}</p><p className="text-white" dir="ltr">{active.phone}</p></div>}

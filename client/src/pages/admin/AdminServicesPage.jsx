@@ -212,18 +212,18 @@ export function AdminServicesPage() {
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">Slug</label>
+                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">{t.admin.labels.slug}</label>
                   <input dir="ltr" required value={form.slug} onChange={(e) => setForm((p) => ({ ...p, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') }))} className="aurora-input" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">Category</label>
+                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">{t.admin.labels.category}</label>
                   <select value={form.category} onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))} className="aurora-input">
                     <option value="SOFTWARE" className="bg-[#080F1F]">SOFTWARE</option>
                     <option value="ACCOUNTING" className="bg-[#080F1F]">ACCOUNTING</option>
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">Icon</label>
+                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">{t.admin.labels.icon}</label>
                   <select value={form.icon} onChange={(e) => setForm((p) => ({ ...p, icon: e.target.value }))} className="aurora-input">
                     {SERVICE_ICON_OPTIONS.map((ic) => <option key={ic} value={ic} className="bg-[#080F1F]">{ic}</option>)}
                   </select>
@@ -295,7 +295,7 @@ export function AdminServicesPage() {
                   <span>{t.common.featured}</span>
                 </label>
                 <label className="inline-flex items-center gap-2 text-sm text-[#E2E8F0]">
-                  <span>Sort Order</span>
+                  <span>{t.admin.labels.sortOrder}</span>
                   <input type="number" min={0} value={form.sortOrder} onChange={(e) => setForm((p) => ({ ...p, sortOrder: e.target.value }))} className="aurora-input w-24 py-1.5" />
                 </label>
               </div>

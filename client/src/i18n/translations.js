@@ -313,6 +313,16 @@ export const translations = {
         email: 'Email',
         phone: 'Phone',
       },
+      labels: {
+        service: 'Service', description: 'Description', budget: 'Budget', internalNotes: 'Internal notes',
+        name: 'Name', slug: 'Slug', categoryKey: 'Category key', category: 'Category', icon: 'Icon',
+        sortOrder: 'Sort order', photoUrl: 'Photo URL', linkedinUrl: 'LinkedIn URL', rating: 'Rating',
+        projectImageUrl: 'Project image URL', brandIdentity: 'Brand identity', companyName: 'Company name',
+        contactDetails: 'Contact details', currentPassword: 'Current password', email: 'Email', phone: 'Phone',
+        organizationsServed: 'Organizations served', projectsDelivered: 'Projects delivered',
+        responseTimeTarget: 'Response time target', seoDefaults: 'SEO defaults', updatePassword: 'Update password',
+        whatsapp: 'WhatsApp', yearsExperience: 'Years of experience',
+      },
       contactBlock: {
         heading: 'Contact the client',
         call: 'Call',
@@ -656,6 +666,16 @@ export const translations = {
         company: 'الشركة',
         email: 'البريد الإلكتروني',
         phone: 'الهاتف',
+      },
+      labels: {
+        service: 'الخدمة', description: 'الوصف', budget: 'الميزانية', internalNotes: 'ملاحظات داخلية',
+        name: 'الاسم', slug: 'الرابط المختصر', categoryKey: 'مفتاح التصنيف', category: 'التصنيف', icon: 'الأيقونة',
+        sortOrder: 'ترتيب العرض', photoUrl: 'رابط الصورة', linkedinUrl: 'رابط لينكدإن', rating: 'التقييم',
+        projectImageUrl: 'رابط صورة المشروع', brandIdentity: 'الهوية البصرية', companyName: 'اسم الشركة',
+        contactDetails: 'بيانات التواصل', currentPassword: 'كلمة المرور الحالية', email: 'البريد الإلكتروني', phone: 'الهاتف',
+        organizationsServed: 'عدد المؤسسات', projectsDelivered: 'عدد المشاريع',
+        responseTimeTarget: 'زمن الاستجابة المستهدف', seoDefaults: 'إعدادات SEO الافتراضية', updatePassword: 'تحديث كلمة المرور',
+        whatsapp: 'واتساب', yearsExperience: 'سنوات الخبرة',
       },
       contactBlock: {
         heading: 'تواصل مع العميل',

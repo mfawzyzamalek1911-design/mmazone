@@ -184,7 +184,7 @@ export function AdminTestimonialsPage() {
               </div>
               <div className="flex flex-wrap items-center gap-6">
                 <label className="inline-flex items-center gap-2 text-sm text-[#E2E8F0]">
-                  <span>Rating</span>
+                  <span>{t.admin.labels.rating}</span>
                   <input type="number" min={1} max={5} value={form.rating} onChange={(e) => setForm((p) => ({ ...p, rating: e.target.value }))} className="aurora-input w-20 py-1.5" />
                 </label>
                 <label className="inline-flex items-center gap-2 text-sm text-[#E2E8F0]">
