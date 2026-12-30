@@ -107,7 +107,7 @@ export function ContactPage() {
           preferredMethod: reqForm.preferredMethod,
         },
       });
-      setReqSuccess({ ...res.request, whatsapp: res.whatsapp || [], routedTo: res.routedTo || null });
+      setReqSuccess({ ...res.request, routedTo: res.routedTo || null });
       setReqForm({
         customerName: '',
         phone: '',
@@ -231,26 +231,6 @@ export function ContactPage() {
                         <span className="text-[#94A3B8]">{t.contactPage.requestForm.referenceLabel}: </span>
                         <span className="font-mono font-semibold text-[#67E8F9]">{reqSuccess.id}</span>
                       </div>
-                      {Array.isArray(reqSuccess.whatsapp) && reqSuccess.whatsapp.length > 0 && (
-                        <div className="mt-6 w-full max-w-md">
-                          <p className="text-xs leading-relaxed text-[#94A3B8]">
-                            {t.contactPage.requestForm.whatsappHint}
-                          </p>
-                          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:justify-center">
-                            {reqSuccess.whatsapp.map((link) => (
-                              <a
-                                key={link.number}
-                                href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="aurora-btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold focus-ring"
-                              >
-                                {t.contactPage.requestForm.whatsappButton} +{link.number}
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-                      )}
                       <button
                         type="button"
                         onClick={() => setReqSuccess(null)}

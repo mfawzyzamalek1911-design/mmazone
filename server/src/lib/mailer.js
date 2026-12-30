@@ -1,63 +1,127 @@
 import nodemailer from 'nodemailer';
 
-// Recipients come from the environment only — never hardcoded.
-// MAIL_TO_SOFTWARE  -> where software requests go
-// MAIL_TO_ACCOUNTING -> where accounting requests go
-// MAIL_MODE=log (default when SMTP is not configured) records the intended
-// recipient without sending, so nothing is lost while addresses are pending.
+// Every service request is delivered by email from the site itself.
+// Recipients are configuration, one list per category:
+//   MAIL_TO_SOFTWARE   -> who receives software requests (the owner)
+//   MAIL_TO_ACCOUNTING -> who receives accounting requests (the accountants)
+// Until the accounting addresses are known, MAIL_TO_ACCOUNTING stays empty and
+// accounting requests fall back to MAIL_TO_SOFTWARE, with the intended people
+// named in the subject and body so nobody has to guess who it was for.
+//
+// Sending is switched on by SMTP_HOST/SMTP_USER/SMTP_PASS (or MAIL_MODE=live).
+// With no SMTP configured the mailer records the message in the log instead of
+// sending, so nothing is lost while credentials are pending.
 
 const CATEGORY_TO_ENV = {
   SOFTWARE: 'MAIL_TO_SOFTWARE',
   ACCOUNTING: 'MAIL_TO_ACCOUNTING',
 };
 
-// Accounting requests go to the accountants on WhatsApp. A server-side WhatsApp
-// send is not free, so the API returns a wa.me link with the request pre-filled
-// and the client offers it as a button. Numbers live in the environment.
-function normalizeWhatsAppNumber(raw) {
-  const digits = String(raw || '').replace(/[^0-9]/g, '');
-  if (!digits) return null;
-  if (digits.startsWith('00')) return digits.slice(2);
-  if (digits.startsWith('0')) return `20${digits.slice(1)}`;
-  return digits;
-}
-
-// These numbers are published on the site's contact page, so they are safe
-// defaults. Environment variables override them when set.
-const WHATSAPP_DEFAULTS = {
-  SOFTWARE: '201004995155',
-  ACCOUNTING: '201065471234,201095604095',
+const CATEGORY_LABEL = {
+  SOFTWARE: { ar: 'برمجيات', en: 'Software' },
+  ACCOUNTING: { ar: 'محاسبة', en: 'Accounting' },
 };
 
-export function whatsAppTargets(category = 'ACCOUNTING') {
-  const envKey = category === 'SOFTWARE' ? 'WHATSAPP_SOFTWARE' : 'WHATSAPP_ACCOUNTING';
-  const raw = process.env[envKey] || WHATSAPP_DEFAULTS[category] || '';
-  return String(raw)
+const INTENDED_PEOPLE = {
+  SOFTWARE: { ar: 'محمود فوزي', en: 'Mahmoud Fawzy' },
+  ACCOUNTING: { ar: 'محمد فوزي وعبدالفتاح فوزي', en: 'Mohamed Fawzy & Abdelfattah Fawzy' },
+};
+
+function parseList(raw) {
+  return String(raw || '')
     .split(',')
-    .map((n) => normalizeWhatsAppNumber(n))
+    .map((s) => s.trim())
     .filter(Boolean);
 }
 
-export function buildWhatsAppLinks({ request, service, category = 'ACCOUNTING' }) {
-  const targets = whatsAppTargets(category);
-  if (targets.length === 0) return [];
-  const text = [
-    'MMA Zone — طلب خدمة محاسبية جديد',
+export function recipientForCategory(category) {
+  const envKey = CATEGORY_TO_ENV[category] || null;
+  const own = envKey ? parseList(process.env[envKey]) : [];
+  if (own.length > 0) return { envKey, recipients: own, fallback: false };
+  const fallback = parseList(process.env.MAIL_TO_SOFTWARE);
+  return { envKey, recipients: fallback, fallback: fallback.length > 0 };
+}
+
+function formatWhen(date) {
+  const d = date instanceof Date ? date : new Date(date || Date.now());
+  return new Intl.DateTimeFormat('en-GB', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Africa/Cairo',
+  }).format(d);
+}
+
+function buildSubject({ request, category, fallback }) {
+  const label = CATEGORY_LABEL[category] || { ar: 'خدمة', en: 'Service' };
+  const people = INTENDED_PEOPLE[category];
+  const forWhom = people ? ` (لـ ${people.ar})` : '';
+  const note = fallback && category === 'ACCOUNTING' ? ' — يرجى تحويلها للمحاسبة' : '';
+  return `[MMA Zone] طلب ${label.ar} — ${request.customerName}${forWhom}${note}`;
+}
+
+function buildText({ request, service, category, fallback }) {
+  const label = CATEGORY_LABEL[category] || { ar: 'خدمة', en: 'Service' };
+  const people = INTENDED_PEOPLE[category];
+  const lines = [
+    'طلب خدمة جديد من موقع MMA Zone',
+    '--------------------------------',
+    `النوع: ${label.ar}`,
+    people ? `المطلوب منه: ${people.ar}` : null,
+    fallback && category === 'ACCOUNTING'
+      ? 'ملاحظة: إيميلات المحاسبة لم تُضبط بعد، فوصل الطلب إلى إيميل المالك.'
+      : null,
     '',
-    `الاسم: ${request.customerName}`,
+    `الخدمة: ${request.serviceName}${service ? ` (${service.slug})` : ''}`,
+    `العميل: ${request.customerName}`,
     `الموبايل: ${request.phone}`,
     `الإيميل: ${request.email}`,
-    `الخدمة: ${request.serviceName}`,
+    `طريقة التواصل المفضلة: ${request.preferredMethod || 'EMAIL'}`,
     request.budget ? `الميزانية: ${request.budget}` : null,
-    '',
-    request.description,
-    '',
+    `الوقت: ${formatWhen(request.createdAt)} (توقيت القاهرة)`,
     `رقم الطلب: ${request.id}`,
-  ].filter(Boolean).join('\n');
-  return targets.map((number) => ({
-    number,
-    url: `https://wa.me/${number}?text=${encodeURIComponent(text)}`,
-  }));
+    '',
+    'الرسالة:',
+    request.description,
+  ].filter((line) => line !== null);
+  return lines.join('\n');
+}
+
+function buildHtml({ request, service, category, fallback }) {
+  const label = CATEGORY_LABEL[category] || { ar: 'خدمة', en: 'Service' };
+  const people = INTENDED_PEOPLE[category];
+  const row = (k, v) =>
+    v
+      ? `<tr><td style="padding:6px 12px;color:#64748b;font-size:13px;white-space:nowrap">${k}</td><td style="padding:6px 12px;color:#0f172a;font-size:14px">${v}</td></tr>`
+      : '';
+  return `<div dir="rtl" style="font-family:Segoe UI,Tahoma,Arial,sans-serif;background:#f8fafc;padding:24px">
+  <div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden">
+    <div style="background:#0b1220;color:#ffffff;padding:16px 20px">
+      <div style="font-size:18px;font-weight:700">طلب خدمة جديد</div>
+      <div style="font-size:13px;color:#94a3b8;margin-top:4px">MMA Zone — Technology &amp; Business Solutions</div>
+    </div>
+    <table style="width:100%;border-collapse:collapse">
+      ${row('النوع', `${label.ar}`)}
+      ${people ? row('المطلوب منه', people.ar) : ''}
+      ${row('الخدمة', `${request.serviceName}${service ? ` <span style="color:#94a3b8">(${service.slug})</span>` : ''}`)}
+      ${row('العميل', request.customerName)}
+      ${row('الموبايل', `<span dir="ltr">${request.phone}</span>`)}
+      ${row('الإيميل', `<span dir="ltr">${request.email}</span>`)}
+      ${row('طريقة التواصل المفضلة', request.preferredMethod || 'EMAIL')}
+      ${request.budget ? row('الميزانية', request.budget) : ''}
+      ${row('الوقت', `${formatWhen(request.createdAt)} (توقيت القاهرة)`)}
+      ${row('رقم الطلب', `<span dir="ltr">${request.id}</span>`)}
+    </table>
+    <div style="padding:4px 20px 20px">
+      <div style="font-size:13px;color:#64748b;margin:12px 0 6px">الرسالة</div>
+      <div style="white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;font-size:14px;color:#0f172a">${request.description}</div>
+    </div>
+    ${
+      fallback && category === 'ACCOUNTING'
+        ? '<div style="padding:0 20px 20px;font-size:12px;color:#b45309">إيميلات المحاسبة لم تُضبط بعد، فوصل الطلب إلى إيميل المالك.</div>'
+        : ''
+    }
+  </div>
+</div>`;
 }
 
 let transporter = null;
@@ -78,72 +142,29 @@ function getTransporter() {
   return transporter;
 }
 
-export function recipientForCategory(category) {
-  const key = CATEGORY_TO_ENV[category] || null;
-  const raw = key ? process.env[key] : '';
-  const list = String(raw || '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-  return { envKey: key, recipients: list };
-}
-
-function buildBody({ request, service, category }) {
-  const lines = [
-    `New ${category === 'ACCOUNTING' ? 'accounting' : 'software'} service request`,
-    '',
-    `Name: ${request.customerName}`,
-    `Phone: ${request.phone}`,
-    `Email: ${request.email}`,
-    `Service: ${request.serviceName}${service ? ` (${service.slug})` : ''}`,
-    `Category: ${category || 'unclassified'}`,
-    `Preferred contact: ${request.preferredMethod || 'EMAIL'}`,
-    request.budget ? `Budget: ${request.budget}` : null,
-    '',
-    'Message:',
-    request.description,
-    '',
-    `Request ID: ${request.id}`,
-    `Received: ${new Date(request.createdAt || Date.now()).toISOString()}`,
-  ].filter(Boolean);
-  return lines.join('\n');
-}
-
 export async function notifyServiceRequest({ request, service, category }) {
-  if (category === 'ACCOUNTING') {
-    const links = buildWhatsAppLinks({ request, service, category });
-    if (links.length === 0) {
-      console.warn(`[notify] request ${request.id}: WHATSAPP_ACCOUNTING is empty, stored only`);
-      return { channel: 'whatsapp', delivered: false, reason: 'no_recipient_configured', to: [], whatsappLinks: [] };
-    }
-    console.log(`[notify] request ${request.id}: accounting -> WhatsApp ${links.map((l) => l.number).join(', ')} (link handed to client)`);
-    return { channel: 'whatsapp', delivered: false, reason: 'client_link', to: links.map((l) => l.number), whatsappLinks: links };
-  }
+  const cat = category === 'ACCOUNTING' ? 'ACCOUNTING' : 'SOFTWARE';
+  const { envKey, recipients, fallback } = recipientForCategory(cat);
 
-  const { envKey, recipients } = recipientForCategory(category);
-  const mode = (process.env.MAIL_MODE || (getTransporter() ? 'live' : 'log')).toLowerCase();
-
-  if (!envKey) {
-    console.warn(`[mail] request ${request.id}: service category unknown, no recipient configured`);
-    return { channel: 'email', delivered: false, reason: 'unknown_category', to: [], whatsappLinks: [] };
-  }
   if (recipients.length === 0) {
-    console.warn(`[mail] request ${request.id}: ${envKey} is empty, nothing sent`);
-    return { channel: 'email', delivered: false, reason: 'no_recipient_configured', to: [], whatsappLinks: [] };
+    console.warn(`[mail] request ${request.id}: no recipient configured for ${cat} (${envKey} and MAIL_TO_SOFTWARE are empty)`);
+    return { channel: 'email', delivered: false, reason: 'no_recipient_configured', to: [] };
   }
 
-  const subject = `[MMA Zone] ${category === 'ACCOUNTING' ? 'Accounting' : 'Software'} request — ${request.customerName}`;
-  const text = buildBody({ request, service, category });
+  const subject = buildSubject({ request, category: cat, fallback });
+  const text = buildText({ request, service, category: cat, fallback });
+  const html = buildHtml({ request, service, category: cat, fallback });
 
+  const mode = (process.env.MAIL_MODE || (getTransporter() ? 'live' : 'log')).toLowerCase();
   if (mode !== 'live') {
-    console.log(`[mail:log] would send request ${request.id} to ${recipients.join(', ')} (${envKey})\n${text}`);
-    return { channel: 'email', delivered: false, reason: 'log_mode', to: recipients, whatsappLinks: buildWhatsAppLinks({ request, service, category }) };
+    console.log(`[mail:log] would send request ${request.id} to ${recipients.join(', ')}\n${text}`);
+    return { channel: 'email', delivered: false, reason: 'log_mode', to: recipients };
   }
 
   const tx = getTransporter();
   if (!tx) {
     console.warn(`[mail] request ${request.id}: MAIL_MODE=live but SMTP is not configured`);
-    return { channel: 'email', delivered: false, reason: 'smtp_not_configured', to: recipients, whatsappLinks: buildWhatsAppLinks({ request, service, category }) };
+    return { channel: 'email', delivered: false, reason: 'smtp_not_configured', to: recipients };
   }
 
   try {
@@ -153,11 +174,12 @@ export async function notifyServiceRequest({ request, service, category }) {
       replyTo: request.email,
       subject,
       text,
+      html,
     });
-    console.log(`[mail] request ${request.id} delivered to ${recipients.join(', ')}`);
-    return { channel: 'email', delivered: true, to: recipients, whatsappLinks: buildWhatsAppLinks({ request, service, category }) };
+    console.log(`[mail] request ${request.id} sent to ${recipients.join(', ')}`);
+    return { channel: 'email', delivered: true, to: recipients, subject };
   } catch (err) {
     console.error(`[mail] request ${request.id} failed: ${err.message}`);
-    return { channel: 'email', delivered: false, reason: 'send_failed', to: recipients, whatsappLinks: [] };
+    return { channel: 'email', delivered: false, reason: 'send_failed', to: recipients, error: err.message };
   }
 }
