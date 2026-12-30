@@ -11,6 +11,46 @@ const CATEGORY_TO_ENV = {
   ACCOUNTING: 'MAIL_TO_ACCOUNTING',
 };
 
+// Accounting requests go to the accountants on WhatsApp. A server-side WhatsApp
+// send is not free, so the API returns a wa.me link with the request pre-filled
+// and the client offers it as a button. Numbers live in the environment.
+function normalizeWhatsAppNumber(raw) {
+  const digits = String(raw || '').replace(/[^0-9]/g, '');
+  if (!digits) return null;
+  if (digits.startsWith('00')) return digits.slice(2);
+  if (digits.startsWith('0')) return `20${digits.slice(1)}`;
+  return digits;
+}
+
+export function whatsAppTargets() {
+  return String(process.env.WHATSAPP_ACCOUNTING || '')
+    .split(',')
+    .map((n) => normalizeWhatsAppNumber(n))
+    .filter(Boolean);
+}
+
+export function buildWhatsAppLinks({ request, service }) {
+  const targets = whatsAppTargets();
+  if (targets.length === 0) return [];
+  const text = [
+    'MMA Zone — طلب خدمة محاسبية جديد',
+    '',
+    `الاسم: ${request.customerName}`,
+    `الموبايل: ${request.phone}`,
+    `الإيميل: ${request.email}`,
+    `الخدمة: ${request.serviceName}`,
+    request.budget ? `الميزانية: ${request.budget}` : null,
+    '',
+    request.description,
+    '',
+    `رقم الطلب: ${request.id}`,
+  ].filter(Boolean).join('\n');
+  return targets.map((number) => ({
+    number,
+    url: `https://wa.me/${number}?text=${encodeURIComponent(text)}`,
+  }));
+}
+
 let transporter = null;
 
 function getTransporter() {
@@ -61,16 +101,26 @@ function buildBody({ request, service, category }) {
 }
 
 export async function notifyServiceRequest({ request, service, category }) {
+  if (category === 'ACCOUNTING') {
+    const links = buildWhatsAppLinks({ request, service });
+    if (links.length === 0) {
+      console.warn(`[notify] request ${request.id}: WHATSAPP_ACCOUNTING is empty, stored only`);
+      return { channel: 'whatsapp', delivered: false, reason: 'no_recipient_configured', to: [], whatsappLinks: [] };
+    }
+    console.log(`[notify] request ${request.id}: accounting -> WhatsApp ${links.map((l) => l.number).join(', ')} (link handed to client)`);
+    return { channel: 'whatsapp', delivered: false, reason: 'client_link', to: links.map((l) => l.number), whatsappLinks: links };
+  }
+
   const { envKey, recipients } = recipientForCategory(category);
   const mode = (process.env.MAIL_MODE || (getTransporter() ? 'live' : 'log')).toLowerCase();
 
   if (!envKey) {
     console.warn(`[mail] request ${request.id}: service category unknown, no recipient configured`);
-    return { delivered: false, reason: 'unknown_category', to: [] };
+    return { channel: 'email', delivered: false, reason: 'unknown_category', to: [], whatsappLinks: [] };
   }
   if (recipients.length === 0) {
     console.warn(`[mail] request ${request.id}: ${envKey} is empty, nothing sent`);
-    return { delivered: false, reason: 'no_recipient_configured', to: [] };
+    return { channel: 'email', delivered: false, reason: 'no_recipient_configured', to: [], whatsappLinks: [] };
   }
 
   const subject = `[MMA Zone] ${category === 'ACCOUNTING' ? 'Accounting' : 'Software'} request — ${request.customerName}`;
@@ -78,13 +128,13 @@ export async function notifyServiceRequest({ request, service, category }) {
 
   if (mode !== 'live') {
     console.log(`[mail:log] would send request ${request.id} to ${recipients.join(', ')} (${envKey})\n${text}`);
-    return { delivered: false, reason: 'log_mode', to: recipients };
+    return { channel: 'email', delivered: false, reason: 'log_mode', to: recipients, whatsappLinks: [] };
   }
 
   const tx = getTransporter();
   if (!tx) {
     console.warn(`[mail] request ${request.id}: MAIL_MODE=live but SMTP is not configured`);
-    return { delivered: false, reason: 'smtp_not_configured', to: recipients };
+    return { channel: 'email', delivered: false, reason: 'smtp_not_configured', to: recipients, whatsappLinks: [] };
   }
 
   try {
@@ -96,9 +146,9 @@ export async function notifyServiceRequest({ request, service, category }) {
       text,
     });
     console.log(`[mail] request ${request.id} delivered to ${recipients.join(', ')}`);
-    return { delivered: true, to: recipients };
+    return { channel: 'email', delivered: true, to: recipients, whatsappLinks: [] };
   } catch (err) {
     console.error(`[mail] request ${request.id} failed: ${err.message}`);
-    return { delivered: false, reason: 'send_failed', to: recipients };
+    return { channel: 'email', delivered: false, reason: 'send_failed', to: recipients, whatsappLinks: [] };
   }
 }

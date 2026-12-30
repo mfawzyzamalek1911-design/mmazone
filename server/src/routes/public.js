@@ -214,6 +214,9 @@ router.post('/service-requests', formLimiter, async (req, res, next) => {
       request,
       routedTo: category,
       notified: notified.delivered,
+      notifyChannel: notified.channel,
+      notifyReason: notified.reason || null,
+      whatsapp: notified.whatsappLinks || [],
     });
   } catch (err) {
     next(err);

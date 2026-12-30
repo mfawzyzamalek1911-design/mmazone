@@ -519,7 +519,26 @@ async function main() {
   }
   console.log(`Seeded ${contentBlocks.length} bilingual content blocks.`);
 
-  // Intentionally DO NOT seed fabricated projects, fake client testimonials, or invented team members.
+
+  // Team members: names and roles supplied by the owner. No photos, bios, titles,
+  // experience claims or links — he provided only these.
+  const teamMembers = [
+    { nameEn: 'Mahmoud Fawzy', nameAr: 'محمود فوزي', roleEn: 'Software Development', roleAr: 'برمجة وتطوير البرمجيات', department: 'SOFTWARE', sortOrder: 1 },
+    { nameEn: 'Mohamed Fawzy', nameAr: 'محمد فوزي', roleEn: 'Accounting', roleAr: 'محاسبة', department: 'ACCOUNTING', sortOrder: 2 },
+    { nameEn: 'Abdelfattah Fawzy', nameAr: 'عبدالفتاح فوزي', roleEn: 'Accounting', roleAr: 'محاسبة', department: 'ACCOUNTING', sortOrder: 3 },
+  ];
+
+  for (const member of teamMembers) {
+    const existing = await prisma.teamMember.findFirst({ where: { nameEn: member.nameEn } });
+    if (existing) {
+      await prisma.teamMember.update({ where: { id: existing.id }, data: member });
+    } else {
+      await prisma.teamMember.create({ data: member });
+    }
+  }
+  console.log(`Seeded ${teamMembers.length} team members (names and roles only).`);
+
+  // Intentionally DO NOT seed fabricated projects or fake client testimonials.
   // Real records are added exclusively through the protected Admin Dashboard.
   console.log('Seed completed cleanly (zero fabricated projects, testimonials, or team members).');
 }

@@ -29,5 +29,5 @@ services:
         sync: false
       - key: MAIL_TO_SOFTWARE
         sync: false
-      - key: MAIL_TO_ACCOUNTING
+      - key: WHATSAPP_ACCOUNTING
         sync: false
