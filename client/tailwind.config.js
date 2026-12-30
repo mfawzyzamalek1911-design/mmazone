@@ -1,0 +1,48 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      colors: {
+        mmazone: {
+          bg: '#080F1F',
+          surface: '#101B30',
+          elevated: '#14223B',
+          primary: '#2563EB',
+          secondary: '#06B6D4',
+          muted: '#94A3B8',
+          subtle: '#64748B',
+        },
+      },
+      fontFamily: {
+        sans: ['"Inter"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', '"Cairo"', 'system-ui', 'sans-serif'],
+        arabic: ['"IBM Plex Sans Arabic"', '"Cairo"', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        aurora: '0 0 60px -12px rgba(37, 99, 235, 0.35), 0 0 40px -16px rgba(6, 182, 212, 0.25)',
+        glass: '0 20px 50px -20px rgba(3, 8, 20, 0.75)',
+        glow: '0 0 24px rgba(6, 182, 212, 0.28)',
+      },
+      borderRadius: {
+        '2xl': '1rem',
+        '3xl': '1.5rem',
+      },
+      animation: {
+        'aurora-drift': 'auroraDrift 18s ease-in-out infinite alternate',
+        'aurora-drift-slow': 'auroraDriftSlow 24s ease-in-out infinite alternate',
+      },
+      keyframes: {
+        auroraDrift: {
+          '0%': { transform: 'translate3d(0%, 0%, 0) scale(1)' },
+          '100%': { transform: 'translate3d(6%, -5%, 0) scale(1.12)' },
+        },
+        auroraDriftSlow: {
+          '0%': { transform: 'translate3d(0%, 0%, 0) scale(1.05)' },
+          '100%': { transform: 'translate3d(-7%, 4%, 0) scale(0.95)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+};

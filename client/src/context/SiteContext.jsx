@@ -1,0 +1,90 @@
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { apiRequest } from '../api/client';
+import { coreServicesCatalog } from '../data/coreServices';
+
+const SiteContext = createContext(null);
+
+const defaultSettings = {
+  companyName: 'MMA Zone',
+  taglineEn: 'Technology & Business Solutions',
+  taglineAr: 'حلول التكنولوجيا والأعمال',
+  seoTitleEn: 'MMA Zone — Technology & Business Solutions',
+  seoTitleAr: 'نيكسورا — حلول التكنولوجيا والأعمال',
+  seoDescriptionEn:
+    'MMA Zone delivers custom software development and professional accounting services for modern businesses.',
+  seoDescriptionAr:
+    'تقدم نيكسورا خدمات تطوير البرمجيات والمحاسبة الاحترافية لدعم الشركات الحديثة.',
+};
+
+export function SiteProvider({ children }) {
+  const [settings, setSettings] = useState(defaultSettings);
+  const [content, setContent] = useState({});
+  const [services, setServices] = useState(coreServicesCatalog);
+  const [stats, setStats] = useState({
+    softwareServices: 7,
+    accountingServices: 6,
+    totalServices: 13,
+    publishedProjects: 0,
+    teamMembers: 0,
+  });
+  const [loading, setLoading] = useState(true);
+  const [isLive, setIsLive] = useState(false);
+
+  const refreshSite = useCallback(async () => {
+    try {
+      const [siteRes, servicesRes] = await Promise.all([
+        apiRequest('/api/public/site'),
+        apiRequest('/api/public/services'),
+      ]);
+      if (siteRes?.settings) setSettings(siteRes.settings);
+      if (siteRes?.content) setContent(siteRes.content);
+      if (siteRes?.stats) setStats(siteRes.stats);
+      if (Array.isArray(servicesRes?.services) && servicesRes.services.length > 0) {
+        setServices(servicesRes.services);
+      }
+      setIsLive(true);
+    } catch {
+      // Backend or PostgreSQL unavailable; retain official core services without fabricating data.
+      setIsLive(false);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshSite();
+  }, [refreshSite]);
+
+  const getContent = useCallback(
+    (key, lang, fallback = '') => {
+      const block = content[key];
+      if (!block) return fallback;
+      const val = lang === 'ar' ? block.ar : block.en;
+      return val && val.trim() ? val : fallback;
+    },
+    [content]
+  );
+
+  return (
+    <SiteContext.Provider
+      value={{
+        settings,
+        content,
+        services,
+        stats,
+        loading,
+        isLive,
+        refreshSite,
+        getContent,
+      }}
+    >
+      {children}
+    </SiteContext.Provider>
+  );
+}
+
+export function useSite() {
+  const ctx = useContext(SiteContext);
+  if (!ctx) throw new Error('useSite must be used within SiteProvider');
+  return ctx;
+}
