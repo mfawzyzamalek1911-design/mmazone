@@ -2,6 +2,7 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { prisma } from '../lib/prisma.js';
 import { contactMessageSchema, serviceRequestSchema } from '../lib/validation.js';
+import { notifyServiceRequest } from '../lib/mailer.js';
 
 const router = Router();
 
@@ -187,9 +188,32 @@ router.post('/service-requests', formLimiter, async (req, res, next) => {
       },
     });
 
+    // Route by the requested service's category: software to the developer,
+    // accounting to the accountants. Recipients live in the environment.
+    let service = null;
+    if (resolvedServiceId) {
+      service = await prisma.service.findUnique({
+        where: { id: resolvedServiceId },
+        select: { id: true, slug: true, category: true, titleEn: true, titleAr: true },
+      });
+    }
+    if (!service && data.serviceName) {
+      service = await prisma.service.findFirst({
+        where: {
+          OR: [{ titleEn: data.serviceName }, { titleAr: data.serviceName }],
+        },
+        select: { id: true, slug: true, category: true, titleEn: true, titleAr: true },
+      });
+    }
+
+    const category = service?.category || null;
+    const notified = await notifyServiceRequest({ request, service, category });
+
     res.status(201).json({
       message: 'Your service request has been submitted successfully.',
       request,
+      routedTo: category,
+      notified: notified.delivered,
     });
   } catch (err) {
     next(err);

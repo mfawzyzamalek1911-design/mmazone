@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: mmazone-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: server
+    buildCommand: npm install && npx prisma generate && npx prisma db push --accept-data-loss && npm run db:seed
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ADMIN_NAME
+        value: MMA Zone Admin
+      - key: ADMIN_EMAIL
+        value: admin@mmazone.local
+      - key: CLIENT_ORIGIN
+        value: https://mmazone.vercel.app
+      - key: MAIL_MODE
+        value: log
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MAIL_TO_SOFTWARE
+        sync: false
+      - key: MAIL_TO_ACCOUNTING
+        sync: false
