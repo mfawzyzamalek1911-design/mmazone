@@ -27,8 +27,8 @@ const CATEGORY_LABEL = {
 };
 
 const INTENDED_PEOPLE = {
-  SOFTWARE: { ar: 'محمود فوزي', en: 'Mahmoud Fawzy' },
-  ACCOUNTING: { ar: 'محمد فوزي وعبدالفتاح فوزي', en: 'Mohamed Fawzy & Abdelfattah Fawzy' },
+  SOFTWARE: { ar: 'محمود عيسي', en: 'Mahmoud Eissa' },
+  ACCOUNTING: { ar: 'محمد فوزي وعبدالفتاح حامد', en: 'Mohamed Fawzy & Abdelfattah Hamed' },
 };
 
 function parseList(raw) {

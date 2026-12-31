@@ -19,9 +19,9 @@ const defaultSettings = {
   addressEn: 'Kafr El-Sheikh, Egypt',
   addressAr: 'كفر الشيخ، مصر',
   contacts: [
-    { nameEn: 'Mahmoud Fawzy', nameAr: 'محمود فوزي', roleEn: 'Software Development', roleAr: 'برمجة وتطوير البرمجيات', phone: '+201004995155' },
-    { nameEn: 'Mohamed Fawzy', nameAr: 'محمد فوزي', roleEn: 'Accounting', roleAr: 'محاسبة', phone: '+201065471234' },
-    { nameEn: 'Abdelfattah Fawzy', nameAr: 'عبدالفتاح فوزي', roleEn: 'Accounting', roleAr: 'محاسبة', phone: '+201095604095' },
+    { nameEn: 'Mohamed Fawzy', nameAr: 'محمد فوزي', roleEn: 'Accountant & Finance Manager', roleAr: 'محاسب ومدير مالي', phone: '+201065471234' },
+    { nameEn: 'Abdelfattah Hamed', nameAr: 'عبدالفتاح حامد', roleEn: 'Accountant', roleAr: 'محاسب', phone: '+201095604095' },
+    { nameEn: 'Mahmoud Eissa', nameAr: 'محمود عيسي', roleEn: 'Software Engineer', roleAr: 'مهندس سوفت وير', phone: '+201004995155' },
   ],
 };
 
