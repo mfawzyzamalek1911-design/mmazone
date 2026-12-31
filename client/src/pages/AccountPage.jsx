@@ -88,11 +88,11 @@ export function AccountPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-24 sm:px-6 lg:px-8">
       <h1 className="text-3xl font-bold text-white">{c.title}</h1>
-      <p className="mt-2 text-sm text-[#A6C6BC]">{c.subtitle}</p>
+      <p className="mt-2 text-sm text-[#AEC8E6]">{c.subtitle}</p>
 
       {!token ? (
         <form onSubmit={handleLogin} className="aurora-panel mt-8 max-w-md rounded-2xl p-6">
-          <label htmlFor="acc-email" className="mb-1.5 block text-sm font-medium text-[#EAF7F2]">{c.email}</label>
+          <label htmlFor="acc-email" className="mb-1.5 block text-sm font-medium text-[#EAF2FC]">{c.email}</label>
           <input
             id="acc-email"
             type="email"
@@ -102,7 +102,7 @@ export function AccountPage() {
             className="aurora-input"
             required
           />
-          <label htmlFor="acc-pass" className="mb-1.5 mt-4 block text-sm font-medium text-[#EAF7F2]">{c.password}</label>
+          <label htmlFor="acc-pass" className="mb-1.5 mt-4 block text-sm font-medium text-[#EAF2FC]">{c.password}</label>
           <input
             id="acc-pass"
             type="password"
@@ -120,18 +120,18 @@ export function AccountPage() {
           >
             {loading ? c.signingIn : c.signIn}
           </button>
-          <p className="mt-3 text-xs leading-relaxed text-[#7FA39A]">{c.noAccountHint}</p>
+          <p className="mt-3 text-xs leading-relaxed text-[#86A8CF]">{c.noAccountHint}</p>
         </form>
       ) : (
         <div className="mt-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-[#D6EDE5]">
+            <p className="text-sm text-[#DCE9F8]">
               {c.signedInAs} <span className="font-semibold text-white">{client?.name || client?.email || ''}</span>
             </p>
             <button
               type="button"
               onClick={logout}
-              className="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D6EDE5] hover:text-white"
+              className="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#DCE9F8] hover:text-white"
             >
               {c.signOut}
             </button>
@@ -140,23 +140,23 @@ export function AccountPage() {
           {error && <p className="mt-3 text-xs text-red-300">{error}</p>}
 
           {loading ? (
-            <p className="mt-8 text-sm text-[#A6C6BC]">{t.common.loading}</p>
+            <p className="mt-8 text-sm text-[#AEC8E6]">{t.common.loading}</p>
           ) : requests.length === 0 ? (
-            <p className="mt-8 rounded-xl border border-white/10 bg-[#041A1B]/60 p-6 text-sm text-[#A6C6BC]">{c.empty}</p>
+            <p className="mt-8 rounded-xl border border-white/10 bg-[#0D3058]/60 p-6 text-sm text-[#AEC8E6]">{c.empty}</p>
           ) : (
             <ul className="mt-6 space-y-3">
               {requests.map((r) => (
-                <li key={r.id} className="rounded-xl border border-white/10 bg-[#041A1B]/60 p-4">
+                <li key={r.id} className="rounded-xl border border-white/10 bg-[#0D3058]/60 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-semibold text-white">
-                      {r.refNo ? <span className="me-2 font-mono text-xs text-[#8AEBC0]">#{String(r.refNo).padStart(4, '0')}</span> : null}
+                      {r.refNo ? <span className="me-2 font-mono text-xs text-[#8FC3FF]">#{String(r.refNo).padStart(4, '0')}</span> : null}
                       {r.serviceName}
                     </p>
-                    <span className="rounded-full border border-[#53E09E]/30 bg-[#53E09E]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#8AEBC0]">
+                    <span className="rounded-full border border-[#007EFF]/30 bg-[#007EFF]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#8FC3FF]">
                       {statusLabel(r.clientStatus)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#7FA39A]">
+                  <p className="mt-1 text-xs text-[#86A8CF]">
                     {new Date(r.createdAt).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', {
                       year: 'numeric',
                       month: 'short',

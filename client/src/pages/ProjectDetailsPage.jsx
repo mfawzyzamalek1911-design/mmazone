@@ -71,7 +71,7 @@ export function ProjectDetailsPage() {
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#A6C6BC] transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#AEC8E6] transition-colors hover:text-white"
           >
             <BackArrow className="h-4 w-4" />
             <span>{t.common.backToProjects}</span>
@@ -79,7 +79,7 @@ export function ProjectDetailsPage() {
 
           <FadeInSection className="mt-8">
             <article className="aurora-panel overflow-hidden rounded-3xl">
-              <div className="relative aspect-[16/8] w-full bg-[#062020]">
+              <div className="relative aspect-[16/8] w-full bg-[#0A2745]">
                 {project.imageUrl ? (
                   <img
                     src={project.imageUrl}
@@ -87,19 +87,19 @@ export function ProjectDetailsPage() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#53E09E]/25 via-[#082A26] to-[#53E09E]/20">
-                    <FolderKanban className="h-16 w-16 text-[#6EE7B7]/70" />
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#007EFF]/25 via-[#123C6B] to-[#007EFF]/20">
+                    <FolderKanban className="h-16 w-16 text-[#5EA9FF]/70" />
                   </div>
                 )}
               </div>
 
               <div className="p-8 sm:p-12">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-full border border-[#53E09E]/30 bg-[#53E09E]/15 px-3 py-1 text-xs font-semibold text-[#8AEBC0]">
+                  <span className="rounded-full border border-[#007EFF]/30 bg-[#007EFF]/15 px-3 py-1 text-xs font-semibold text-[#8FC3FF]">
                     {pick(project, 'categoryLabel')}
                   </span>
                   {formattedDate && (
-                    <span className="inline-flex items-center gap-1.5 text-xs text-[#A6C6BC]">
+                    <span className="inline-flex items-center gap-1.5 text-xs text-[#AEC8E6]">
                       <Calendar className="h-3.5 w-3.5" />
                       {formattedDate}
                     </span>
@@ -109,11 +109,11 @@ export function ProjectDetailsPage() {
                 <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
                   {pick(project, 'title')}
                 </h1>
-                <p className="mt-4 text-lg leading-relaxed text-[#D6EDE5]">{pick(project, 'summary')}</p>
+                <p className="mt-4 text-lg leading-relaxed text-[#DCE9F8]">{pick(project, 'summary')}</p>
 
                 <div className="mt-8 border-t border-white/10 pt-8">
                   <h2 className="text-xl font-bold text-white">{t.projectsPage.detailsTitle}</h2>
-                  <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-[#A6C6BC]">
+                  <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-[#AEC8E6]">
                     {pick(project, 'details')}
                   </p>
                 </div>
@@ -125,7 +125,7 @@ export function ProjectDetailsPage() {
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-lg border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-semibold text-[#EAF7F2]"
+                          className="rounded-lg border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-semibold text-[#EAF2FC]"
                         >
                           {tech}
                         </span>

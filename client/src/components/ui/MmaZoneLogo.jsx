@@ -23,8 +23,8 @@ const COMPACT_CYAN = [
 ];
 
 const PALETTES = {
-  dark: { primary: '#FFFFFF', accent: '#53E09E' },
-  light: { primary: '#041A1B', accent: '#53E09E' },
+  dark: { primary: '#FFFFFF', accent: '#007EFF' },
+  light: { primary: '#0D3058', accent: '#007EFF' },
 };
 
 export function MmaZoneMark({ size = 36, variant = 'dark', className = '', title = 'MMA Zone' }) {
@@ -66,7 +66,7 @@ export function MmaZoneLogo({ size = 36, compact = false, variant = 'dark', clas
         <span className="flex flex-col leading-none">
           <span
             className={`font-display text-lg font-extrabold tracking-[0.14em] ${
-              variant === 'light' ? 'text-[#041A1B]' : 'text-white'
+              variant === 'light' ? 'text-[#0D3058]' : 'text-white'
             }`}
           >
             MMA Zone
@@ -74,7 +74,7 @@ export function MmaZoneLogo({ size = 36, compact = false, variant = 'dark', clas
           {tagline && (
             <span
               className={`mt-1 text-[10px] font-medium uppercase tracking-[0.16em] ${
-                variant === 'light' ? 'text-[#5C8079]' : 'text-[#A6C6BC]'
+                variant === 'light' ? 'text-[#5E88B8]' : 'text-[#AEC8E6]'
               }`}
             >
               Tech &amp; Business

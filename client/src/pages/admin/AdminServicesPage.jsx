@@ -151,7 +151,7 @@ export function AdminServicesPage() {
       <div className="aurora-panel overflow-hidden rounded-2xl">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-sm">
-            <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase text-[#A6C6BC]">
+            <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase text-[#AEC8E6]">
               <tr>
                 <th className="px-5 py-3.5 text-start">{t.admin.table.title}</th>
                 <th className="px-5 py-3.5 text-start">{t.admin.table.category}</th>
@@ -161,29 +161,29 @@ export function AdminServicesPage() {
             </thead>
             <tbody className="divide-y divide-white/10">
               {loading ? (
-                <tr><td colSpan={4} className="px-5 py-8 text-center text-[#A6C6BC]">{t.common.loading}</td></tr>
+                <tr><td colSpan={4} className="px-5 py-8 text-center text-[#AEC8E6]">{t.common.loading}</td></tr>
               ) : services.length === 0 ? (
-                <tr><td colSpan={4} className="px-5 py-8 text-center text-[#A6C6BC]">{t.common.noData}</td></tr>
+                <tr><td colSpan={4} className="px-5 py-8 text-center text-[#AEC8E6]">{t.common.noData}</td></tr>
               ) : (
                 services.map((s) => (
                   <tr key={s.id} className="hover:bg-white/[0.02]">
                     <td className="px-5 py-4">
                       <p className="font-semibold text-white">{pick(s, 'title')}</p>
-                      <p className="text-xs text-[#7FA39A]" dir="ltr">/{s.slug}</p>
+                      <p className="text-xs text-[#86A8CF]" dir="ltr">/{s.slug}</p>
                     </td>
                     <td className="px-5 py-4 text-xs">
-                      <span className={`rounded-full px-2.5 py-1 font-medium ${s.category === 'SOFTWARE' ? 'bg-[#53E09E]/20 text-[#B6F5DA]' : 'bg-[#53E09E]/20 text-[#8AEBC0]'}`}>
+                      <span className={`rounded-full px-2.5 py-1 font-medium ${s.category === 'SOFTWARE' ? 'bg-[#007EFF]/20 text-[#B3D6FF]' : 'bg-[#007EFF]/20 text-[#8FC3FF]'}`}>
                         {s.category}
                       </span>
                     </td>
                     <td className="px-5 py-4 text-xs">
-                      <span className={`rounded-full px-2.5 py-1 font-medium ${s.published ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/10 text-[#A6C6BC]'}`}>
+                      <span className={`rounded-full px-2.5 py-1 font-medium ${s.published ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/10 text-[#AEC8E6]'}`}>
                         {s.published ? t.common.published : t.common.draft}
                       </span>
                     </td>
                     <td className="px-5 py-4 text-end">
                       <div className="inline-flex items-center gap-2">
-                        <button type="button" onClick={() => openEdit(s)} className="rounded-lg border border-white/10 p-2 text-[#D6EDE5] hover:border-[#53E09E]/50 hover:text-white" aria-label={t.common.edit}>
+                        <button type="button" onClick={() => openEdit(s)} className="rounded-lg border border-white/10 p-2 text-[#DCE9F8] hover:border-[#007EFF]/50 hover:text-white" aria-label={t.common.edit}>
                           <Pencil className="h-4 w-4" />
                         </button>
                         <button type="button" onClick={() => handleDelete(s.id)} className="rounded-lg border border-red-500/20 p-2 text-red-300 hover:bg-red-500/15" aria-label={t.common.delete}>
@@ -204,7 +204,7 @@ export function AdminServicesPage() {
           <div className="aurora-panel max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h2 className="text-xl font-bold text-white">{editingId ? t.common.edit : t.common.create} — {t.admin.services}</h2>
-              <button type="button" onClick={() => setModalOpen(false)} className="rounded-lg p-1.5 text-[#A6C6BC] hover:text-white">
+              <button type="button" onClick={() => setModalOpen(false)} className="rounded-lg p-1.5 text-[#AEC8E6] hover:text-white">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -212,89 +212,89 @@ export function AdminServicesPage() {
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">{t.admin.labels.slug}</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">{t.admin.labels.slug}</label>
                   <input dir="ltr" required value={form.slug} onChange={(e) => setForm((p) => ({ ...p, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') }))} className="aurora-input" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">{t.admin.labels.category}</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">{t.admin.labels.category}</label>
                   <select value={form.category} onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))} className="aurora-input">
-                    <option value="SOFTWARE" className="bg-[#041A1B]">SOFTWARE</option>
-                    <option value="ACCOUNTING" className="bg-[#041A1B]">ACCOUNTING</option>
+                    <option value="SOFTWARE" className="bg-[#0D3058]">SOFTWARE</option>
+                    <option value="ACCOUNTING" className="bg-[#0D3058]">ACCOUNTING</option>
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">{t.admin.labels.icon}</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">{t.admin.labels.icon}</label>
                   <select value={form.icon} onChange={(e) => setForm((p) => ({ ...p, icon: e.target.value }))} className="aurora-input">
-                    {SERVICE_ICON_OPTIONS.map((ic) => <option key={ic} value={ic} className="bg-[#041A1B]">{ic}</option>)}
+                    {SERVICE_ICON_OPTIONS.map((ic) => <option key={ic} value={ic} className="bg-[#0D3058]">{ic}</option>)}
                   </select>
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">Title (EN)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">Title (EN)</label>
                   <input required dir="ltr" value={form.titleEn} onChange={(e) => setForm((p) => ({ ...p, titleEn: e.target.value }))} className="aurora-input" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">Title (AR)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">Title (AR)</label>
                   <input required dir="rtl" value={form.titleAr} onChange={(e) => setForm((p) => ({ ...p, titleAr: e.target.value }))} className="aurora-input" />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">Summary (EN)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">Summary (EN)</label>
                   <textarea rows={2} required dir="ltr" value={form.summaryEn} onChange={(e) => setForm((p) => ({ ...p, summaryEn: e.target.value }))} className="aurora-input" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">Summary (AR)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">Summary (AR)</label>
                   <textarea rows={2} required dir="rtl" value={form.summaryAr} onChange={(e) => setForm((p) => ({ ...p, summaryAr: e.target.value }))} className="aurora-input" />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">Description (EN)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">Description (EN)</label>
                   <textarea rows={4} required dir="ltr" value={form.descriptionEn} onChange={(e) => setForm((p) => ({ ...p, descriptionEn: e.target.value }))} className="aurora-input" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">Description (AR)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">Description (AR)</label>
                   <textarea rows={4} required dir="rtl" value={form.descriptionAr} onChange={(e) => setForm((p) => ({ ...p, descriptionAr: e.target.value }))} className="aurora-input" />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">Features (EN — one per line)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">Features (EN — one per line)</label>
                   <textarea rows={3} dir="ltr" value={form.featuresEn} onChange={(e) => setForm((p) => ({ ...p, featuresEn: e.target.value }))} className="aurora-input" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">Features (AR — one per line)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">Features (AR — one per line)</label>
                   <textarea rows={3} dir="rtl" value={form.featuresAr} onChange={(e) => setForm((p) => ({ ...p, featuresAr: e.target.value }))} className="aurora-input" />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">Deliverables (EN — one per line)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">Deliverables (EN — one per line)</label>
                   <textarea rows={3} dir="ltr" value={form.deliverablesEn} onChange={(e) => setForm((p) => ({ ...p, deliverablesEn: e.target.value }))} className="aurora-input" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">Deliverables (AR — one per line)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">Deliverables (AR — one per line)</label>
                   <textarea rows={3} dir="rtl" value={form.deliverablesAr} onChange={(e) => setForm((p) => ({ ...p, deliverablesAr: e.target.value }))} className="aurora-input" />
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-6">
-                <label className="inline-flex items-center gap-2 text-sm text-[#EAF7F2]">
+                <label className="inline-flex items-center gap-2 text-sm text-[#EAF2FC]">
                   <input type="checkbox" checked={form.published} onChange={(e) => setForm((p) => ({ ...p, published: e.target.checked }))} />
                   <span>{t.common.published}</span>
                 </label>
-                <label className="inline-flex items-center gap-2 text-sm text-[#EAF7F2]">
+                <label className="inline-flex items-center gap-2 text-sm text-[#EAF2FC]">
                   <input type="checkbox" checked={form.featured} onChange={(e) => setForm((p) => ({ ...p, featured: e.target.checked }))} />
                   <span>{t.common.featured}</span>
                 </label>
-                <label className="inline-flex items-center gap-2 text-sm text-[#EAF7F2]">
+                <label className="inline-flex items-center gap-2 text-sm text-[#EAF2FC]">
                   <span>{t.admin.labels.sortOrder}</span>
                   <input type="number" min={0} value={form.sortOrder} onChange={(e) => setForm((p) => ({ ...p, sortOrder: e.target.value }))} className="aurora-input w-24 py-1.5" />
                 </label>

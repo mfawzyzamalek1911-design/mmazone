@@ -65,14 +65,14 @@ export function ProjectsPage() {
       <section className="pb-16 pt-14 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#53E09E]/30 bg-[#53E09E]/10 px-3.5 py-1 text-xs font-semibold text-[#8AEBC0]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#007EFF]/30 bg-[#007EFF]/10 px-3.5 py-1 text-xs font-semibold text-[#8FC3FF]">
               <FolderKanban className="h-3.5 w-3.5" />
               <span>{t.projectsPage.badge}</span>
             </span>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               <span className="aurora-gradient-text">{t.projectsPage.title}</span>
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#A6C6BC] sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-[#AEC8E6] sm:text-lg">
               {t.projectsPage.subtitle}
             </p>
           </FadeInSection>
@@ -86,8 +86,8 @@ export function ProjectsPage() {
                   onClick={() => setSelectedCategory('all')}
                   className={`rounded-xl px-4 py-2 text-sm font-medium transition-all focus-ring ${
                     selectedCategory === 'all'
-                      ? 'bg-gradient-to-r from-[#53E09E] to-[#53E09E] text-[#04211A] shadow-glow'
-                      : 'border border-white/10 bg-[#082A26]/75 text-[#D6EDE5] hover:border-[#53E09E]/40 hover:text-white'
+                      ? 'bg-gradient-to-r from-[#007EFF] to-[#007EFF] text-[#04182F] shadow-glow'
+                      : 'border border-white/10 bg-[#123C6B]/75 text-[#DCE9F8] hover:border-[#007EFF]/40 hover:text-white'
                   }`}
                 >
                   {t.projectsPage.allCategories}
@@ -99,8 +99,8 @@ export function ProjectsPage() {
                     onClick={() => setSelectedCategory(cat.value)}
                     className={`rounded-xl px-4 py-2 text-sm font-medium transition-all focus-ring ${
                       selectedCategory === cat.value
-                        ? 'bg-gradient-to-r from-[#53E09E] to-[#53E09E] text-[#04211A] shadow-glow'
-                        : 'border border-white/10 bg-[#082A26]/75 text-[#D6EDE5] hover:border-[#53E09E]/40 hover:text-white'
+                        ? 'bg-gradient-to-r from-[#007EFF] to-[#007EFF] text-[#04182F] shadow-glow'
+                        : 'border border-white/10 bg-[#123C6B]/75 text-[#DCE9F8] hover:border-[#007EFF]/40 hover:text-white'
                     }`}
                   >
                     {cat.label}
@@ -109,7 +109,7 @@ export function ProjectsPage() {
               </div>
 
               <div className="relative w-full lg:w-80">
-                <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7FA39A]" />
+                <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#86A8CF]" />
                 <input
                   type="search"
                   value={search}

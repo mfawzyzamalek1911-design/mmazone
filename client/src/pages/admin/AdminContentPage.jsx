@@ -82,16 +82,16 @@ export function AdminContentPage() {
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
                   <h2 className="text-sm font-bold text-white">{block.label}</h2>
-                  <p className="font-mono text-[11px] text-[#8AEBC0]">{block.key}</p>
+                  <p className="font-mono text-[11px] text-[#8FC3FF]">{block.key}</p>
                 </div>
-                <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] uppercase text-[#A6C6BC]">
+                <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] uppercase text-[#AEC8E6]">
                   {block.section}
                 </span>
               </div>
 
               <div className="grid gap-4 lg:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">English (LTR)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">English (LTR)</label>
                   <textarea
                     rows={3}
                     dir="ltr"
@@ -101,7 +101,7 @@ export function AdminContentPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#D6EDE5]">العربية (RTL)</label>
+                  <label className="mb-1 block text-xs font-medium text-[#DCE9F8]">العربية (RTL)</label>
                   <textarea
                     rows={3}
                     dir="rtl"

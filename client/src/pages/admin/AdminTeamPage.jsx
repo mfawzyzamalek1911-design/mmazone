@@ -139,7 +139,7 @@ export function AdminTeamPage() {
       <div className="aurora-panel overflow-hidden rounded-2xl">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-sm">
-            <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase text-[#A6C6BC]">
+            <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase text-[#AEC8E6]">
               <tr>
                 <th className="px-5 py-3.5 text-start">{t.admin.table.name}</th>
                 <th className="px-5 py-3.5 text-start">{t.admin.table.role}</th>
@@ -149,22 +149,22 @@ export function AdminTeamPage() {
             </thead>
             <tbody className="divide-y divide-white/10">
               {loading ? (
-                <tr><td colSpan={4} className="px-5 py-8 text-center text-[#A6C6BC]">{t.common.loading}</td></tr>
+                <tr><td colSpan={4} className="px-5 py-8 text-center text-[#AEC8E6]">{t.common.loading}</td></tr>
               ) : members.length === 0 ? (
-                <tr><td colSpan={4} className="px-5 py-8 text-center text-[#A6C6BC]">{t.common.noData}</td></tr>
+                <tr><td colSpan={4} className="px-5 py-8 text-center text-[#AEC8E6]">{t.common.noData}</td></tr>
               ) : (
                 members.map((m) => (
                   <tr key={m.id} className="hover:bg-white/[0.02]">
                     <td className="px-5 py-4 font-semibold text-white">{pick(m, 'name')}</td>
-                    <td className="px-5 py-4 text-xs text-[#34D399]">{pick(m, 'role')}</td>
+                    <td className="px-5 py-4 text-xs text-[#4A97FF]">{pick(m, 'role')}</td>
                     <td className="px-5 py-4 text-xs">
-                      <span className={`rounded-full px-2.5 py-1 font-medium ${m.published ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/10 text-[#A6C6BC]'}`}>
+                      <span className={`rounded-full px-2.5 py-1 font-medium ${m.published ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/10 text-[#AEC8E6]'}`}>
                         {m.published ? t.common.published : t.common.draft}
                       </span>
                     </td>
                     <td className="px-5 py-4 text-end">
                       <div className="inline-flex items-center gap-2">
-                        <button type="button" onClick={() => openEdit(m)} className="rounded-lg border border-white/10 p-2 text-[#D6EDE5] hover:border-[#53E09E]/50 hover:text-white"><Pencil className="h-4 w-4" /></button>
+                        <button type="button" onClick={() => openEdit(m)} className="rounded-lg border border-white/10 p-2 text-[#DCE9F8] hover:border-[#007EFF]/50 hover:text-white"><Pencil className="h-4 w-4" /></button>
                         <button type="button" onClick={() => handleDelete(m.id)} className="rounded-lg border border-red-500/20 p-2 text-red-300 hover:bg-red-500/15"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>
@@ -181,28 +181,28 @@ export function AdminTeamPage() {
           <div className="aurora-panel max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h2 className="text-xl font-bold text-white">{editingId ? t.common.edit : t.common.create} — {t.admin.team}</h2>
-              <button type="button" onClick={() => setModalOpen(false)} className="rounded-lg p-1.5 text-[#A6C6BC] hover:text-white"><X className="h-5 w-5" /></button>
+              <button type="button" onClick={() => setModalOpen(false)} className="rounded-lg p-1.5 text-[#AEC8E6] hover:text-white"><X className="h-5 w-5" /></button>
             </div>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               <div className="grid gap-4 sm:grid-cols-2">
-                <div><label className="mb-1 block text-xs text-[#D6EDE5]">Name (EN)</label><input required dir="ltr" value={form.nameEn} onChange={(e) => setForm((p) => ({ ...p, nameEn: e.target.value }))} className="aurora-input" /></div>
-                <div><label className="mb-1 block text-xs text-[#D6EDE5]">Name (AR)</label><input required dir="rtl" value={form.nameAr} onChange={(e) => setForm((p) => ({ ...p, nameAr: e.target.value }))} className="aurora-input" /></div>
+                <div><label className="mb-1 block text-xs text-[#DCE9F8]">Name (EN)</label><input required dir="ltr" value={form.nameEn} onChange={(e) => setForm((p) => ({ ...p, nameEn: e.target.value }))} className="aurora-input" /></div>
+                <div><label className="mb-1 block text-xs text-[#DCE9F8]">Name (AR)</label><input required dir="rtl" value={form.nameAr} onChange={(e) => setForm((p) => ({ ...p, nameAr: e.target.value }))} className="aurora-input" /></div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <div><label className="mb-1 block text-xs text-[#D6EDE5]">Role (EN)</label><input required dir="ltr" value={form.roleEn} onChange={(e) => setForm((p) => ({ ...p, roleEn: e.target.value }))} className="aurora-input" /></div>
-                <div><label className="mb-1 block text-xs text-[#D6EDE5]">Role (AR)</label><input required dir="rtl" value={form.roleAr} onChange={(e) => setForm((p) => ({ ...p, roleAr: e.target.value }))} className="aurora-input" /></div>
+                <div><label className="mb-1 block text-xs text-[#DCE9F8]">Role (EN)</label><input required dir="ltr" value={form.roleEn} onChange={(e) => setForm((p) => ({ ...p, roleEn: e.target.value }))} className="aurora-input" /></div>
+                <div><label className="mb-1 block text-xs text-[#DCE9F8]">Role (AR)</label><input required dir="rtl" value={form.roleAr} onChange={(e) => setForm((p) => ({ ...p, roleAr: e.target.value }))} className="aurora-input" /></div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <div><label className="mb-1 block text-xs text-[#D6EDE5]">Bio (EN)</label><textarea rows={3} dir="ltr" value={form.bioEn} onChange={(e) => setForm((p) => ({ ...p, bioEn: e.target.value }))} className="aurora-input" /></div>
-                <div><label className="mb-1 block text-xs text-[#D6EDE5]">Bio (AR)</label><textarea rows={3} dir="rtl" value={form.bioAr} onChange={(e) => setForm((p) => ({ ...p, bioAr: e.target.value }))} className="aurora-input" /></div>
+                <div><label className="mb-1 block text-xs text-[#DCE9F8]">Bio (EN)</label><textarea rows={3} dir="ltr" value={form.bioEn} onChange={(e) => setForm((p) => ({ ...p, bioEn: e.target.value }))} className="aurora-input" /></div>
+                <div><label className="mb-1 block text-xs text-[#DCE9F8]">Bio (AR)</label><textarea rows={3} dir="rtl" value={form.bioAr} onChange={(e) => setForm((p) => ({ ...p, bioAr: e.target.value }))} className="aurora-input" /></div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <div><label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.email}</label><input type="email" dir="ltr" value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} className="aurora-input" /></div>
-                <div><label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.linkedinUrl}</label><input type="url" dir="ltr" value={form.linkedinUrl} onChange={(e) => setForm((p) => ({ ...p, linkedinUrl: e.target.value }))} className="aurora-input" /></div>
+                <div><label className="mb-1 block text-xs text-[#DCE9F8]">{t.admin.labels.email}</label><input type="email" dir="ltr" value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} className="aurora-input" /></div>
+                <div><label className="mb-1 block text-xs text-[#DCE9F8]">{t.admin.labels.linkedinUrl}</label><input type="url" dir="ltr" value={form.linkedinUrl} onChange={(e) => setForm((p) => ({ ...p, linkedinUrl: e.target.value }))} className="aurora-input" /></div>
               </div>
               <div>
-                <label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.photoUrl}</label>
+                <label className="mb-1 block text-xs text-[#DCE9F8]">{t.admin.labels.photoUrl}</label>
                 <div className="flex gap-2">
                   <input dir="ltr" value={form.imageUrl} onChange={(e) => setForm((p) => ({ ...p, imageUrl: e.target.value }))} className="aurora-input" />
                   <label className="aurora-btn-secondary inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold">
@@ -212,7 +212,7 @@ export function AdminTeamPage() {
                   </label>
                 </div>
               </div>
-              <label className="inline-flex items-center gap-2 text-sm text-[#EAF7F2]">
+              <label className="inline-flex items-center gap-2 text-sm text-[#EAF2FC]">
                 <input type="checkbox" checked={form.published} onChange={(e) => setForm((p) => ({ ...p, published: e.target.checked }))} />
                 <span>{t.common.published}</span>
               </label>

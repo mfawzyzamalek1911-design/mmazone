@@ -43,16 +43,16 @@ export function AdminLoginPage() {
       <AuroraBackground intensity="subtle" />
 
       <div className="mb-6 flex w-full max-w-md items-center justify-between">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#A6C6BC] hover:text-white">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#AEC8E6] hover:text-white">
           <BackArrow className="h-4 w-4" />
           <span>{t.admin.backToSite}</span>
         </Link>
         <button
           type="button"
           onClick={toggleLang}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-[#EAF7F2] hover:border-[#53E09E]/50"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-[#EAF2FC] hover:border-[#007EFF]/50"
         >
-          <Globe className="h-3.5 w-3.5 text-[#34D399]" />
+          <Globe className="h-3.5 w-3.5 text-[#4A97FF]" />
           <span>{t.nav.switchLang}</span>
         </button>
       </div>
@@ -61,7 +61,7 @@ export function AdminLoginPage() {
         <div className="flex flex-col items-center text-center">
           <MmaZoneLogo />
           <h1 className="mt-6 text-2xl font-bold text-white">{t.admin.loginTitle}</h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#A6C6BC]">{t.admin.loginSubtitle}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#AEC8E6]">{t.admin.loginSubtitle}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">
@@ -73,7 +73,7 @@ export function AdminLoginPage() {
           )}
 
           <div>
-            <label htmlFor="admin-email" className="mb-1.5 block text-sm font-medium text-[#EAF7F2]">
+            <label htmlFor="admin-email" className="mb-1.5 block text-sm font-medium text-[#EAF2FC]">
               {t.admin.email}
             </label>
             <input
@@ -90,7 +90,7 @@ export function AdminLoginPage() {
           </div>
 
           <div>
-            <label htmlFor="admin-password" className="mb-1.5 block text-sm font-medium text-[#EAF7F2]">
+            <label htmlFor="admin-password" className="mb-1.5 block text-sm font-medium text-[#EAF2FC]">
               {t.admin.password}
             </label>
             <input
