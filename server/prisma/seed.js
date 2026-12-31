@@ -532,9 +532,9 @@ async function main() {
   // Team members: names and roles supplied by the owner. No photos, bios, titles,
   // experience claims or links — he provided only these.
   const teamMembers = [
-    { nameEn: 'Mahmoud Fawzy', nameAr: 'محمود فوزي', roleEn: 'Software Development', roleAr: 'برمجة وتطوير البرمجيات', department: 'SOFTWARE', sortOrder: 1 },
-    { nameEn: 'Mohamed Fawzy', nameAr: 'محمد فوزي', roleEn: 'Accounting', roleAr: 'محاسبة', department: 'ACCOUNTING', sortOrder: 2 },
-    { nameEn: 'Abdelfattah Fawzy', nameAr: 'عبدالفتاح فوزي', roleEn: 'Accounting', roleAr: 'محاسبة', department: 'ACCOUNTING', sortOrder: 3 },
+    { nameEn: 'Mahmoud Eissa', nameAr: 'محمود عيسي', roleEn: 'Software Engineer', roleAr: 'مهندس سوفت وير', department: 'SOFTWARE', sortOrder: 1 },
+    { nameEn: 'Mohamed Fawzy', nameAr: 'محمد فوزي', roleEn: 'Accountant & Finance Manager', roleAr: 'محاسب ومدير مالي', department: 'ACCOUNTING', sortOrder: 2 },
+    { nameEn: 'Abdelfattah Hamed', nameAr: 'عبدالفتاح حامد', roleEn: 'Accountant', roleAr: 'محاسب', department: 'ACCOUNTING', sortOrder: 3 },
   ];
 
   for (const member of teamMembers) {
