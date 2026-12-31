@@ -41,14 +41,14 @@ export function SectionHeader({ badge, title, subtitle, align = 'center', classN
   return (
     <FadeInSection className={`flex max-w-3xl flex-col gap-3.5 ${alignClasses} ${className}`}>
       {badge && (
-        <span className="inline-flex items-center rounded-full border border-[#00C8B4]/30 bg-[#00C8B4]/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#5EEAD4]">
+        <span className="inline-flex items-center rounded-full border border-[#53E09E]/30 bg-[#53E09E]/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#8AEBC0]">
           {badge}
         </span>
       )}
       <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
         {title}
       </h2>
-      {subtitle && <p className="max-w-2xl text-base leading-relaxed text-[#A7B4D1] sm:text-lg">{subtitle}</p>}
+      {subtitle && <p className="max-w-2xl text-base leading-relaxed text-[#A6C6BC] sm:text-lg">{subtitle}</p>}
     </FadeInSection>
   );
 }

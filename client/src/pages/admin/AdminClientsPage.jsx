@@ -49,21 +49,21 @@ export function AdminClientsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-white">{c.title}</h1>
-          <p className="mt-1 text-sm text-[#A7B4D1]">{c.subtitle}</p>
+          <p className="mt-1 text-sm text-[#A6C6BC]">{c.subtitle}</p>
         </div>
       </div>
 
       {error && <p className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-200">{error}</p>}
 
       {issued && (
-        <div className="mt-4 rounded-xl border border-[#00C8B4]/40 bg-[#00C8B4]/10 p-4">
+        <div className="mt-4 rounded-xl border border-[#53E09E]/40 bg-[#53E09E]/10 p-4">
           <p className="text-sm font-semibold text-white">{c.issuedTitle}</p>
-          <p className="mt-1 text-xs text-[#D5DEF0]">
+          <p className="mt-1 text-xs text-[#D6EDE5]">
             {issued.client.name} · <span dir="ltr">{issued.client.email}</span>
           </p>
-          <p className="mt-3 font-mono text-lg font-bold text-[#5EEAD4]" dir="ltr">{issued.password}</p>
-          <p className="mt-2 text-xs text-[#A7B4D1]">{c.issuedHint}</p>
-          <button type="button" onClick={() => setIssued(null)} className="mt-3 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] hover:text-white">
+          <p className="mt-3 font-mono text-lg font-bold text-[#8AEBC0]" dir="ltr">{issued.password}</p>
+          <p className="mt-2 text-xs text-[#A6C6BC]">{c.issuedHint}</p>
+          <button type="button" onClick={() => setIssued(null)} className="mt-3 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-[#D6EDE5] hover:text-white">
             {t.common.close}
           </button>
         </div>
@@ -73,25 +73,25 @@ export function AdminClientsPage() {
         <table className="w-full text-sm">
           <thead className="bg-white/[0.03]">
             <tr>
-              <th className="px-5 py-3.5 text-start text-xs font-semibold text-[#A7B4D1]">{t.admin.table.name}</th>
-              <th className="px-5 py-3.5 text-start text-xs font-semibold text-[#A7B4D1]">{t.admin.table.email}</th>
-              <th className="px-5 py-3.5 text-start text-xs font-semibold text-[#A7B4D1]">{t.admin.table.phone}</th>
-              <th className="px-5 py-3.5 text-start text-xs font-semibold text-[#A7B4D1]">{c.requestsCount}</th>
-              <th className="px-5 py-3.5 text-end text-xs font-semibold text-[#A7B4D1]">{c.actions}</th>
+              <th className="px-5 py-3.5 text-start text-xs font-semibold text-[#A6C6BC]">{t.admin.table.name}</th>
+              <th className="px-5 py-3.5 text-start text-xs font-semibold text-[#A6C6BC]">{t.admin.table.email}</th>
+              <th className="px-5 py-3.5 text-start text-xs font-semibold text-[#A6C6BC]">{t.admin.table.phone}</th>
+              <th className="px-5 py-3.5 text-start text-xs font-semibold text-[#A6C6BC]">{c.requestsCount}</th>
+              <th className="px-5 py-3.5 text-end text-xs font-semibold text-[#A6C6BC]">{c.actions}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/10">
             {loading ? (
-              <tr><td colSpan={5} className="px-5 py-8 text-center text-[#A7B4D1]">{t.common.loading}</td></tr>
+              <tr><td colSpan={5} className="px-5 py-8 text-center text-[#A6C6BC]">{t.common.loading}</td></tr>
             ) : clients.length === 0 ? (
-              <tr><td colSpan={5} className="px-5 py-8 text-center text-[#A7B4D1]"><Users className="mx-auto mb-2 h-5 w-5" />{c.empty}</td></tr>
+              <tr><td colSpan={5} className="px-5 py-8 text-center text-[#A6C6BC]"><Users className="mx-auto mb-2 h-5 w-5" />{c.empty}</td></tr>
             ) : (
               clients.map((cl) => (
                 <tr key={cl.id} className="hover:bg-white/[0.02]">
                   <td className="px-5 py-4 font-semibold text-white">{cl.name}</td>
-                  <td className="px-5 py-4 text-xs text-[#D5DEF0]" dir="ltr">{cl.email}</td>
-                  <td className="px-5 py-4 text-xs text-[#D5DEF0]" dir="ltr">{cl.phone || '—'}</td>
-                  <td className="px-5 py-4 text-xs text-[#A7B4D1]">{cl.requestCount}</td>
+                  <td className="px-5 py-4 text-xs text-[#D6EDE5]" dir="ltr">{cl.email}</td>
+                  <td className="px-5 py-4 text-xs text-[#D6EDE5]" dir="ltr">{cl.phone || '—'}</td>
+                  <td className="px-5 py-4 text-xs text-[#A6C6BC]">{cl.requestCount}</td>
                   <td className="px-5 py-4 text-end">
                     {confirming === cl.id ? (
                       <span className="inline-flex items-center gap-2">
@@ -99,14 +99,14 @@ export function AdminClientsPage() {
                           type="button"
                           disabled={busy === cl.id}
                           onClick={() => resetPassword(cl)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#00C8B4]/50 bg-[#00C8B4]/15 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#53E09E]/50 bg-[#53E09E]/15 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
                         >
                           <KeyRound className="h-3.5 w-3.5" /> {c.confirmYes}
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirming('')}
-                          className="rounded-lg border border-white/10 px-2.5 py-1.5 text-xs font-semibold text-[#A7B4D1] hover:text-white"
+                          className="rounded-lg border border-white/10 px-2.5 py-1.5 text-xs font-semibold text-[#A6C6BC] hover:text-white"
                         >
                           {t.common.cancel}
                         </button>
@@ -116,7 +116,7 @@ export function AdminClientsPage() {
                         type="button"
                         disabled={busy === cl.id}
                         onClick={() => setConfirming(cl.id)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] hover:border-[#00C8B4]/50 hover:text-white disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D6EDE5] hover:border-[#53E09E]/50 hover:text-white disabled:opacity-50"
                       >
                         <KeyRound className="h-3.5 w-3.5" /> {c.reset}
                       </button>

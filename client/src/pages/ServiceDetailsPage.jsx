@@ -82,7 +82,7 @@ export function ServiceDetailsPage() {
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link
             to={backPath}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#A7B4D1] transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#A6C6BC] transition-colors hover:text-white"
           >
             <BackArrow className="h-4 w-4" />
             <span>{t.common.backToServices}</span>
@@ -90,21 +90,21 @@ export function ServiceDetailsPage() {
 
           <FadeInSection className="mt-8">
             <div className="aurora-panel relative overflow-hidden rounded-3xl p-8 sm:p-12">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00C8B4]/70 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#53E09E]/70 to-transparent" />
 
               <div className="flex flex-wrap items-center gap-4">
                 <div
                   className={`flex h-14 w-14 items-center justify-center rounded-2xl border ${
                     isSoftware
-                      ? 'border-[#00C8B4]/40 bg-[#00C8B4]/15 text-[#3DDBC9]'
-                      : 'border-[#00C8B4]/40 bg-[#00C8B4]/15 text-[#2DD4BF]'
+                      ? 'border-[#53E09E]/40 bg-[#53E09E]/15 text-[#6EE7B7]'
+                      : 'border-[#53E09E]/40 bg-[#53E09E]/15 text-[#34D399]'
                   }`}
                 >
                   <Icon className="h-7 w-7" />
                 </div>
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                    isSoftware ? 'bg-[#00C8B4]/20 text-[#7CEBDD]' : 'bg-[#00C8B4]/20 text-[#5EEAD4]'
+                    isSoftware ? 'bg-[#53E09E]/20 text-[#B6F5DA]' : 'bg-[#53E09E]/20 text-[#8AEBC0]'
                   }`}
                 >
                   {isSoftware ? t.nav.software : t.nav.accounting}
@@ -114,19 +114,19 @@ export function ServiceDetailsPage() {
               <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
                 {pick(service, 'title')}
               </h1>
-              <p className="mt-4 text-lg leading-relaxed text-[#D5DEF0]">{pick(service, 'summary')}</p>
-              <div className="mt-6 border-t border-white/10 pt-6 text-base leading-relaxed text-[#A7B4D1]">
+              <p className="mt-4 text-lg leading-relaxed text-[#D6EDE5]">{pick(service, 'summary')}</p>
+              <div className="mt-6 border-t border-white/10 pt-6 text-base leading-relaxed text-[#A6C6BC]">
                 {pick(service, 'description')}
               </div>
 
               <div className="mt-10 grid gap-8 md:grid-cols-2">
                 {features.length > 0 && (
-                  <div className="rounded-2xl border border-white/10 bg-[#050A16]/55 p-6">
+                  <div className="rounded-2xl border border-white/10 bg-[#041A1B]/55 p-6">
                     <h2 className="text-lg font-bold text-white">{t.servicesPage.featuresTitle}</h2>
                     <ul className="mt-4 space-y-3">
                       {features.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-sm text-[#D5DEF0]">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00C8B4]" />
+                        <li key={item} className="flex items-start gap-2.5 text-sm text-[#D6EDE5]">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#53E09E]" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -135,12 +135,12 @@ export function ServiceDetailsPage() {
                 )}
 
                 {deliverables.length > 0 && (
-                  <div className="rounded-2xl border border-white/10 bg-[#050A16]/55 p-6">
+                  <div className="rounded-2xl border border-white/10 bg-[#041A1B]/55 p-6">
                     <h2 className="text-lg font-bold text-white">{t.servicesPage.deliverablesTitle}</h2>
                     <ul className="mt-4 space-y-3">
                       {deliverables.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-sm text-[#D5DEF0]">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3DDBC9]" />
+                        <li key={item} className="flex items-start gap-2.5 text-sm text-[#D6EDE5]">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6EE7B7]" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -178,7 +178,7 @@ export function ServiceDetailsPage() {
                     className="aurora-panel aurora-panel-hover rounded-2xl p-5"
                   >
                     <h3 className="text-base font-bold text-white">{pick(item, 'title')}</h3>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#A7B4D1]">
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#A6C6BC]">
                       {pick(item, 'summary')}
                     </p>
                   </Link>

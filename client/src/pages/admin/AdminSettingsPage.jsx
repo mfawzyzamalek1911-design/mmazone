@@ -79,58 +79,58 @@ export function AdminSettingsPage() {
         <div className="aurora-panel space-y-5 rounded-2xl p-6">
           <h2 className="text-lg font-bold text-white">{t.admin.labels.brandIdentity}</h2>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">{t.admin.labels.companyName}</label><input required value={form.companyName || ''} onChange={(e) => set('companyName', e.target.value)} className="aurora-input" /></div>
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">Tagline (EN)</label><input dir="ltr" required value={form.taglineEn || ''} onChange={(e) => set('taglineEn', e.target.value)} className="aurora-input" /></div>
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">Tagline (AR)</label><input dir="rtl" required value={form.taglineAr || ''} onChange={(e) => set('taglineAr', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.companyName}</label><input required value={form.companyName || ''} onChange={(e) => set('companyName', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">Tagline (EN)</label><input dir="ltr" required value={form.taglineEn || ''} onChange={(e) => set('taglineEn', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">Tagline (AR)</label><input dir="rtl" required value={form.taglineAr || ''} onChange={(e) => set('taglineAr', e.target.value)} className="aurora-input" /></div>
           </div>
         </div>
 
         <div className="aurora-panel space-y-5 rounded-2xl p-6">
           <h2 className="text-lg font-bold text-white">{t.admin.labels.contactDetails}</h2>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">{t.admin.labels.email}</label><input type="email" dir="ltr" value={form.email || ''} onChange={(e) => set('email', e.target.value)} className="aurora-input" /></div>
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">{t.admin.labels.phone}</label><input dir="ltr" value={form.phone || ''} onChange={(e) => set('phone', e.target.value)} className="aurora-input" /></div>
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">{t.admin.labels.whatsapp}</label><input dir="ltr" value={form.whatsapp || ''} onChange={(e) => set('whatsapp', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.email}</label><input type="email" dir="ltr" value={form.email || ''} onChange={(e) => set('email', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.phone}</label><input dir="ltr" value={form.phone || ''} onChange={(e) => set('phone', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.whatsapp}</label><input dir="ltr" value={form.whatsapp || ''} onChange={(e) => set('whatsapp', e.target.value)} className="aurora-input" /></div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">Address (EN)</label><input dir="ltr" value={form.addressEn || ''} onChange={(e) => set('addressEn', e.target.value)} className="aurora-input" /></div>
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">Address (AR)</label><input dir="rtl" value={form.addressAr || ''} onChange={(e) => set('addressAr', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">Address (EN)</label><input dir="ltr" value={form.addressEn || ''} onChange={(e) => set('addressEn', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">Address (AR)</label><input dir="rtl" value={form.addressAr || ''} onChange={(e) => set('addressAr', e.target.value)} className="aurora-input" /></div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">Working Hours (EN)</label><input dir="ltr" value={form.workingHoursEn || ''} onChange={(e) => set('workingHoursEn', e.target.value)} className="aurora-input" /></div>
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">Working Hours (AR)</label><input dir="rtl" value={form.workingHoursAr || ''} onChange={(e) => set('workingHoursAr', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">Working Hours (EN)</label><input dir="ltr" value={form.workingHoursEn || ''} onChange={(e) => set('workingHoursEn', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">Working Hours (AR)</label><input dir="rtl" value={form.workingHoursAr || ''} onChange={(e) => set('workingHoursAr', e.target.value)} className="aurora-input" /></div>
           </div>
         </div>
 
         <div className="aurora-panel space-y-5 rounded-2xl p-6">
           <div>
             <h2 className="text-lg font-bold text-white">Verified Company Statistics (Optional)</h2>
-            <p className="mt-1 text-xs text-[#A7B4D1]">Leave blank to display only live database counts on the homepage.</p>
+            <p className="mt-1 text-xs text-[#A6C6BC]">Leave blank to display only live database counts on the homepage.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">{t.admin.labels.yearsExperience}</label><input value={form.yearsExperience || ''} onChange={(e) => set('yearsExperience', e.target.value)} className="aurora-input" /></div>
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">{t.admin.labels.organizationsServed}</label><input value={form.clientsServed || ''} onChange={(e) => set('clientsServed', e.target.value)} className="aurora-input" /></div>
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">{t.admin.labels.projectsDelivered}</label><input value={form.projectsDelivered || ''} onChange={(e) => set('projectsDelivered', e.target.value)} className="aurora-input" /></div>
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">{t.admin.labels.responseTimeTarget}</label><input value={form.responseTimeTarget || ''} onChange={(e) => set('responseTimeTarget', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.yearsExperience}</label><input value={form.yearsExperience || ''} onChange={(e) => set('yearsExperience', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.organizationsServed}</label><input value={form.clientsServed || ''} onChange={(e) => set('clientsServed', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.projectsDelivered}</label><input value={form.projectsDelivered || ''} onChange={(e) => set('projectsDelivered', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.responseTimeTarget}</label><input value={form.responseTimeTarget || ''} onChange={(e) => set('responseTimeTarget', e.target.value)} className="aurora-input" /></div>
           </div>
         </div>
 
         <div className="aurora-panel space-y-5 rounded-2xl p-6">
           <h2 className="text-lg font-bold text-white">{t.admin.labels.seoDefaults}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">SEO Title (EN)</label><input dir="ltr" required value={form.seoTitleEn || ''} onChange={(e) => set('seoTitleEn', e.target.value)} className="aurora-input" /></div>
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">SEO Title (AR)</label><input dir="rtl" required value={form.seoTitleAr || ''} onChange={(e) => set('seoTitleAr', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">SEO Title (EN)</label><input dir="ltr" required value={form.seoTitleEn || ''} onChange={(e) => set('seoTitleEn', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">SEO Title (AR)</label><input dir="rtl" required value={form.seoTitleAr || ''} onChange={(e) => set('seoTitleAr', e.target.value)} className="aurora-input" /></div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">SEO Description (EN)</label><textarea rows={2} dir="ltr" required value={form.seoDescriptionEn || ''} onChange={(e) => set('seoDescriptionEn', e.target.value)} className="aurora-input" /></div>
-            <div><label className="mb-1 block text-xs text-[#D5DEF0]">SEO Description (AR)</label><textarea rows={2} dir="rtl" required value={form.seoDescriptionAr || ''} onChange={(e) => set('seoDescriptionAr', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">SEO Description (EN)</label><textarea rows={2} dir="ltr" required value={form.seoDescriptionEn || ''} onChange={(e) => set('seoDescriptionEn', e.target.value)} className="aurora-input" /></div>
+            <div><label className="mb-1 block text-xs text-[#D6EDE5]">SEO Description (AR)</label><textarea rows={2} dir="rtl" required value={form.seoDescriptionAr || ''} onChange={(e) => set('seoDescriptionAr', e.target.value)} className="aurora-input" /></div>
           </div>
         </div>
       </form>
 
       <form onSubmit={handlePasswordChange} className="aurora-panel space-y-5 rounded-2xl p-6">
         <div className="flex items-center gap-2.5">
-          <Lock className="h-5 w-5 text-[#2DD4BF]" />
+          <Lock className="h-5 w-5 text-[#34D399]" />
           <h2 className="text-lg font-bold text-white">{t.admin.security}</h2>
         </div>
 
@@ -141,8 +141,8 @@ export function AdminSettingsPage() {
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <div><label className="mb-1 block text-xs text-[#D5DEF0]">{t.admin.labels.currentPassword}</label><input type="password" dir="ltr" required value={pwdForm.currentPassword} onChange={(e) => setPwdForm((p) => ({ ...p, currentPassword: e.target.value }))} className="aurora-input" /></div>
-          <div><label className="mb-1 block text-xs text-[#D5DEF0]">New Password (min 8 chars)</label><input type="password" dir="ltr" required minLength={8} value={pwdForm.newPassword} onChange={(e) => setPwdForm((p) => ({ ...p, newPassword: e.target.value }))} className="aurora-input" /></div>
+          <div><label className="mb-1 block text-xs text-[#D6EDE5]">{t.admin.labels.currentPassword}</label><input type="password" dir="ltr" required value={pwdForm.currentPassword} onChange={(e) => setPwdForm((p) => ({ ...p, currentPassword: e.target.value }))} className="aurora-input" /></div>
+          <div><label className="mb-1 block text-xs text-[#D6EDE5]">New Password (min 8 chars)</label><input type="password" dir="ltr" required minLength={8} value={pwdForm.newPassword} onChange={(e) => setPwdForm((p) => ({ ...p, newPassword: e.target.value }))} className="aurora-input" /></div>
         </div>
         <button type="submit" className="aurora-btn-secondary rounded-xl px-5 py-2.5 text-sm font-semibold">
           Update Password
