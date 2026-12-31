@@ -50,9 +50,9 @@ export function AdminLoginPage() {
         <button
           type="button"
           onClick={toggleLang}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-[#EAF0FA] hover:border-[#2F6BFF]/50"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-[#EAF0FA] hover:border-[#00C8B4]/50"
         >
-          <Globe className="h-3.5 w-3.5 text-[#5B8CFF]" />
+          <Globe className="h-3.5 w-3.5 text-[#2DD4BF]" />
           <span>{t.nav.switchLang}</span>
         </button>
       </div>

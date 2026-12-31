@@ -90,21 +90,21 @@ export function ServiceDetailsPage() {
 
           <FadeInSection className="mt-8">
             <div className="aurora-panel relative overflow-hidden rounded-3xl p-8 sm:p-12">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2F6BFF]/70 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00C8B4]/70 to-transparent" />
 
               <div className="flex flex-wrap items-center gap-4">
                 <div
                   className={`flex h-14 w-14 items-center justify-center rounded-2xl border ${
                     isSoftware
-                      ? 'border-[#2F6BFF]/40 bg-[#2F6BFF]/15 text-[#7AA6FF]'
-                      : 'border-[#2F6BFF]/40 bg-[#2F6BFF]/15 text-[#5B8CFF]'
+                      ? 'border-[#00C8B4]/40 bg-[#00C8B4]/15 text-[#3DDBC9]'
+                      : 'border-[#00C8B4]/40 bg-[#00C8B4]/15 text-[#2DD4BF]'
                   }`}
                 >
                   <Icon className="h-7 w-7" />
                 </div>
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                    isSoftware ? 'bg-[#2F6BFF]/20 text-[#A9C4FF]' : 'bg-[#2F6BFF]/20 text-[#8FB4FF]'
+                    isSoftware ? 'bg-[#00C8B4]/20 text-[#7CEBDD]' : 'bg-[#00C8B4]/20 text-[#5EEAD4]'
                   }`}
                 >
                   {isSoftware ? t.nav.software : t.nav.accounting}
@@ -126,7 +126,7 @@ export function ServiceDetailsPage() {
                     <ul className="mt-4 space-y-3">
                       {features.map((item) => (
                         <li key={item} className="flex items-start gap-2.5 text-sm text-[#D5DEF0]">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6BFF]" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00C8B4]" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -140,7 +140,7 @@ export function ServiceDetailsPage() {
                     <ul className="mt-4 space-y-3">
                       {deliverables.map((item) => (
                         <li key={item} className="flex items-start gap-2.5 text-sm text-[#D5DEF0]">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7AA6FF]" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3DDBC9]" />
                           <span>{item}</span>
                         </li>
                       ))}

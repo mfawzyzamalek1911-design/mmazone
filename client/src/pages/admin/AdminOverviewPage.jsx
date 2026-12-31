@@ -38,12 +38,12 @@ export function AdminOverviewPage() {
 
   const counts = data?.counts || {};
   const cards = [
-    { label: t.admin.services, value: counts.services ?? 0, sub: `${counts.softwareServices ?? 0} / ${counts.accountingServices ?? 0}`, icon: Briefcase, to: '/admin/services', color: 'text-[#7AA6FF]' },
-    { label: t.admin.projects, value: counts.projects ?? 0, sub: `${counts.publishedProjects ?? 0} ${t.common.published}`, icon: FolderKanban, to: '/admin/projects', color: 'text-[#5B8CFF]' },
+    { label: t.admin.services, value: counts.services ?? 0, sub: `${counts.softwareServices ?? 0} / ${counts.accountingServices ?? 0}`, icon: Briefcase, to: '/admin/services', color: 'text-[#3DDBC9]' },
+    { label: t.admin.projects, value: counts.projects ?? 0, sub: `${counts.publishedProjects ?? 0} ${t.common.published}`, icon: FolderKanban, to: '/admin/projects', color: 'text-[#2DD4BF]' },
     { label: t.admin.requests, value: counts.requests ?? 0, sub: `${counts.newRequests ?? 0} NEW`, icon: Inbox, to: '/admin/requests', color: 'text-emerald-400' },
     { label: t.admin.messages, value: counts.messages ?? 0, sub: `${counts.unreadMessages ?? 0} UNREAD`, icon: Mail, to: '/admin/messages', color: 'text-amber-400' },
-    { label: t.admin.team, value: counts.team ?? 0, sub: '', icon: Users, to: '/admin/team', color: 'text-[#A9C4FF]' },
-    { label: t.admin.testimonials, value: counts.publishedTestimonials ?? 0, sub: t.common.published, icon: MessageSquareQuote, to: '/admin/testimonials', color: 'text-[#8FB4FF]' },
+    { label: t.admin.team, value: counts.team ?? 0, sub: '', icon: Users, to: '/admin/team', color: 'text-[#7CEBDD]' },
+    { label: t.admin.testimonials, value: counts.publishedTestimonials ?? 0, sub: t.common.published, icon: MessageSquareQuote, to: '/admin/testimonials', color: 'text-[#5EEAD4]' },
   ];
 
   return (
@@ -78,7 +78,7 @@ export function AdminOverviewPage() {
         <div className="aurora-panel rounded-2xl p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-white">{t.admin.requests}</h2>
-            <Link to="/admin/requests" className="text-xs font-semibold text-[#8FB4FF] hover:underline">
+            <Link to="/admin/requests" className="text-xs font-semibold text-[#5EEAD4] hover:underline">
               {t.common.viewAll}
             </Link>
           </div>
@@ -92,7 +92,7 @@ export function AdminOverviewPage() {
                     <p className="truncate text-sm font-semibold text-white">{req.customerName}</p>
                     <p className="truncate text-xs text-[#A7B4D1]">{req.serviceName}</p>
                   </div>
-                  <span className="shrink-0 rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#8FB4FF]">
+                  <span className="shrink-0 rounded-full border border-[#00C8B4]/30 bg-[#00C8B4]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#5EEAD4]">
                     {req.status}
                   </span>
                 </div>
@@ -104,7 +104,7 @@ export function AdminOverviewPage() {
         <div className="aurora-panel rounded-2xl p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-white">{t.admin.messages}</h2>
-            <Link to="/admin/messages" className="text-xs font-semibold text-[#8FB4FF] hover:underline">
+            <Link to="/admin/messages" className="text-xs font-semibold text-[#5EEAD4] hover:underline">
               {t.common.viewAll}
             </Link>
           </div>

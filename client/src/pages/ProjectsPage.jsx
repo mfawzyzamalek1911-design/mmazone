@@ -65,7 +65,7 @@ export function ProjectsPage() {
       <section className="pb-16 pt-14 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 px-3.5 py-1 text-xs font-semibold text-[#8FB4FF]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#00C8B4]/30 bg-[#00C8B4]/10 px-3.5 py-1 text-xs font-semibold text-[#5EEAD4]">
               <FolderKanban className="h-3.5 w-3.5" />
               <span>{t.projectsPage.badge}</span>
             </span>
@@ -86,8 +86,8 @@ export function ProjectsPage() {
                   onClick={() => setSelectedCategory('all')}
                   className={`rounded-xl px-4 py-2 text-sm font-medium transition-all focus-ring ${
                     selectedCategory === 'all'
-                      ? 'bg-gradient-to-r from-[#2F6BFF] to-[#2F6BFF] text-white shadow-glow'
-                      : 'border border-white/10 bg-[#0B1630]/75 text-[#D5DEF0] hover:border-[#2F6BFF]/40 hover:text-white'
+                      ? 'bg-gradient-to-r from-[#00C8B4] to-[#00C8B4] text-[#04121C] shadow-glow'
+                      : 'border border-white/10 bg-[#0B1630]/75 text-[#D5DEF0] hover:border-[#00C8B4]/40 hover:text-white'
                   }`}
                 >
                   {t.projectsPage.allCategories}
@@ -99,8 +99,8 @@ export function ProjectsPage() {
                     onClick={() => setSelectedCategory(cat.value)}
                     className={`rounded-xl px-4 py-2 text-sm font-medium transition-all focus-ring ${
                       selectedCategory === cat.value
-                        ? 'bg-gradient-to-r from-[#2F6BFF] to-[#2F6BFF] text-white shadow-glow'
-                        : 'border border-white/10 bg-[#0B1630]/75 text-[#D5DEF0] hover:border-[#2F6BFF]/40 hover:text-white'
+                        ? 'bg-gradient-to-r from-[#00C8B4] to-[#00C8B4] text-[#04121C] shadow-glow'
+                        : 'border border-white/10 bg-[#0B1630]/75 text-[#D5DEF0] hover:border-[#00C8B4]/40 hover:text-white'
                     }`}
                   >
                     {cat.label}

@@ -33,7 +33,7 @@ export function AboutPage() {
       <section className="pb-16 pt-14 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 px-3.5 py-1 text-xs font-semibold text-[#8FB4FF]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#00C8B4]/30 bg-[#00C8B4]/10 px-3.5 py-1 text-xs font-semibold text-[#5EEAD4]">
               <Compass className="h-3.5 w-3.5" />
               <span>{t.aboutPage.badge}</span>
             </span>
@@ -46,7 +46,7 @@ export function AboutPage() {
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             <FadeInSection>
               <div className="aurora-panel h-full rounded-3xl p-8 sm:p-10">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 text-[#7AA6FF]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#00C8B4]/40 bg-[#00C8B4]/15 text-[#3DDBC9]">
                   <Target className="h-6 w-6" />
                 </div>
                 <h2 className="mt-5 text-2xl font-bold text-white">{t.aboutPage.missionTitle}</h2>
@@ -56,7 +56,7 @@ export function AboutPage() {
 
             <FadeInSection delay={0.1}>
               <div className="aurora-panel h-full rounded-3xl p-8 sm:p-10">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 text-[#5B8CFF]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#00C8B4]/40 bg-[#00C8B4]/15 text-[#2DD4BF]">
                   <Eye className="h-6 w-6" />
                 </div>
                 <h2 className="mt-5 text-2xl font-bold text-white">{t.aboutPage.visionTitle}</h2>
@@ -71,7 +71,7 @@ export function AboutPage() {
               {t.aboutPage.values.map((val) => (
                 <StaggerItem key={val.title}>
                   <div className="aurora-panel aurora-panel-hover flex h-full items-start gap-4 rounded-2xl p-7">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 text-[#8FB4FF]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#00C8B4]/30 bg-[#00C8B4]/10 text-[#5EEAD4]">
                       <ShieldCheck className="h-5 w-5" />
                     </div>
                     <div>

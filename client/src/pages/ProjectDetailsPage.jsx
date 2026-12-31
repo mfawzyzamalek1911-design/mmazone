@@ -87,15 +87,15 @@ export function ProjectDetailsPage() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2F6BFF]/25 via-[#0B1630] to-[#2F6BFF]/20">
-                    <FolderKanban className="h-16 w-16 text-[#7AA6FF]/70" />
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#00C8B4]/25 via-[#0B1630] to-[#00C8B4]/20">
+                    <FolderKanban className="h-16 w-16 text-[#3DDBC9]/70" />
                   </div>
                 )}
               </div>
 
               <div className="p-8 sm:p-12">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/15 px-3 py-1 text-xs font-semibold text-[#8FB4FF]">
+                  <span className="rounded-full border border-[#00C8B4]/30 bg-[#00C8B4]/15 px-3 py-1 text-xs font-semibold text-[#5EEAD4]">
                     {pick(project, 'categoryLabel')}
                   </span>
                   {formattedDate && (

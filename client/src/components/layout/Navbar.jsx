@@ -56,7 +56,7 @@ export function Navbar() {
               className={({ isActive }) =>
                 `whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors focus-ring xl:px-3 xl:text-sm ${
                   isActive
-                    ? 'bg-[#2F6BFF]/20 text-white'
+                    ? 'bg-[#00C8B4]/20 text-white'
                     : 'text-[#D5DEF0] hover:bg-white/[0.06] hover:text-white'
                 }`
               }
@@ -70,10 +70,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLang}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs font-medium text-[#EAF0FA] transition-colors hover:border-[#2F6BFF]/50 hover:bg-[#2F6BFF]/10 focus-ring xl:px-3.5 xl:text-sm"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs font-medium text-[#EAF0FA] transition-colors hover:border-[#00C8B4]/50 hover:bg-[#00C8B4]/10 focus-ring xl:px-3.5 xl:text-sm"
             aria-label="Switch language"
           >
-            <Globe className="h-4 w-4 shrink-0 text-[#5B8CFF]" />
+            <Globe className="h-4 w-4 shrink-0 text-[#2DD4BF]" />
             <span>{t.nav.switchLang}</span>
           </button>
 
@@ -98,10 +98,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLang}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-[#EAF0FA] hover:border-[#2F6BFF]/50 focus-ring"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-[#EAF0FA] hover:border-[#00C8B4]/50 focus-ring"
             aria-label="Switch language"
           >
-            <Globe className="h-3.5 w-3.5 text-[#5B8CFF]" />
+            <Globe className="h-3.5 w-3.5 text-[#2DD4BF]" />
             <span>{t.nav.switchLang}</span>
           </button>
 
@@ -135,7 +135,7 @@ export function Navbar() {
                   end={item.end}
                   className={({ isActive }) =>
                     `rounded-xl px-4 py-3 text-base font-medium transition-colors ${
-                      isActive ? 'bg-[#2F6BFF]/20 text-white' : 'text-[#D5DEF0] hover:bg-white/[0.06] hover:text-white'
+                      isActive ? 'bg-[#00C8B4]/20 text-white' : 'text-[#D5DEF0] hover:bg-white/[0.06] hover:text-white'
                     }`
                   }
                 >

@@ -56,12 +56,12 @@ export function AdminClientsPage() {
       {error && <p className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-200">{error}</p>}
 
       {issued && (
-        <div className="mt-4 rounded-xl border border-[#2F6BFF]/40 bg-[#2F6BFF]/10 p-4">
+        <div className="mt-4 rounded-xl border border-[#00C8B4]/40 bg-[#00C8B4]/10 p-4">
           <p className="text-sm font-semibold text-white">{c.issuedTitle}</p>
           <p className="mt-1 text-xs text-[#D5DEF0]">
             {issued.client.name} · <span dir="ltr">{issued.client.email}</span>
           </p>
-          <p className="mt-3 font-mono text-lg font-bold text-[#8FB4FF]" dir="ltr">{issued.password}</p>
+          <p className="mt-3 font-mono text-lg font-bold text-[#5EEAD4]" dir="ltr">{issued.password}</p>
           <p className="mt-2 text-xs text-[#A7B4D1]">{c.issuedHint}</p>
           <button type="button" onClick={() => setIssued(null)} className="mt-3 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] hover:text-white">
             {t.common.close}
@@ -99,7 +99,7 @@ export function AdminClientsPage() {
                           type="button"
                           disabled={busy === cl.id}
                           onClick={() => resetPassword(cl)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#2F6BFF]/50 bg-[#2F6BFF]/15 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#00C8B4]/50 bg-[#00C8B4]/15 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
                         >
                           <KeyRound className="h-3.5 w-3.5" /> {c.confirmYes}
                         </button>
@@ -116,7 +116,7 @@ export function AdminClientsPage() {
                         type="button"
                         disabled={busy === cl.id}
                         onClick={() => setConfirming(cl.id)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] hover:border-[#2F6BFF]/50 hover:text-white disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] hover:border-[#00C8B4]/50 hover:text-white disabled:opacity-50"
                       >
                         <KeyRound className="h-3.5 w-3.5" /> {c.reset}
                       </button>

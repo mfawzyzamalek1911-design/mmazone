@@ -24,7 +24,7 @@ export function Footer() {
               <MmaZoneLogo />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#A7B4D1]">{t.footer.desc}</p>
-            <p className="mt-4 text-xs font-medium tracking-wide text-[#8FB4FF]">
+            <p className="mt-4 text-xs font-medium tracking-wide text-[#5EEAD4]">
               {lang === 'ar' ? settings?.taglineAr : settings?.taglineEn}
             </p>
           </div>
@@ -54,7 +54,7 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/contact?tab=request" className="transition-colors hover:text-[#8FB4FF]">
+                  <Link to="/contact?tab=request" className="transition-colors hover:text-[#5EEAD4]">
                     {t.footer.directRequest}
                   </Link>
                 </li>
@@ -86,7 +86,7 @@ export function Footer() {
               <ul className="mt-4 space-y-3 text-sm text-[#A7B4D1]">
                 {settings?.email && (
                   <li className="flex items-start gap-2.5">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6BFF]" />
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#00C8B4]" />
                     <a href={`mailto:${settings.email}`} className="break-all transition-colors hover:text-white">
                       {settings.email}
                     </a>
@@ -94,7 +94,7 @@ export function Footer() {
                 )}
                 {footerContacts.length > 0 ? (
                   <li className="flex items-start gap-2.5">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6BFF]" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#00C8B4]" />
                     <ul className="space-y-2">
                       {footerContacts.map((c) => {
                         const digits = String(c.phone || '').replace(/[^0-9]/g, '');
@@ -111,7 +111,7 @@ export function Footer() {
                               rel="noopener noreferrer"
                               aria-label={`WhatsApp ${who}`}
                               title={`WhatsApp ${who}`}
-                              className="ms-2 inline-flex h-5 w-5 translate-y-0.5 items-center justify-center rounded text-[#5B8CFF] transition-colors hover:text-[#8FB4FF]"
+                              className="ms-2 inline-flex h-5 w-5 translate-y-0.5 items-center justify-center rounded text-[#2DD4BF] transition-colors hover:text-[#5EEAD4]"
                             >
                               <WhatsAppIcon className="h-3.5 w-3.5" />
                             </a>
@@ -122,7 +122,7 @@ export function Footer() {
                   </li>
                 ) : settings?.phone ? (
                   <li className="flex items-start gap-2.5">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6BFF]" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#00C8B4]" />
                     <a href={`tel:${settings.phone}`} dir="ltr" className="transition-colors hover:text-white">
                       {settings.phone}
                     </a>
@@ -130,7 +130,7 @@ export function Footer() {
                 ) : null}
                 {address && (
                   <li className="flex items-start gap-2.5">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6BFF]" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#00C8B4]" />
                     <span>{address}</span>
                   </li>
                 )}
@@ -140,9 +140,9 @@ export function Footer() {
                 <li className="pt-2">
                   <Link
                     to="/admin"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#D5DEF0] transition-colors hover:border-[#2F6BFF]/50 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#D5DEF0] transition-colors hover:border-[#00C8B4]/50 hover:text-white"
                   >
-                    <Lock className="h-3.5 w-3.5 text-[#7AA6FF]" />
+                    <Lock className="h-3.5 w-3.5 text-[#3DDBC9]" />
                     <span>{t.footer.adminPortal}</span>
                   </Link>
                 </li>

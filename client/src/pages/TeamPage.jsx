@@ -36,7 +36,7 @@ export function TeamPage() {
       <section className="pb-16 pt-14 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 px-3.5 py-1 text-xs font-semibold text-[#A9C4FF]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#00C8B4]/40 bg-[#00C8B4]/15 px-3.5 py-1 text-xs font-semibold text-[#7CEBDD]">
               <Users className="h-3.5 w-3.5" />
               <span>{t.teamPage.badge}</span>
             </span>
@@ -77,14 +77,14 @@ export function TeamPage() {
                             className="h-full w-full object-cover object-top"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2F6BFF]/20 to-[#2F6BFF]/20">
-                            <Users className="h-14 w-14 text-[#7AA6FF]/70" />
+                          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#00C8B4]/20 to-[#00C8B4]/20">
+                            <Users className="h-14 w-14 text-[#3DDBC9]/70" />
                           </div>
                         )}
                       </div>
                       <div className="flex flex-1 flex-col p-6">
                         <h2 className="text-lg font-bold text-white">{pick(member, 'name')}</h2>
-                        <p className="mt-1 text-sm font-medium text-[#5B8CFF]">{pick(member, 'role')}</p>
+                        <p className="mt-1 text-sm font-medium text-[#2DD4BF]">{pick(member, 'role')}</p>
                         {pick(member, 'bio') && (
                           <p className="mt-3 flex-1 text-sm leading-relaxed text-[#A7B4D1]">
                             {pick(member, 'bio')}
@@ -97,7 +97,7 @@ export function TeamPage() {
                                 href={`mailto:${member.email}`}
                                 className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D5DEF0] hover:text-white"
                               >
-                                <Mail className="h-3.5 w-3.5 text-[#2F6BFF]" />
+                                <Mail className="h-3.5 w-3.5 text-[#00C8B4]" />
                                 <span>{t.teamPage.emailLabel}</span>
                               </a>
                             )}
@@ -108,7 +108,7 @@ export function TeamPage() {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D5DEF0] hover:text-white"
                               >
-                                <Linkedin className="h-3.5 w-3.5 text-[#7AA6FF]" />
+                                <Linkedin className="h-3.5 w-3.5 text-[#3DDBC9]" />
                                 <span>{t.teamPage.linkedinLabel}</span>
                               </a>
                             )}

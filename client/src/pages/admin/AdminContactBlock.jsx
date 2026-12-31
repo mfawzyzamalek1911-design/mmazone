@@ -36,7 +36,7 @@ export function AdminContactBlock({ phone, email, subject, quote, labels }) {
         {hasPhone && (
           <a
             href={`tel:+${intl}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] transition-colors hover:border-[#2F6BFF]/50 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] transition-colors hover:border-[#00C8B4]/50 hover:text-white"
           >
             <Phone className="h-3.5 w-3.5" /> {labels.call}
           </a>
@@ -56,7 +56,7 @@ export function AdminContactBlock({ phone, email, subject, quote, labels }) {
           <button
             type="button"
             onClick={copyNumber}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] transition-colors hover:border-[#2F6BFF]/50 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] transition-colors hover:border-[#00C8B4]/50 hover:text-white"
           >
             <Copy className="h-3.5 w-3.5" /> {copied ? labels.copied : labels.copy}
           </button>
@@ -64,7 +64,7 @@ export function AdminContactBlock({ phone, email, subject, quote, labels }) {
         {mailto && (
           <a
             href={mailto}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2F6BFF]/25"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#00C8B4]/40 bg-[#00C8B4]/15 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#00C8B4]/25"
           >
             <Mail className="h-3.5 w-3.5" /> {labels.reply}
           </a>

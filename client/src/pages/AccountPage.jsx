@@ -149,10 +149,10 @@ export function AccountPage() {
                 <li key={r.id} className="rounded-xl border border-white/10 bg-[#050A16]/60 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-semibold text-white">
-                      {r.refNo ? <span className="me-2 font-mono text-xs text-[#8FB4FF]">#{String(r.refNo).padStart(4, '0')}</span> : null}
+                      {r.refNo ? <span className="me-2 font-mono text-xs text-[#5EEAD4]">#{String(r.refNo).padStart(4, '0')}</span> : null}
                       {r.serviceName}
                     </p>
-                    <span className="rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#8FB4FF]">
+                    <span className="rounded-full border border-[#00C8B4]/30 bg-[#00C8B4]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#5EEAD4]">
                       {statusLabel(r.clientStatus)}
                     </span>
                   </div>

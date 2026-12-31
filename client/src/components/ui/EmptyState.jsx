@@ -4,7 +4,7 @@ export function EmptyState({ icon: Icon, title, description, actionLabel, action
   return (
     <div className="aurora-panel flex flex-col items-center justify-center rounded-3xl px-6 py-14 text-center sm:px-10">
       {Icon && (
-        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#2F6BFF]/35 bg-gradient-to-br from-[#2F6BFF]/20 to-[#2F6BFF]/20 text-[#8FB4FF]">
+        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#00C8B4]/35 bg-gradient-to-br from-[#00C8B4]/20 to-[#00C8B4]/20 text-[#5EEAD4]">
           <Icon className="h-6 w-6" />
         </div>
       )}

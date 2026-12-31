@@ -88,7 +88,7 @@ export function AdminRequestsPage() {
                   <tr key={r.id} className="hover:bg-white/[0.02]">
                     <td className="px-5 py-4">
                       <p className="font-semibold text-white">
-                        {r.refNo ? <span className="me-2 font-mono text-xs text-[#8FB4FF]">#{String(r.refNo).padStart(4, '0')}</span> : null}
+                        {r.refNo ? <span className="me-2 font-mono text-xs text-[#5EEAD4]">#{String(r.refNo).padStart(4, '0')}</span> : null}
                         {r.customerName}
                       </p>
                       <p className="text-xs text-[#A7B4D1]" dir="ltr">{r.email}</p>
@@ -96,13 +96,13 @@ export function AdminRequestsPage() {
                     <td className="px-5 py-4 text-xs text-[#D5DEF0]">{r.serviceName}</td>
                     <td className="px-5 py-4 text-xs text-[#A7B4D1]">{t.admin.methods?.[r.preferredMethod] || r.preferredMethod}</td>
                     <td className="px-5 py-4">
-                      <span className="rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#8FB4FF]">
+                      <span className="rounded-full border border-[#00C8B4]/30 bg-[#00C8B4]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#5EEAD4]">
                         {t.admin.statuses?.[r.status] || r.status}
                       </span>
                     </td>
                     <td className="px-5 py-4 text-end">
                       <div className="inline-flex items-center gap-2">
-                        <button type="button" onClick={() => openItem(r)} className="rounded-lg border border-white/10 p-2 text-[#D5DEF0] hover:border-[#2F6BFF]/50 hover:text-white"><Eye className="h-4 w-4" /></button>
+                        <button type="button" onClick={() => openItem(r)} className="rounded-lg border border-white/10 p-2 text-[#D5DEF0] hover:border-[#00C8B4]/50 hover:text-white"><Eye className="h-4 w-4" /></button>
                         <button type="button" onClick={() => handleDelete(r.id)} className="rounded-lg border border-red-500/20 p-2 text-red-300 hover:bg-red-500/15"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>
@@ -119,7 +119,7 @@ export function AdminRequestsPage() {
           <div className="aurora-panel max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h2 className="text-xl font-bold text-white">
-                {active.refNo ? <span className="me-2 font-mono text-sm text-[#8FB4FF]">#{String(active.refNo).padStart(4, '0')}</span> : null}
+                {active.refNo ? <span className="me-2 font-mono text-sm text-[#5EEAD4]">#{String(active.refNo).padStart(4, '0')}</span> : null}
                 {active.customerName}
               </h2>
               <button type="button" onClick={() => setActive(null)} className="rounded-lg p-1.5 text-[#A7B4D1] hover:text-white"><X className="h-5 w-5" /></button>
@@ -129,7 +129,7 @@ export function AdminRequestsPage() {
                 <div className="rounded-xl bg-[#050A16]/60 p-3"><p className="text-xs text-[#7C8CB0]">{t.admin.table.email}</p><p className="text-white" dir="ltr">{active.email}</p></div>
                 <div className="rounded-xl bg-[#050A16]/60 p-3"><p className="text-xs text-[#7C8CB0]">{t.admin.table.phone}</p><p className="text-white" dir="ltr">{active.phone}</p></div>
               </div>
-              <div className="rounded-xl bg-[#050A16]/60 p-3"><p className="text-xs text-[#7C8CB0]">{t.admin.labels.service}</p><p className="font-semibold text-[#8FB4FF]">{active.serviceName}</p></div>
+              <div className="rounded-xl bg-[#050A16]/60 p-3"><p className="text-xs text-[#7C8CB0]">{t.admin.labels.service}</p><p className="font-semibold text-[#5EEAD4]">{active.serviceName}</p></div>
               {active.budget && <div className="rounded-xl bg-[#050A16]/60 p-3"><p className="text-xs text-[#7C8CB0]">{t.admin.labels.budget}</p><p className="text-white">{active.budget}</p></div>}
               <div className="rounded-xl bg-[#050A16]/60 p-3"><p className="text-xs text-[#7C8CB0]">{t.admin.labels.description}</p><p className="mt-1 whitespace-pre-line text-[#D5DEF0]">{active.description}</p></div>
 

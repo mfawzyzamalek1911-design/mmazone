@@ -156,7 +156,7 @@ export function AdminTeamPage() {
                 members.map((m) => (
                   <tr key={m.id} className="hover:bg-white/[0.02]">
                     <td className="px-5 py-4 font-semibold text-white">{pick(m, 'name')}</td>
-                    <td className="px-5 py-4 text-xs text-[#5B8CFF]">{pick(m, 'role')}</td>
+                    <td className="px-5 py-4 text-xs text-[#2DD4BF]">{pick(m, 'role')}</td>
                     <td className="px-5 py-4 text-xs">
                       <span className={`rounded-full px-2.5 py-1 font-medium ${m.published ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/10 text-[#A7B4D1]'}`}>
                         {m.published ? t.common.published : t.common.draft}
@@ -164,7 +164,7 @@ export function AdminTeamPage() {
                     </td>
                     <td className="px-5 py-4 text-end">
                       <div className="inline-flex items-center gap-2">
-                        <button type="button" onClick={() => openEdit(m)} className="rounded-lg border border-white/10 p-2 text-[#D5DEF0] hover:border-[#2F6BFF]/50 hover:text-white"><Pencil className="h-4 w-4" /></button>
+                        <button type="button" onClick={() => openEdit(m)} className="rounded-lg border border-white/10 p-2 text-[#D5DEF0] hover:border-[#00C8B4]/50 hover:text-white"><Pencil className="h-4 w-4" /></button>
                         <button type="button" onClick={() => handleDelete(m.id)} className="rounded-lg border border-red-500/20 p-2 text-red-300 hover:bg-red-500/15"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>

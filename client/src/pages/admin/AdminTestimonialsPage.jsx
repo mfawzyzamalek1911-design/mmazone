@@ -145,7 +145,7 @@ export function AdminTestimonialsPage() {
                     </td>
                     <td className="px-5 py-4 text-end">
                       <div className="inline-flex items-center gap-2">
-                        <button type="button" onClick={() => openEdit(item)} className="rounded-lg border border-white/10 p-2 text-[#D5DEF0] hover:border-[#2F6BFF]/50 hover:text-white"><Pencil className="h-4 w-4" /></button>
+                        <button type="button" onClick={() => openEdit(item)} className="rounded-lg border border-white/10 p-2 text-[#D5DEF0] hover:border-[#00C8B4]/50 hover:text-white"><Pencil className="h-4 w-4" /></button>
                         <button type="button" onClick={() => handleDelete(item.id)} className="rounded-lg border border-red-500/20 p-2 text-red-300 hover:bg-red-500/15"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>

@@ -17,8 +17,8 @@ export function ProjectCard({ project }) {
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2F6BFF]/20 via-[#0B1630] to-[#2F6BFF]/20">
-            <FolderKanban className="h-12 w-12 text-[#7AA6FF]/70" />
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#00C8B4]/20 via-[#0B1630] to-[#00C8B4]/20">
+            <FolderKanban className="h-12 w-12 text-[#3DDBC9]/70" />
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#050A16]/80 via-transparent to-transparent" />
@@ -29,7 +29,7 @@ export function ProjectCard({ project }) {
 
       <div className="flex flex-1 flex-col p-6">
         <Link to={`/projects/${project.slug}`} className="focus-ring">
-          <h3 className="text-lg font-bold text-white transition-colors group-hover:text-[#8FB4FF]">
+          <h3 className="text-lg font-bold text-white transition-colors group-hover:text-[#5EEAD4]">
             {pick(project, 'title')}
           </h3>
         </Link>
@@ -53,7 +53,7 @@ export function ProjectCard({ project }) {
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
           <Link
             to={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7AA6FF] transition-colors hover:text-[#5B8CFF]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3DDBC9] transition-colors hover:text-[#2DD4BF]"
           >
             <span>{t.common.viewDetails}</span>
             <Arrow className="h-4 w-4" />

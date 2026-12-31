@@ -82,7 +82,7 @@ export function AdminContentPage() {
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
                   <h2 className="text-sm font-bold text-white">{block.label}</h2>
-                  <p className="font-mono text-[11px] text-[#8FB4FF]">{block.key}</p>
+                  <p className="font-mono text-[11px] text-[#5EEAD4]">{block.key}</p>
                 </div>
                 <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] uppercase text-[#A7B4D1]">
                   {block.section}

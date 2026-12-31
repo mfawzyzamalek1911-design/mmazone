@@ -19,7 +19,7 @@ export function SoftwareSolutionsPage() {
       <section className="pb-12 pt-14 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 px-3.5 py-1 text-xs font-semibold text-[#A9C4FF]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#00C8B4]/40 bg-[#00C8B4]/15 px-3.5 py-1 text-xs font-semibold text-[#7CEBDD]">
               <Code2 className="h-3.5 w-3.5" />
               <span>{t.servicesPage.softwareBadge}</span>
             </span>

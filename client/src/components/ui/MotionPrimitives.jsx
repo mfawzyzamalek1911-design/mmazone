@@ -41,7 +41,7 @@ export function SectionHeader({ badge, title, subtitle, align = 'center', classN
   return (
     <FadeInSection className={`flex max-w-3xl flex-col gap-3.5 ${alignClasses} ${className}`}>
       {badge && (
-        <span className="inline-flex items-center rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#8FB4FF]">
+        <span className="inline-flex items-center rounded-full border border-[#00C8B4]/30 bg-[#00C8B4]/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#5EEAD4]">
           {badge}
         </span>
       )}

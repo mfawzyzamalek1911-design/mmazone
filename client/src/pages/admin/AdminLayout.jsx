@@ -84,7 +84,7 @@ export function AdminLayout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#2F6BFF]/25 to-[#2F6BFF]/20 text-white border border-[#2F6BFF]/30'
+                    ? 'bg-gradient-to-r from-[#00C8B4]/25 to-[#00C8B4]/20 text-white border border-[#00C8B4]/30'
                     : 'text-[#A7B4D1] hover:bg-white/[0.05] hover:text-white border border-transparent'
                 }`
               }
@@ -162,9 +162,9 @@ export function AdminLayout() {
             <button
               type="button"
               onClick={toggleLang}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-[#EAF0FA] hover:border-[#2F6BFF]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-[#EAF0FA] hover:border-[#00C8B4]/50"
             >
-              <Globe className="h-3.5 w-3.5 text-[#5B8CFF]" />
+              <Globe className="h-3.5 w-3.5 text-[#2DD4BF]" />
               <span>{t.nav.switchLang}</span>
             </button>
           </div>

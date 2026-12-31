@@ -130,7 +130,7 @@ export function AdminSettingsPage() {
 
       <form onSubmit={handlePasswordChange} className="aurora-panel space-y-5 rounded-2xl p-6">
         <div className="flex items-center gap-2.5">
-          <Lock className="h-5 w-5 text-[#5B8CFF]" />
+          <Lock className="h-5 w-5 text-[#2DD4BF]" />
           <h2 className="text-lg font-bold text-white">{t.admin.security}</h2>
         </div>
 

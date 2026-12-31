@@ -88,7 +88,7 @@ export function AdminMessagesPage() {
                     </td>
                     <td className="px-5 py-4 text-end">
                       <div className="inline-flex items-center gap-2">
-                        <button type="button" onClick={() => openItem(m)} className="rounded-lg border border-white/10 p-2 text-[#D5DEF0] hover:border-[#2F6BFF]/50 hover:text-white"><Eye className="h-4 w-4" /></button>
+                        <button type="button" onClick={() => openItem(m)} className="rounded-lg border border-white/10 p-2 text-[#D5DEF0] hover:border-[#00C8B4]/50 hover:text-white"><Eye className="h-4 w-4" /></button>
                         <button type="button" onClick={() => handleDelete(m.id)} className="rounded-lg border border-red-500/20 p-2 text-red-300 hover:bg-red-500/15"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>
@@ -105,7 +105,7 @@ export function AdminMessagesPage() {
           <div className="aurora-panel w-full max-w-xl rounded-3xl p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h2 className="text-lg font-bold text-white">
-                {active.refNo ? <span className="me-2 font-mono text-sm text-[#8FB4FF]">#{String(active.refNo).padStart(4, '0')}</span> : null}
+                {active.refNo ? <span className="me-2 font-mono text-sm text-[#5EEAD4]">#{String(active.refNo).padStart(4, '0')}</span> : null}
                 {active.subject}
               </h2>
               <button type="button" onClick={() => setActive(null)} className="rounded-lg p-1.5 text-[#A7B4D1] hover:text-white"><X className="h-5 w-5" /></button>
@@ -136,7 +136,7 @@ export function AdminMessagesPage() {
               <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-4">
                 <div className="flex gap-2">
                   {['READ', 'REPLIED', 'ARCHIVED'].map((st) => (
-                    <button key={st} type="button" onClick={() => updateStatus(active.id, st)} className="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#EAF0FA] hover:border-[#2F6BFF]/50">
+                    <button key={st} type="button" onClick={() => updateStatus(active.id, st)} className="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#EAF0FA] hover:border-[#00C8B4]/50">
                       {st}
                     </button>
                   ))}

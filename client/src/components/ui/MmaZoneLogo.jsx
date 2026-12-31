@@ -23,8 +23,8 @@ const COMPACT_CYAN = [
 ];
 
 const PALETTES = {
-  dark: { primary: '#FFFFFF', accent: '#2F6BFF' },
-  light: { primary: '#050A16', accent: '#2F6BFF' },
+  dark: { primary: '#FFFFFF', accent: '#00C8B4' },
+  light: { primary: '#050A16', accent: '#00C8B4' },
 };
 
 export function MmaZoneMark({ size = 36, variant = 'dark', className = '', title = 'MMA Zone' }) {
