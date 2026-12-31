@@ -85,23 +85,23 @@ export function HomePage() {
 
   // Build statistics strictly from real DB counts or admin-configured verified values
   const statItems = [
-    { value: String(stats.softwareServices), label: t.home.statSoftwareLabel, accent: 'from-[#60A5FA] to-[#2563EB]' },
-    { value: String(stats.accountingServices), label: t.home.statAccountingLabel, accent: 'from-[#67E8F9] to-[#06B6D4]' },
-    { value: String(stats.publishedProjects), label: t.home.statProjectsLabel, accent: 'from-[#93C5FD] to-[#06B6D4]' },
+    { value: String(stats.softwareServices), label: t.home.statSoftwareLabel, accent: 'from-[#7AA6FF] to-[#2F6BFF]' },
+    { value: String(stats.accountingServices), label: t.home.statAccountingLabel, accent: 'from-[#8FB4FF] to-[#2F6BFF]' },
+    { value: String(stats.publishedProjects), label: t.home.statProjectsLabel, accent: 'from-[#A9C4FF] to-[#2F6BFF]' },
     {
       value: settings?.yearsExperience || String(stats.totalServices),
       label: settings?.yearsExperience ? t.home.statYearsLabel : t.home.statTotalLabel,
-      accent: 'from-[#FFFFFF] to-[#93C5FD]',
+      accent: 'from-[#FFFFFF] to-[#A9C4FF]',
     },
   ];
   if (settings?.clientsServed) {
-    statItems.push({ value: settings.clientsServed, label: t.home.statClientsLabel, accent: 'from-[#67E8F9] to-[#2563EB]' });
+    statItems.push({ value: settings.clientsServed, label: t.home.statClientsLabel, accent: 'from-[#8FB4FF] to-[#2F6BFF]' });
   }
   if (settings?.projectsDelivered) {
-    statItems.push({ value: settings.projectsDelivered, label: t.home.statDeliveredLabel, accent: 'from-[#60A5FA] to-[#06B6D4]' });
+    statItems.push({ value: settings.projectsDelivered, label: t.home.statDeliveredLabel, accent: 'from-[#7AA6FF] to-[#2F6BFF]' });
   }
   if (settings?.responseTimeTarget) {
-    statItems.push({ value: settings.responseTimeTarget, label: t.home.statResponseLabel, accent: 'from-[#FFFFFF] to-[#67E8F9]' });
+    statItems.push({ value: settings.responseTimeTarget, label: t.home.statResponseLabel, accent: 'from-[#FFFFFF] to-[#8FB4FF]' });
   }
 
   return (
@@ -118,7 +118,7 @@ export function HomePage() {
               transition={{ duration: 0.72, ease: springEase }}
               className="lg:col-span-7"
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#06B6D4]/30 bg-[#06B6D4]/10 px-4 py-1.5 text-xs font-semibold text-[#67E8F9] backdrop-blur-md">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 px-4 py-1.5 text-xs font-semibold text-[#8FB4FF] backdrop-blur-md">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>{heroBadge}</span>
               </span>
@@ -127,7 +127,7 @@ export function HomePage() {
                 <span className="aurora-gradient-text">{heroTitle}</span>
               </h1>
 
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg lg:text-[1.15rem]">
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#A7B4D1] sm:text-lg lg:text-[1.15rem]">
                 {heroSubtitle}
               </p>
 
@@ -157,21 +157,21 @@ export function HomePage() {
               className="relative lg:col-span-5"
             >
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-[#2563EB]/30 via-transparent to-[#06B6D4]/30 blur-2xl" />
+                <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-[#2F6BFF]/30 via-transparent to-[#2F6BFF]/30 blur-2xl" />
 
                 <div className="aurora-panel relative overflow-hidden rounded-3xl p-6 sm:p-7">
-                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#06B6D4]/70 to-transparent" />
+                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2F6BFF]/70 to-transparent" />
 
                   <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#67E8F9]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#8FB4FF]">
                         {settings?.companyName || 'MMA Zone'}
                       </p>
                       <p className="mt-1 text-base font-bold text-white">
                         {lang === 'ar' ? settings?.taglineAr : settings?.taglineEn}
                       </p>
                     </div>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#06B6D4] text-white shadow-glow">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2F6BFF] to-[#2F6BFF] text-white shadow-glow">
                       <Layers className="h-5 w-5" />
                     </div>
                   </div>
@@ -179,45 +179,45 @@ export function HomePage() {
                   <div className="mt-5 space-y-3.5">
                     <Link
                       to="/software-solutions"
-                      className="group flex items-center gap-4 rounded-2xl border border-[#2563EB]/25 bg-[#2563EB]/[0.08] p-4 transition-all hover:border-[#2563EB]/60 hover:bg-[#2563EB]/[0.14]"
+                      className="group flex items-center gap-4 rounded-2xl border border-[#2F6BFF]/25 bg-[#2F6BFF]/[0.08] p-4 transition-all hover:border-[#2F6BFF]/60 hover:bg-[#2F6BFF]/[0.14]"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/25 text-[#93C5FD]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2F6BFF]/25 text-[#A9C4FF]">
                         <Code2 className="h-5 w-5" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <h3 className="text-sm font-bold text-white">{t.home.softwareCardTitle}</h3>
-                        <p className="mt-0.5 text-xs text-[#94A3B8] tabular-nums">
+                        <p className="mt-0.5 text-xs text-[#A7B4D1] tabular-nums">
                           {softwareServices.length} {t.home.statSoftwareLabel}
                         </p>
                       </div>
-                      <Arrow className="h-4 w-4 shrink-0 text-[#60A5FA] transition-transform group-hover:translate-x-0.5" />
+                      <Arrow className="h-4 w-4 shrink-0 text-[#7AA6FF] transition-transform group-hover:translate-x-0.5" />
                     </Link>
 
                     <Link
                       to="/accounting-services"
-                      className="group flex items-center gap-4 rounded-2xl border border-[#06B6D4]/25 bg-[#06B6D4]/[0.08] p-4 transition-all hover:border-[#06B6D4]/60 hover:bg-[#06B6D4]/[0.14]"
+                      className="group flex items-center gap-4 rounded-2xl border border-[#2F6BFF]/25 bg-[#2F6BFF]/[0.08] p-4 transition-all hover:border-[#2F6BFF]/60 hover:bg-[#2F6BFF]/[0.14]"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#06B6D4]/25 text-[#67E8F9]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2F6BFF]/25 text-[#8FB4FF]">
                         <Calculator className="h-5 w-5" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <h3 className="text-sm font-bold text-white">{t.home.accountingCardTitle}</h3>
-                        <p className="mt-0.5 text-xs text-[#94A3B8] tabular-nums">
+                        <p className="mt-0.5 text-xs text-[#A7B4D1] tabular-nums">
                           {accountingServices.length} {t.home.statAccountingLabel}
                         </p>
                       </div>
-                      <Arrow className="h-4 w-4 shrink-0 text-[#22D3EE] transition-transform group-hover:translate-x-0.5" />
+                      <Arrow className="h-4 w-4 shrink-0 text-[#5B8CFF] transition-transform group-hover:translate-x-0.5" />
                     </Link>
                   </div>
 
                   <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-5">
-                    <div className="rounded-xl bg-[#080F1F]/60 px-4 py-3">
+                    <div className="rounded-xl bg-[#050A16]/60 px-4 py-3">
                       <p className="text-xl font-bold text-white tabular-nums">{stats.totalServices}</p>
-                      <p className="mt-0.5 text-xs text-[#94A3B8]">{t.home.statTotalLabel}</p>
+                      <p className="mt-0.5 text-xs text-[#A7B4D1]">{t.home.statTotalLabel}</p>
                     </div>
-                    <div className="rounded-xl bg-[#080F1F]/60 px-4 py-3">
+                    <div className="rounded-xl bg-[#050A16]/60 px-4 py-3">
                       <p className="text-xl font-bold text-white">RTL / LTR</p>
-                      <p className="mt-0.5 text-xs text-[#94A3B8]">
+                      <p className="mt-0.5 text-xs text-[#A7B4D1]">
                         {lang === 'ar' ? 'عربي وإنجليزي' : 'Bilingual Ready'}
                       </p>
                     </div>
@@ -240,23 +240,23 @@ export function HomePage() {
                 to="/software-solutions"
                 className="aurora-panel aurora-panel-hover group relative flex h-full flex-col overflow-hidden rounded-3xl p-8 sm:p-10 focus-ring"
               >
-                <div className="pointer-events-none absolute -end-20 -top-20 h-56 w-56 rounded-full bg-[#2563EB]/25 blur-[70px] transition-opacity group-hover:opacity-100" />
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#2563EB]/40 bg-[#2563EB]/15 text-[#60A5FA]">
+                <div className="pointer-events-none absolute -end-20 -top-20 h-56 w-56 rounded-full bg-[#2F6BFF]/25 blur-[70px] transition-opacity group-hover:opacity-100" />
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 text-[#7AA6FF]">
                   <Code2 className="h-7 w-7" />
                 </div>
                 <h3 className="mt-6 text-2xl font-bold text-white">{t.home.softwareCardTitle}</h3>
-                <p className="mt-3 text-base leading-relaxed text-[#94A3B8]">{t.home.softwareCardDesc}</p>
+                <p className="mt-3 text-base leading-relaxed text-[#A7B4D1]">{t.home.softwareCardDesc}</p>
 
                 <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
                   {softwareServices.slice(0, 6).map((s) => (
-                    <li key={s.slug} className="flex items-center gap-2 text-sm text-[#CBD5E1]">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#60A5FA]" />
+                    <li key={s.slug} className="flex items-center gap-2 text-sm text-[#D5DEF0]">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7AA6FF]" />
                       <span className="truncate">{pick(s, 'title')}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#60A5FA] group-hover:text-[#93C5FD]">
+                <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#7AA6FF] group-hover:text-[#A9C4FF]">
                   <span>{t.home.softwareCardCta}</span>
                   <Arrow className={`h-4 w-4 transition-transform ${isRTL ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />
                 </div>
@@ -268,23 +268,23 @@ export function HomePage() {
                 to="/accounting-services"
                 className="aurora-panel aurora-panel-hover group relative flex h-full flex-col overflow-hidden rounded-3xl p-8 sm:p-10 focus-ring"
               >
-                <div className="pointer-events-none absolute -end-20 -top-20 h-56 w-56 rounded-full bg-[#06B6D4]/25 blur-[70px] transition-opacity group-hover:opacity-100" />
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#06B6D4]/40 bg-[#06B6D4]/15 text-[#22D3EE]">
+                <div className="pointer-events-none absolute -end-20 -top-20 h-56 w-56 rounded-full bg-[#2F6BFF]/25 blur-[70px] transition-opacity group-hover:opacity-100" />
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 text-[#5B8CFF]">
                   <Calculator className="h-7 w-7" />
                 </div>
                 <h3 className="mt-6 text-2xl font-bold text-white">{t.home.accountingCardTitle}</h3>
-                <p className="mt-3 text-base leading-relaxed text-[#94A3B8]">{t.home.accountingCardDesc}</p>
+                <p className="mt-3 text-base leading-relaxed text-[#A7B4D1]">{t.home.accountingCardDesc}</p>
 
                 <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
                   {accountingServices.map((s) => (
-                    <li key={s.slug} className="flex items-center gap-2 text-sm text-[#CBD5E1]">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22D3EE]" />
+                    <li key={s.slug} className="flex items-center gap-2 text-sm text-[#D5DEF0]">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#5B8CFF]" />
                       <span className="truncate">{pick(s, 'title')}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#22D3EE] group-hover:text-[#67E8F9]">
+                <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#5B8CFF] group-hover:text-[#8FB4FF]">
                   <span>{t.home.accountingCardCta}</span>
                   <Arrow className={`h-4 w-4 transition-transform ${isRTL ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />
                 </div>
@@ -300,7 +300,7 @@ export function HomePage() {
           <SectionHeader title={t.home.servicesOverviewTitle} subtitle={t.home.servicesOverviewSubtitle} />
 
           <div className="mt-10 flex justify-center">
-            <div className="inline-flex rounded-2xl border border-white/10 bg-[#101B30]/80 p-1.5 backdrop-blur-md">
+            <div className="inline-flex rounded-2xl border border-white/10 bg-[#0B1630]/80 p-1.5 backdrop-blur-md">
               {[
                 { id: 'SOFTWARE', label: t.nav.software },
                 { id: 'ACCOUNTING', label: t.nav.accounting },
@@ -312,14 +312,14 @@ export function HomePage() {
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
                     className={`relative rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors focus-ring ${
-                      active ? 'text-white' : 'text-[#94A3B8] hover:text-white'
+                      active ? 'text-white' : 'text-[#A7B4D1] hover:text-white'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="serviceTabPill"
                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#06B6D4] shadow-glow"
+                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#2F6BFF] to-[#2F6BFF] shadow-glow"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -343,19 +343,19 @@ export function HomePage() {
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="aurora-panel relative overflow-hidden rounded-3xl px-6 py-12 sm:px-10">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2563EB]/60 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2F6BFF]/60 to-transparent" />
             <SectionHeader title={t.home.statsTitle} subtitle={t.home.statsSubtitle} />
 
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {statItems.slice(0, 4).map((item, idx) => (
                 <FadeInSection key={item.label} delay={idx * 0.06}>
-                  <div className="rounded-2xl border border-white/10 bg-[#080F1F]/55 p-6 text-center">
+                  <div className="rounded-2xl border border-white/10 bg-[#050A16]/55 p-6 text-center">
                     <p
                       className={`bg-gradient-to-r ${item.accent} bg-clip-text text-4xl font-extrabold text-transparent tabular-nums sm:text-5xl`}
                     >
                       {item.value}
                     </p>
-                    <p className="mt-2 text-sm font-medium text-[#94A3B8]">{item.label}</p>
+                    <p className="mt-2 text-sm font-medium text-[#A7B4D1]">{item.label}</p>
                   </div>
                 </FadeInSection>
               ))}
@@ -413,12 +413,12 @@ export function HomePage() {
             {t.home.whyItems.map((item) => (
               <StaggerItem key={item.title}>
                 <div className="aurora-panel aurora-panel-hover flex h-full items-start gap-5 rounded-2xl p-7">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#06B6D4]/30 bg-gradient-to-br from-[#2563EB]/20 to-[#06B6D4]/20 text-[#67E8F9]">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#2F6BFF]/30 bg-gradient-to-br from-[#2F6BFF]/20 to-[#2F6BFF]/20 text-[#8FB4FF]">
                     <ShieldCheck className="h-5 w-5" />
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{item.desc}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#A7B4D1]">{item.desc}</p>
                   </div>
                 </div>
               </StaggerItem>
@@ -440,7 +440,7 @@ export function HomePage() {
                     {step.step}
                   </span>
                   <h3 className="mt-5 text-lg font-bold text-white">{step.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">{step.desc}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#A7B4D1]">{step.desc}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -458,18 +458,18 @@ export function HomePage() {
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {testimonials.map((item) => (
                   <article key={item.id} className="aurora-panel flex h-full flex-col rounded-2xl p-7">
-                    <div className="mb-4 flex items-center gap-1 text-[#22D3EE]" aria-label={`${item.rating} out of 5`}>
+                    <div className="mb-4 flex items-center gap-1 text-[#5B8CFF]" aria-label={`${item.rating} out of 5`}>
                       {Array.from({ length: Math.min(5, Math.max(1, item.rating || 5)) }).map((_, idx) => (
                         <Star key={idx} className="h-4 w-4 fill-current" />
                       ))}
                     </div>
-                    <blockquote className="flex-1 text-sm leading-relaxed text-[#E2E8F0]">
+                    <blockquote className="flex-1 text-sm leading-relaxed text-[#EAF0FA]">
                       “{pick(item, 'quote')}”
                     </blockquote>
                     <div className="mt-6 border-t border-white/10 pt-4">
                       <p className="text-sm font-bold text-white">{pick(item, 'authorName')}</p>
                       {(pick(item, 'role') || pick(item, 'company')) && (
-                        <p className="mt-0.5 text-xs text-[#94A3B8]">
+                        <p className="mt-0.5 text-xs text-[#A7B4D1]">
                           {[pick(item, 'role'), pick(item, 'company')].filter(Boolean).join(' · ')}
                         </p>
                       )}
@@ -492,12 +492,12 @@ export function HomePage() {
       <section className="pt-12 sm:pt-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection>
-            <div className="relative overflow-hidden rounded-3xl border border-[#06B6D4]/30 bg-gradient-to-br from-[#2563EB]/25 via-[#101B30]/95 to-[#06B6D4]/20 px-6 py-14 text-center shadow-aurora sm:px-12 sm:py-20">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#67E8F9]/80 to-transparent" />
+            <div className="relative overflow-hidden rounded-3xl border border-[#2F6BFF]/30 bg-gradient-to-br from-[#2F6BFF]/25 via-[#0B1630]/95 to-[#2F6BFF]/20 px-6 py-14 text-center shadow-aurora sm:px-12 sm:py-20">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8FB4FF]/80 to-transparent" />
               <h2 className="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
                 {ctaTitle}
               </h2>
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#D5DEF0] sm:text-lg">
                 {ctaSubtitle}
               </p>
               <div className="mt-9 flex flex-col justify-center gap-3.5 sm:flex-row">

@@ -28,7 +28,7 @@ export function AdminLayout() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#080F1F] text-sm text-[#94A3B8]">
+      <div className="flex min-h-screen items-center justify-center bg-[#050A16] text-sm text-[#A7B4D1]">
         {t.common.loading}
       </div>
     );
@@ -65,7 +65,7 @@ export function AdminLayout() {
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="rounded-lg p-1.5 text-[#94A3B8] hover:text-white lg:hidden"
+          className="rounded-lg p-1.5 text-[#A7B4D1] hover:text-white lg:hidden"
           aria-label="Close sidebar"
         >
           <X className="h-5 w-5" />
@@ -84,8 +84,8 @@ export function AdminLayout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#2563EB]/25 to-[#06B6D4]/20 text-white border border-[#06B6D4]/30'
-                    : 'text-[#94A3B8] hover:bg-white/[0.05] hover:text-white border border-transparent'
+                    ? 'bg-gradient-to-r from-[#2F6BFF]/25 to-[#2F6BFF]/20 text-white border border-[#2F6BFF]/30'
+                    : 'text-[#A7B4D1] hover:bg-white/[0.05] hover:text-white border border-transparent'
                 }`
               }
             >
@@ -97,16 +97,16 @@ export function AdminLayout() {
       </nav>
 
       <div className="border-t border-white/10 p-4 space-y-2.5">
-        <div className="rounded-xl bg-[#080F1F]/70 px-3.5 py-2.5">
+        <div className="rounded-xl bg-[#050A16]/70 px-3.5 py-2.5">
           <p className="truncate text-xs font-semibold text-white">{user?.name}</p>
-          <p className="truncate text-[11px] text-[#94A3B8]" dir="ltr">
+          <p className="truncate text-[11px] text-[#A7B4D1]" dir="ltr">
             {user?.email}
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
             to="/"
-            className="flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-center text-xs font-medium text-[#CBD5E1] hover:text-white"
+            className="flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-center text-xs font-medium text-[#D5DEF0] hover:text-white"
           >
             {t.admin.backToSite}
           </Link>
@@ -124,11 +124,11 @@ export function AdminLayout() {
   );
 
   return (
-    <div className="relative flex min-h-screen bg-[#080F1F]">
+    <div className="relative flex min-h-screen bg-[#050A16]">
       <AuroraBackground intensity="subtle" />
 
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-e border-white/10 bg-[#0A1326]/90 backdrop-blur-xl lg:block">
+      <aside className="hidden w-64 shrink-0 border-e border-white/10 bg-[#070E1C]/90 backdrop-blur-xl lg:block">
         <div className="sticky top-0 h-screen">
           <SidebarBody />
         </div>
@@ -138,7 +138,7 @@ export function AdminLayout() {
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
-          <aside className="relative z-10 w-64 border-e border-white/10 bg-[#0A1326]">
+          <aside className="relative z-10 w-64 border-e border-white/10 bg-[#070E1C]">
             <SidebarBody />
           </aside>
         </div>
@@ -146,7 +146,7 @@ export function AdminLayout() {
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-white/10 bg-[#080F1F]/80 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-white/10 bg-[#050A16]/80 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
@@ -155,16 +155,16 @@ export function AdminLayout() {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <span className="text-sm font-semibold text-[#CBD5E1] hidden lg:block">
+          <span className="text-sm font-semibold text-[#D5DEF0] hidden lg:block">
             MMA Zone Admin CMS
           </span>
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={toggleLang}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-[#E2E8F0] hover:border-[#06B6D4]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-[#EAF0FA] hover:border-[#2F6BFF]/50"
             >
-              <Globe className="h-3.5 w-3.5 text-[#22D3EE]" />
+              <Globe className="h-3.5 w-3.5 text-[#5B8CFF]" />
               <span>{t.nav.switchLang}</span>
             </button>
           </div>

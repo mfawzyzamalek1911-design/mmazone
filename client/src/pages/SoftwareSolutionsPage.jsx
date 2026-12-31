@@ -19,14 +19,14 @@ export function SoftwareSolutionsPage() {
       <section className="pb-12 pt-14 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/40 bg-[#2563EB]/15 px-3.5 py-1 text-xs font-semibold text-[#93C5FD]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 px-3.5 py-1 text-xs font-semibold text-[#A9C4FF]">
               <Code2 className="h-3.5 w-3.5" />
               <span>{t.servicesPage.softwareBadge}</span>
             </span>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               <span className="aurora-gradient-text">{t.servicesPage.softwareTitle}</span>
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-[#A7B4D1] sm:text-lg">
               {t.servicesPage.softwareSubtitle}
             </p>
           </FadeInSection>
@@ -43,7 +43,7 @@ export function SoftwareSolutionsPage() {
             <div className="aurora-panel flex flex-col items-start justify-between gap-6 rounded-3xl p-8 sm:flex-row sm:items-center sm:p-10">
               <div>
                 <h2 className="text-2xl font-bold text-white">{t.servicesPage.relatedTitle}</h2>
-                <p className="mt-2 max-w-xl text-sm text-[#94A3B8] sm:text-base">{t.servicesPage.relatedDesc}</p>
+                <p className="mt-2 max-w-xl text-sm text-[#A7B4D1] sm:text-base">{t.servicesPage.relatedDesc}</p>
               </div>
               <Link
                 to="/contact?tab=request"

@@ -18,8 +18,8 @@ export function ServiceCard({ service }) {
         <div
           className={`flex h-12 w-12 items-center justify-center rounded-xl border ${
             isSoftware
-              ? 'border-[#2563EB]/40 bg-[#2563EB]/15 text-[#60A5FA]'
-              : 'border-[#06B6D4]/40 bg-[#06B6D4]/15 text-[#22D3EE]'
+              ? 'border-[#2F6BFF]/40 bg-[#2F6BFF]/15 text-[#7AA6FF]'
+              : 'border-[#2F6BFF]/40 bg-[#2F6BFF]/15 text-[#5B8CFF]'
           }`}
         >
           <Icon className="h-5 w-5" />
@@ -27,23 +27,23 @@ export function ServiceCard({ service }) {
         <span
           className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
             isSoftware
-              ? 'bg-[#2563EB]/15 text-[#93C5FD]'
-              : 'bg-[#06B6D4]/15 text-[#67E8F9]'
+              ? 'bg-[#2F6BFF]/15 text-[#A9C4FF]'
+              : 'bg-[#2F6BFF]/15 text-[#8FB4FF]'
           }`}
         >
           {isSoftware ? t.nav.software : t.nav.accounting}
         </span>
       </div>
 
-      <h3 className="text-lg font-bold text-white transition-colors group-hover:text-[#67E8F9]">
+      <h3 className="text-lg font-bold text-white transition-colors group-hover:text-[#8FB4FF]">
         {pick(service, 'title')}
       </h3>
 
-      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#94A3B8]">
+      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#A7B4D1]">
         {pick(service, 'summary')}
       </p>
 
-      <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[#60A5FA] transition-colors group-hover:text-[#22D3EE]">
+      <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[#7AA6FF] transition-colors group-hover:text-[#5B8CFF]">
         <span>{t.common.viewDetails}</span>
         <Arrow className={`h-4 w-4 transition-transform ${isRTL ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />
       </div>

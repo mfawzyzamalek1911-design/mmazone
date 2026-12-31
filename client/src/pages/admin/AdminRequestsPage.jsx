@@ -60,7 +60,7 @@ export function AdminRequestsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-white sm:text-3xl">{t.admin.requests}</h1>
         <select value={filter} onChange={(e) => setFilter(e.target.value)} className="aurora-input w-44 py-2 text-xs">
-          {STATUSES.map((s) => <option key={s} value={s} className="bg-[#080F1F]">{t.admin.statuses?.[s] || s}</option>)}
+          {STATUSES.map((s) => <option key={s} value={s} className="bg-[#050A16]">{t.admin.statuses?.[s] || s}</option>)}
         </select>
       </div>
 
@@ -69,7 +69,7 @@ export function AdminRequestsPage() {
       <div className="aurora-panel overflow-hidden rounded-2xl">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-sm">
-            <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase text-[#94A3B8]">
+            <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase text-[#A7B4D1]">
               <tr>
                 <th className="px-5 py-3.5 text-start">{t.admin.table.customer}</th>
                 <th className="px-5 py-3.5 text-start">{t.admin.table.service}</th>
@@ -80,29 +80,29 @@ export function AdminRequestsPage() {
             </thead>
             <tbody className="divide-y divide-white/10">
               {loading ? (
-                <tr><td colSpan={5} className="px-5 py-8 text-center text-[#94A3B8]">{t.common.loading}</td></tr>
+                <tr><td colSpan={5} className="px-5 py-8 text-center text-[#A7B4D1]">{t.common.loading}</td></tr>
               ) : requests.length === 0 ? (
-                <tr><td colSpan={5} className="px-5 py-8 text-center text-[#94A3B8]">{t.common.noData}</td></tr>
+                <tr><td colSpan={5} className="px-5 py-8 text-center text-[#A7B4D1]">{t.common.noData}</td></tr>
               ) : (
                 requests.map((r) => (
                   <tr key={r.id} className="hover:bg-white/[0.02]">
                     <td className="px-5 py-4">
                       <p className="font-semibold text-white">
-                        {r.refNo ? <span className="me-2 font-mono text-xs text-[#67E8F9]">#{String(r.refNo).padStart(4, '0')}</span> : null}
+                        {r.refNo ? <span className="me-2 font-mono text-xs text-[#8FB4FF]">#{String(r.refNo).padStart(4, '0')}</span> : null}
                         {r.customerName}
                       </p>
-                      <p className="text-xs text-[#94A3B8]" dir="ltr">{r.email}</p>
+                      <p className="text-xs text-[#A7B4D1]" dir="ltr">{r.email}</p>
                     </td>
-                    <td className="px-5 py-4 text-xs text-[#CBD5E1]">{r.serviceName}</td>
-                    <td className="px-5 py-4 text-xs text-[#94A3B8]">{t.admin.methods?.[r.preferredMethod] || r.preferredMethod}</td>
+                    <td className="px-5 py-4 text-xs text-[#D5DEF0]">{r.serviceName}</td>
+                    <td className="px-5 py-4 text-xs text-[#A7B4D1]">{t.admin.methods?.[r.preferredMethod] || r.preferredMethod}</td>
                     <td className="px-5 py-4">
-                      <span className="rounded-full border border-[#06B6D4]/30 bg-[#06B6D4]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#67E8F9]">
+                      <span className="rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#8FB4FF]">
                         {t.admin.statuses?.[r.status] || r.status}
                       </span>
                     </td>
                     <td className="px-5 py-4 text-end">
                       <div className="inline-flex items-center gap-2">
-                        <button type="button" onClick={() => openItem(r)} className="rounded-lg border border-white/10 p-2 text-[#CBD5E1] hover:border-[#06B6D4]/50 hover:text-white"><Eye className="h-4 w-4" /></button>
+                        <button type="button" onClick={() => openItem(r)} className="rounded-lg border border-white/10 p-2 text-[#D5DEF0] hover:border-[#2F6BFF]/50 hover:text-white"><Eye className="h-4 w-4" /></button>
                         <button type="button" onClick={() => handleDelete(r.id)} className="rounded-lg border border-red-500/20 p-2 text-red-300 hover:bg-red-500/15"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>
@@ -119,19 +119,19 @@ export function AdminRequestsPage() {
           <div className="aurora-panel max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h2 className="text-xl font-bold text-white">
-                {active.refNo ? <span className="me-2 font-mono text-sm text-[#67E8F9]">#{String(active.refNo).padStart(4, '0')}</span> : null}
+                {active.refNo ? <span className="me-2 font-mono text-sm text-[#8FB4FF]">#{String(active.refNo).padStart(4, '0')}</span> : null}
                 {active.customerName}
               </h2>
-              <button type="button" onClick={() => setActive(null)} className="rounded-lg p-1.5 text-[#94A3B8] hover:text-white"><X className="h-5 w-5" /></button>
+              <button type="button" onClick={() => setActive(null)} className="rounded-lg p-1.5 text-[#A7B4D1] hover:text-white"><X className="h-5 w-5" /></button>
             </div>
             <div className="mt-5 space-y-4 text-sm">
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.table.email}</p><p className="text-white" dir="ltr">{active.email}</p></div>
-                <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.table.phone}</p><p className="text-white" dir="ltr">{active.phone}</p></div>
+                <div className="rounded-xl bg-[#050A16]/60 p-3"><p className="text-xs text-[#7C8CB0]">{t.admin.table.email}</p><p className="text-white" dir="ltr">{active.email}</p></div>
+                <div className="rounded-xl bg-[#050A16]/60 p-3"><p className="text-xs text-[#7C8CB0]">{t.admin.table.phone}</p><p className="text-white" dir="ltr">{active.phone}</p></div>
               </div>
-              <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.labels.service}</p><p className="font-semibold text-[#67E8F9]">{active.serviceName}</p></div>
-              {active.budget && <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.labels.budget}</p><p className="text-white">{active.budget}</p></div>}
-              <div className="rounded-xl bg-[#080F1F]/60 p-3"><p className="text-xs text-[#64748B]">{t.admin.labels.description}</p><p className="mt-1 whitespace-pre-line text-[#CBD5E1]">{active.description}</p></div>
+              <div className="rounded-xl bg-[#050A16]/60 p-3"><p className="text-xs text-[#7C8CB0]">{t.admin.labels.service}</p><p className="font-semibold text-[#8FB4FF]">{active.serviceName}</p></div>
+              {active.budget && <div className="rounded-xl bg-[#050A16]/60 p-3"><p className="text-xs text-[#7C8CB0]">{t.admin.labels.budget}</p><p className="text-white">{active.budget}</p></div>}
+              <div className="rounded-xl bg-[#050A16]/60 p-3"><p className="text-xs text-[#7C8CB0]">{t.admin.labels.description}</p><p className="mt-1 whitespace-pre-line text-[#D5DEF0]">{active.description}</p></div>
 
               <AdminContactBlock
                 phone={active.phone}
@@ -150,13 +150,13 @@ export function AdminRequestsPage() {
               />
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">{t.common.status}</label>
+                <label className="mb-1 block text-xs font-medium text-[#D5DEF0]">{t.common.status}</label>
                 <select value={status} onChange={(e) => setStatus(e.target.value)} className="aurora-input">
-                  {STATUSES.filter((s) => s !== 'ALL').map((s) => <option key={s} value={s} className="bg-[#080F1F]">{t.admin.statuses?.[s] || s}</option>)}
+                  {STATUSES.filter((s) => s !== 'ALL').map((s) => <option key={s} value={s} className="bg-[#050A16]">{t.admin.statuses?.[s] || s}</option>)}
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">{t.admin.labels.internalNotes}</label>
+                <label className="mb-1 block text-xs font-medium text-[#D5DEF0]">{t.admin.labels.internalNotes}</label>
                 <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} className="aurora-input" />
               </div>
 

@@ -33,34 +33,34 @@ export function AboutPage() {
       <section className="pb-16 pt-14 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#06B6D4]/30 bg-[#06B6D4]/10 px-3.5 py-1 text-xs font-semibold text-[#67E8F9]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 px-3.5 py-1 text-xs font-semibold text-[#8FB4FF]">
               <Compass className="h-3.5 w-3.5" />
               <span>{t.aboutPage.badge}</span>
             </span>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               <span className="aurora-gradient-text">{t.aboutPage.title}</span>
             </h1>
-            <p className="mt-6 text-base leading-relaxed text-[#CBD5E1] sm:text-lg">{story}</p>
+            <p className="mt-6 text-base leading-relaxed text-[#D5DEF0] sm:text-lg">{story}</p>
           </FadeInSection>
 
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             <FadeInSection>
               <div className="aurora-panel h-full rounded-3xl p-8 sm:p-10">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#2563EB]/40 bg-[#2563EB]/15 text-[#60A5FA]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 text-[#7AA6FF]">
                   <Target className="h-6 w-6" />
                 </div>
                 <h2 className="mt-5 text-2xl font-bold text-white">{t.aboutPage.missionTitle}</h2>
-                <p className="mt-3 text-base leading-relaxed text-[#94A3B8]">{mission}</p>
+                <p className="mt-3 text-base leading-relaxed text-[#A7B4D1]">{mission}</p>
               </div>
             </FadeInSection>
 
             <FadeInSection delay={0.1}>
               <div className="aurora-panel h-full rounded-3xl p-8 sm:p-10">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#06B6D4]/40 bg-[#06B6D4]/15 text-[#22D3EE]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 text-[#5B8CFF]">
                   <Eye className="h-6 w-6" />
                 </div>
                 <h2 className="mt-5 text-2xl font-bold text-white">{t.aboutPage.visionTitle}</h2>
-                <p className="mt-3 text-base leading-relaxed text-[#94A3B8]">{vision}</p>
+                <p className="mt-3 text-base leading-relaxed text-[#A7B4D1]">{vision}</p>
               </div>
             </FadeInSection>
           </div>
@@ -71,12 +71,12 @@ export function AboutPage() {
               {t.aboutPage.values.map((val) => (
                 <StaggerItem key={val.title}>
                   <div className="aurora-panel aurora-panel-hover flex h-full items-start gap-4 rounded-2xl p-7">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#06B6D4]/30 bg-[#06B6D4]/10 text-[#67E8F9]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 text-[#8FB4FF]">
                       <ShieldCheck className="h-5 w-5" />
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-white">{val.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{val.desc}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-[#A7B4D1]">{val.desc}</p>
                     </div>
                   </div>
                 </StaggerItem>
@@ -88,7 +88,7 @@ export function AboutPage() {
             <div className="aurora-panel flex flex-col items-start justify-between gap-6 rounded-3xl p-8 sm:flex-row sm:items-center sm:p-10">
               <div className="max-w-2xl">
                 <h2 className="text-2xl font-bold text-white">{t.aboutPage.disciplinesTitle}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+                <p className="mt-2 text-sm leading-relaxed text-[#A7B4D1] sm:text-base">
                   {t.aboutPage.disciplinesDesc}
                 </p>
               </div>

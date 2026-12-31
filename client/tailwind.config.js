@@ -5,13 +5,13 @@ export default {
     extend: {
       colors: {
         mmazone: {
-          bg: '#080F1F',
-          surface: '#101B30',
-          elevated: '#14223B',
-          primary: '#2563EB',
-          secondary: '#06B6D4',
-          muted: '#94A3B8',
-          subtle: '#64748B',
+          bg: '#050A16',
+          surface: '#0B1630',
+          elevated: '#11213F',
+          primary: '#2F6BFF',
+          secondary: '#5B8CFF',
+          muted: '#A7B4D1',
+          subtle: '#7C8CB0',
         },
       },
       fontFamily: {
@@ -20,9 +20,9 @@ export default {
         arabic: ['"IBM Plex Sans Arabic"', '"Cairo"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        aurora: '0 0 60px -12px rgba(37, 99, 235, 0.35), 0 0 40px -16px rgba(6, 182, 212, 0.25)',
+        aurora: '0 0 60px -12px rgba(47, 107, 255, 0.35), 0 0 40px -16px rgba(47, 107, 255, 0.25)',
         glass: '0 20px 50px -20px rgba(3, 8, 20, 0.75)',
-        glow: '0 0 24px rgba(6, 182, 212, 0.28)',
+        glow: '0 0 24px rgba(47, 107, 255, 0.28)',
       },
       borderRadius: {
         '2xl': '1rem',

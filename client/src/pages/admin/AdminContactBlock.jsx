@@ -30,13 +30,13 @@ export function AdminContactBlock({ phone, email, subject, quote, labels }) {
   if (!hasPhone && !hasEmail) return null;
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#080F1F]/60 p-3">
-      <p className="text-xs font-medium text-[#CBD5E1]">{labels.heading}</p>
+    <div className="rounded-xl border border-white/10 bg-[#050A16]/60 p-3">
+      <p className="text-xs font-medium text-[#D5DEF0]">{labels.heading}</p>
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
         {hasPhone && (
           <a
             href={`tel:+${intl}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#06B6D4]/50 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] transition-colors hover:border-[#2F6BFF]/50 hover:text-white"
           >
             <Phone className="h-3.5 w-3.5" /> {labels.call}
           </a>
@@ -47,7 +47,7 @@ export function AdminContactBlock({ phone, email, subject, quote, labels }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`WhatsApp +${intl}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#22C55E]/50 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] transition-colors hover:border-[#22C55E]/50 hover:text-white"
           >
             <WhatsAppIcon className="h-3.5 w-3.5 text-[#22C55E]" /> {labels.whatsapp}
           </a>
@@ -56,7 +56,7 @@ export function AdminContactBlock({ phone, email, subject, quote, labels }) {
           <button
             type="button"
             onClick={copyNumber}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#06B6D4]/50 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#D5DEF0] transition-colors hover:border-[#2F6BFF]/50 hover:text-white"
           >
             <Copy className="h-3.5 w-3.5" /> {copied ? labels.copied : labels.copy}
           </button>
@@ -64,13 +64,13 @@ export function AdminContactBlock({ phone, email, subject, quote, labels }) {
         {mailto && (
           <a
             href={mailto}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#2563EB]/40 bg-[#2563EB]/15 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]/25"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2F6BFF]/25"
           >
             <Mail className="h-3.5 w-3.5" /> {labels.reply}
           </a>
         )}
       </div>
-      {mailto && <p className="mt-2 text-[11px] leading-relaxed text-[#64748B]">{labels.replyHint}</p>}
+      {mailto && <p className="mt-2 text-[11px] leading-relaxed text-[#7C8CB0]">{labels.replyHint}</p>}
     </div>
   );
 }

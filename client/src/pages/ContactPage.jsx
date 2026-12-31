@@ -190,14 +190,14 @@ export function ContactPage() {
       <section className="pb-16 pt-14 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#06B6D4]/30 bg-[#06B6D4]/10 px-3.5 py-1 text-xs font-semibold text-[#67E8F9]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 px-3.5 py-1 text-xs font-semibold text-[#8FB4FF]">
               <MessageSquare className="h-3.5 w-3.5" />
               <span>{t.contactPage.badge}</span>
             </span>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               <span className="aurora-gradient-text">{t.contactPage.title}</span>
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-[#A7B4D1] sm:text-lg">
               {t.contactPage.subtitle}
             </p>
           </FadeInSection>
@@ -205,7 +205,7 @@ export function ContactPage() {
           <div className="mt-12 grid gap-8 lg:grid-cols-12">
             {/* Form Column */}
             <div className="lg:col-span-8">
-              <div className="mb-6 inline-flex rounded-2xl border border-white/10 bg-[#101B30]/80 p-1.5 backdrop-blur-md">
+              <div className="mb-6 inline-flex rounded-2xl border border-white/10 bg-[#0B1630]/80 p-1.5 backdrop-blur-md">
                 {[
                   { id: 'request', label: t.contactPage.tabRequest },
                   { id: 'message', label: t.contactPage.tabMessage },
@@ -217,14 +217,14 @@ export function ContactPage() {
                       type="button"
                       onClick={() => handleTabChange(item.id)}
                       className={`relative rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors focus-ring ${
-                        active ? 'text-white' : 'text-[#94A3B8] hover:text-white'
+                        active ? 'text-white' : 'text-[#A7B4D1] hover:text-white'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="contactTabPill"
                           transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                          className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#06B6D4] shadow-glow"
+                          className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#2F6BFF] to-[#2F6BFF] shadow-glow"
                         />
                       )}
                       <span className="relative z-10">{item.label}</span>
@@ -241,17 +241,17 @@ export function ContactPage() {
                         <CheckCircle2 className="h-8 w-8" />
                       </div>
                       <h2 className="mt-5 text-2xl font-bold text-white">{t.contactPage.requestForm.successTitle}</h2>
-                      <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#94A3B8]">
+                      <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#A7B4D1]">
                         {t.contactPage.requestForm.successDesc}
                       </p>
-                      <div className="mt-5 rounded-xl border border-white/10 bg-[#080F1F]/70 px-4 py-2.5 text-xs text-[#CBD5E1]">
-                        <span className="text-[#94A3B8]">{t.contactPage.requestForm.referenceLabel}: </span>
-                        <span className="font-mono font-semibold text-[#67E8F9]">{reqSuccess.refNo ? `#${String(reqSuccess.refNo).padStart(4, '0')}` : reqSuccess.id}</span>
+                      <div className="mt-5 rounded-xl border border-white/10 bg-[#050A16]/70 px-4 py-2.5 text-xs text-[#D5DEF0]">
+                        <span className="text-[#A7B4D1]">{t.contactPage.requestForm.referenceLabel}: </span>
+                        <span className="font-mono font-semibold text-[#8FB4FF]">{reqSuccess.refNo ? `#${String(reqSuccess.refNo).padStart(4, '0')}` : reqSuccess.id}</span>
                       </div>
                       {reqSuccess.clientToken || reqSuccess.client ? (
                         <a
                           href="/account"
-                          className="mt-5 inline-flex rounded-xl border border-[#06B6D4]/40 bg-[#06B6D4]/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#06B6D4]/25"
+                          className="mt-5 inline-flex rounded-xl border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2F6BFF]/25"
                         >
                           {t.contactPage.requestForm.accountLink}
                         </a>
@@ -268,7 +268,7 @@ export function ContactPage() {
                     <form onSubmit={submitRequest} noValidate className="space-y-6">
                       <div>
                         <h2 className="text-2xl font-bold text-white">{t.contactPage.requestForm.title}</h2>
-                        <p className="mt-1.5 text-sm text-[#94A3B8]">{t.contactPage.requestForm.subtitle}</p>
+                        <p className="mt-1.5 text-sm text-[#A7B4D1]">{t.contactPage.requestForm.subtitle}</p>
                       </div>
 
                       {reqServerError && (
@@ -280,8 +280,8 @@ export function ContactPage() {
 
                       <div className="grid gap-5 sm:grid-cols-2">
                         <div>
-                          <label htmlFor="req-name" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
-                            {t.contactPage.requestForm.customerName} <span className="text-[#06B6D4]">*</span>
+                          <label htmlFor="req-name" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
+                            {t.contactPage.requestForm.customerName} <span className="text-[#2F6BFF]">*</span>
                           </label>
                           <input
                             id="req-name"
@@ -297,8 +297,8 @@ export function ContactPage() {
                         </div>
 
                         <div>
-                          <label htmlFor="req-phone" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
-                            {t.contactPage.requestForm.phone} <span className="text-[#06B6D4]">*</span>
+                          <label htmlFor="req-phone" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
+                            {t.contactPage.requestForm.phone} <span className="text-[#2F6BFF]">*</span>
                           </label>
                           <input
                             id="req-phone"
@@ -315,8 +315,8 @@ export function ContactPage() {
 
                       <div className="grid gap-5 sm:grid-cols-2">
                         <div>
-                          <label htmlFor="req-email" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
-                            {t.contactPage.requestForm.email} <span className="text-[#06B6D4]">*</span>
+                          <label htmlFor="req-email" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
+                            {t.contactPage.requestForm.email} <span className="text-[#2F6BFF]">*</span>
                           </label>
                           <input
                             id="req-email"
@@ -331,8 +331,8 @@ export function ContactPage() {
                         </div>
 
                         <div>
-                          <label htmlFor="req-service" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
-                            {t.contactPage.requestForm.service} <span className="text-[#06B6D4]">*</span>
+                          <label htmlFor="req-service" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
+                            {t.contactPage.requestForm.service} <span className="text-[#2F6BFF]">*</span>
                           </label>
                           <select
                             id="req-service"
@@ -340,19 +340,19 @@ export function ContactPage() {
                             onChange={(e) => setReqForm((p) => ({ ...p, serviceSlug: e.target.value }))}
                             className="aurora-input"
                           >
-                            <option value="" className="bg-[#080F1F]">
+                            <option value="" className="bg-[#050A16]">
                               {t.contactPage.requestForm.servicePlaceholder}
                             </option>
-                            <optgroup label={t.nav.software} className="bg-[#080F1F] text-[#93C5FD]">
+                            <optgroup label={t.nav.software} className="bg-[#050A16] text-[#A9C4FF]">
                               {softwareServices.map((s) => (
-                                <option key={s.slug} value={s.slug} className="bg-[#080F1F] text-white">
+                                <option key={s.slug} value={s.slug} className="bg-[#050A16] text-white">
                                   {pick(s, 'title')}
                                 </option>
                               ))}
                             </optgroup>
-                            <optgroup label={t.nav.accounting} className="bg-[#080F1F] text-[#67E8F9]">
+                            <optgroup label={t.nav.accounting} className="bg-[#050A16] text-[#8FB4FF]">
                               {accountingServices.map((s) => (
-                                <option key={s.slug} value={s.slug} className="bg-[#080F1F] text-white">
+                                <option key={s.slug} value={s.slug} className="bg-[#050A16] text-white">
                                   {pick(s, 'title')}
                                 </option>
                               ))}
@@ -365,8 +365,8 @@ export function ContactPage() {
                       </div>
 
                       <div>
-                        <label htmlFor="req-desc" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
-                          {t.contactPage.requestForm.description} <span className="text-[#06B6D4]">*</span>
+                        <label htmlFor="req-desc" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
+                          {t.contactPage.requestForm.description} <span className="text-[#2F6BFF]">*</span>
                         </label>
                         <textarea
                           id="req-desc"
@@ -382,9 +382,9 @@ export function ContactPage() {
                       </div>
 
                       <div>
-                        <label htmlFor="req-password" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
+                        <label htmlFor="req-password" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
                           {t.contactPage.requestForm.password}{' '}
-                          <span className="text-xs font-normal text-[#64748B]">({t.common.optional})</span>
+                          <span className="text-xs font-normal text-[#7C8CB0]">({t.common.optional})</span>
                         </label>
                         <input
                           id="req-password"
@@ -396,14 +396,14 @@ export function ContactPage() {
                           className="aurora-input"
                           dir="ltr"
                         />
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">{t.contactPage.requestForm.passwordHint}</p>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#7C8CB0]">{t.contactPage.requestForm.passwordHint}</p>
                       </div>
 
                       <div className="grid gap-5 sm:grid-cols-2">
                         <div>
-                          <label htmlFor="req-budget" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
+                          <label htmlFor="req-budget" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
                             {t.contactPage.requestForm.budget}{' '}
-                            <span className="text-xs font-normal text-[#64748B]">({t.common.optional})</span>
+                            <span className="text-xs font-normal text-[#7C8CB0]">({t.common.optional})</span>
                           </label>
                           <input
                             id="req-budget"
@@ -416,7 +416,7 @@ export function ContactPage() {
                         </div>
 
                         <div>
-                          <span className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
+                          <span className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
                             {t.contactPage.requestForm.preferredMethod}
                           </span>
                           <div className="grid grid-cols-3 gap-2">
@@ -429,8 +429,8 @@ export function ContactPage() {
                                   onClick={() => setReqForm((p) => ({ ...p, preferredMethod: method }))}
                                   className={`rounded-xl border px-2 py-2.5 text-xs font-semibold transition-colors focus-ring ${
                                     active
-                                      ? 'border-[#06B6D4] bg-[#06B6D4]/20 text-white'
-                                      : 'border-white/15 bg-[#080F1F]/60 text-[#94A3B8] hover:text-white'
+                                      ? 'border-[#2F6BFF] bg-[#2F6BFF]/20 text-white'
+                                      : 'border-white/15 bg-[#050A16]/60 text-[#A7B4D1] hover:text-white'
                                   }`}
                                 >
                                   {t.contactPage.requestForm.methods[method]}
@@ -459,7 +459,7 @@ export function ContactPage() {
                       <CheckCircle2 className="h-8 w-8" />
                     </div>
                     <h2 className="mt-5 text-2xl font-bold text-white">{t.contactPage.messageForm.successTitle}</h2>
-                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#94A3B8]">
+                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#A7B4D1]">
                       {t.contactPage.messageForm.successDesc}
                     </p>
                     <button
@@ -474,7 +474,7 @@ export function ContactPage() {
                   <form onSubmit={submitMessage} noValidate className="space-y-6">
                     <div>
                       <h2 className="text-2xl font-bold text-white">{t.contactPage.messageForm.title}</h2>
-                      <p className="mt-1.5 text-sm text-[#94A3B8]">{t.contactPage.messageForm.subtitle}</p>
+                      <p className="mt-1.5 text-sm text-[#A7B4D1]">{t.contactPage.messageForm.subtitle}</p>
                     </div>
 
                     {msgServerError && (
@@ -486,8 +486,8 @@ export function ContactPage() {
 
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
-                        <label htmlFor="msg-name" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
-                          {t.contactPage.messageForm.name} <span className="text-[#06B6D4]">*</span>
+                        <label htmlFor="msg-name" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
+                          {t.contactPage.messageForm.name} <span className="text-[#2F6BFF]">*</span>
                         </label>
                         <input
                           id="msg-name"
@@ -501,8 +501,8 @@ export function ContactPage() {
                       </div>
 
                       <div>
-                        <label htmlFor="msg-email" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
-                          {t.contactPage.messageForm.email} <span className="text-[#06B6D4]">*</span>
+                        <label htmlFor="msg-email" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
+                          {t.contactPage.messageForm.email} <span className="text-[#2F6BFF]">*</span>
                         </label>
                         <input
                           id="msg-email"
@@ -519,9 +519,9 @@ export function ContactPage() {
 
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
-                        <label htmlFor="msg-phone" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
+                        <label htmlFor="msg-phone" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
                           {t.contactPage.messageForm.phone}{' '}
-                          <span className="text-xs font-normal text-[#64748B]">({t.common.optional})</span>
+                          <span className="text-xs font-normal text-[#7C8CB0]">({t.common.optional})</span>
                         </label>
                         <input
                           id="msg-phone"
@@ -535,8 +535,8 @@ export function ContactPage() {
                       </div>
 
                       <div>
-                        <label htmlFor="msg-subject" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
-                          {t.contactPage.messageForm.subject} <span className="text-[#06B6D4]">*</span>
+                        <label htmlFor="msg-subject" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
+                          {t.contactPage.messageForm.subject} <span className="text-[#2F6BFF]">*</span>
                         </label>
                         <input
                           id="msg-subject"
@@ -551,8 +551,8 @@ export function ContactPage() {
                     </div>
 
                     <div>
-                      <label htmlFor="msg-body" className="mb-1.5 block text-sm font-medium text-[#E2E8F0]">
-                        {t.contactPage.messageForm.message} <span className="text-[#06B6D4]">*</span>
+                      <label htmlFor="msg-body" className="mb-1.5 block text-sm font-medium text-[#EAF0FA]">
+                        {t.contactPage.messageForm.message} <span className="text-[#2F6BFF]">*</span>
                       </label>
                       <textarea
                         id="msg-body"
@@ -588,12 +588,12 @@ export function ContactPage() {
                 <div className="mt-6 space-y-5">
                   {settings?.email && (
                     <div className="flex items-start gap-3.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/15 text-[#60A5FA]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2F6BFF]/15 text-[#7AA6FF]">
                         <Mail className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-medium text-[#94A3B8]">{t.contactPage.emailLabel}</p>
-                        <a href={`mailto:${settings.email}`} className="break-all text-sm font-semibold text-white hover:text-[#67E8F9]">
+                        <p className="text-xs font-medium text-[#A7B4D1]">{t.contactPage.emailLabel}</p>
+                        <a href={`mailto:${settings.email}`} className="break-all text-sm font-semibold text-white hover:text-[#8FB4FF]">
                           {settings.email}
                         </a>
                       </div>
@@ -602,20 +602,20 @@ export function ContactPage() {
 
                   {contacts.length > 0 ? (
                     <div className="flex items-start gap-3.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#06B6D4]/15 text-[#22D3EE]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2F6BFF]/15 text-[#5B8CFF]">
                         <Phone className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-medium text-[#94A3B8]">{t.contactPage.phoneLabel}</p>
+                        <p className="text-xs font-medium text-[#A7B4D1]">{t.contactPage.phoneLabel}</p>
                         <ul className="mt-1.5 space-y-2">
                           {contacts.map((c) => {
                             const digits = String(c.phone || '').replace(/[^0-9]/g, '');
                             return (
                               <li key={digits} className="text-sm leading-relaxed">
                                 <span className="font-semibold text-white">{lang === 'ar' ? c.nameAr : c.nameEn}</span>
-                                <span className="text-[#94A3B8]"> · {lang === 'ar' ? c.roleAr : c.roleEn}</span>
+                                <span className="text-[#A7B4D1]"> · {lang === 'ar' ? c.roleAr : c.roleEn}</span>
                                 <br />
-                                <a href={`tel:+${digits}`} dir="ltr" className="font-semibold text-[#67E8F9] hover:underline">
+                                <a href={`tel:+${digits}`} dir="ltr" className="font-semibold text-[#8FB4FF] hover:underline">
                                   +{digits}
                                 </a>
                                 <a
@@ -624,7 +624,7 @@ export function ContactPage() {
                                   rel="noopener noreferrer"
                                   aria-label={`WhatsApp ${lang === 'ar' ? c.nameAr : c.nameEn}`}
                                   title={`WhatsApp ${lang === 'ar' ? c.nameAr : c.nameEn}`}
-                                  className="ms-2 inline-flex h-6 w-6 items-center justify-center rounded-md text-[#22D3EE] transition-colors hover:bg-[#22D3EE]/10 hover:text-[#67E8F9]"
+                                  className="ms-2 inline-flex h-6 w-6 items-center justify-center rounded-md text-[#5B8CFF] transition-colors hover:bg-[#5B8CFF]/10 hover:text-[#8FB4FF]"
                                 >
                                   <WhatsAppIcon className="h-4 w-4" />
                                 </a>
@@ -636,12 +636,12 @@ export function ContactPage() {
                     </div>
                   ) : settings?.phone ? (
                     <div className="flex items-start gap-3.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#06B6D4]/15 text-[#22D3EE]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2F6BFF]/15 text-[#5B8CFF]">
                         <Phone className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-xs font-medium text-[#94A3B8]">{t.contactPage.phoneLabel}</p>
-                        <a href={`tel:${settings.phone}`} dir="ltr" className="text-sm font-semibold text-white hover:text-[#67E8F9]">
+                        <p className="text-xs font-medium text-[#A7B4D1]">{t.contactPage.phoneLabel}</p>
+                        <a href={`tel:${settings.phone}`} dir="ltr" className="text-sm font-semibold text-white hover:text-[#8FB4FF]">
                           {settings.phone}
                         </a>
                       </div>
@@ -650,11 +650,11 @@ export function ContactPage() {
 
                   {address && (
                     <div className="flex items-start gap-3.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/15 text-[#60A5FA]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2F6BFF]/15 text-[#7AA6FF]">
                         <MapPin className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-xs font-medium text-[#94A3B8]">{t.contactPage.addressLabel}</p>
+                        <p className="text-xs font-medium text-[#A7B4D1]">{t.contactPage.addressLabel}</p>
                         <p className="text-sm font-semibold text-white">{address}</p>
                       </div>
                     </div>
@@ -662,18 +662,18 @@ export function ContactPage() {
 
                   {workingHours && (
                     <div className="flex items-start gap-3.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#06B6D4]/15 text-[#22D3EE]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2F6BFF]/15 text-[#5B8CFF]">
                         <Clock className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-xs font-medium text-[#94A3B8]">{t.contactPage.hoursLabel}</p>
+                        <p className="text-xs font-medium text-[#A7B4D1]">{t.contactPage.hoursLabel}</p>
                         <p className="text-sm font-semibold text-white">{workingHours}</p>
                       </div>
                     </div>
                   )}
 
                   {!settings?.email && !settings?.phone && contacts.length === 0 && !address && !workingHours && (
-                    <p className="rounded-xl border border-white/10 bg-[#080F1F]/60 p-4 text-xs leading-relaxed text-[#94A3B8]">
+                    <p className="rounded-xl border border-white/10 bg-[#050A16]/60 p-4 text-xs leading-relaxed text-[#A7B4D1]">
                       {t.contactPage.infoNotSet}
                     </p>
                   )}

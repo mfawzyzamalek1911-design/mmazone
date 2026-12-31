@@ -16,15 +16,15 @@ export function Footer() {
   const address = lang === 'ar' ? settings?.addressAr : settings?.addressEn;
 
   return (
-    <footer className="relative mt-24 border-t border-white/10 bg-[#060B18]/90 backdrop-blur-xl">
+    <footer className="relative mt-24 border-t border-white/10 bg-[#04070F]/90 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link to="/" className="inline-block focus-ring rounded-xl">
               <MmaZoneLogo />
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#94A3B8]">{t.footer.desc}</p>
-            <p className="mt-4 text-xs font-medium tracking-wide text-[#67E8F9]">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#A7B4D1]">{t.footer.desc}</p>
+            <p className="mt-4 text-xs font-medium tracking-wide text-[#8FB4FF]">
               {lang === 'ar' ? settings?.taglineAr : settings?.taglineEn}
             </p>
           </div>
@@ -32,7 +32,7 @@ export function Footer() {
           <div className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
             <div>
               <h3 className="text-sm font-semibold text-white">{t.footer.companyHeading}</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#94A3B8]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#A7B4D1]">
                 <li>
                   <Link to="/about" className="transition-colors hover:text-white">
                     {t.nav.about}
@@ -54,7 +54,7 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/contact?tab=request" className="transition-colors hover:text-[#67E8F9]">
+                  <Link to="/contact?tab=request" className="transition-colors hover:text-[#8FB4FF]">
                     {t.footer.directRequest}
                   </Link>
                 </li>
@@ -63,7 +63,7 @@ export function Footer() {
 
             <div>
               <h3 className="text-sm font-semibold text-white">{t.footer.servicesHeading}</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#94A3B8]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#A7B4D1]">
                 {softwarePreview.map((s) => (
                   <li key={s.slug}>
                     <Link to={`/services/${s.slug}`} className="transition-colors hover:text-white">
@@ -83,10 +83,10 @@ export function Footer() {
 
             <div>
               <h3 className="text-sm font-semibold text-white">{t.footer.contactHeading}</h3>
-              <ul className="mt-4 space-y-3 text-sm text-[#94A3B8]">
+              <ul className="mt-4 space-y-3 text-sm text-[#A7B4D1]">
                 {settings?.email && (
                   <li className="flex items-start gap-2.5">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6BFF]" />
                     <a href={`mailto:${settings.email}`} className="break-all transition-colors hover:text-white">
                       {settings.email}
                     </a>
@@ -94,14 +94,14 @@ export function Footer() {
                 )}
                 {footerContacts.length > 0 ? (
                   <li className="flex items-start gap-2.5">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6BFF]" />
                     <ul className="space-y-2">
                       {footerContacts.map((c) => {
                         const digits = String(c.phone || '').replace(/[^0-9]/g, '');
                         const who = lang === 'ar' ? c.nameAr : c.nameEn;
                         return (
                           <li key={digits} className="leading-relaxed">
-                            <span className="block text-xs text-[#94A3B8]">{who}</span>
+                            <span className="block text-xs text-[#A7B4D1]">{who}</span>
                             <a href={`tel:+${digits}`} dir="ltr" className="transition-colors hover:text-white">
                               +{digits}
                             </a>
@@ -111,7 +111,7 @@ export function Footer() {
                               rel="noopener noreferrer"
                               aria-label={`WhatsApp ${who}`}
                               title={`WhatsApp ${who}`}
-                              className="ms-2 inline-flex h-5 w-5 translate-y-0.5 items-center justify-center rounded text-[#22D3EE] transition-colors hover:text-[#67E8F9]"
+                              className="ms-2 inline-flex h-5 w-5 translate-y-0.5 items-center justify-center rounded text-[#5B8CFF] transition-colors hover:text-[#8FB4FF]"
                             >
                               <WhatsAppIcon className="h-3.5 w-3.5" />
                             </a>
@@ -122,7 +122,7 @@ export function Footer() {
                   </li>
                 ) : settings?.phone ? (
                   <li className="flex items-start gap-2.5">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6BFF]" />
                     <a href={`tel:${settings.phone}`} dir="ltr" className="transition-colors hover:text-white">
                       {settings.phone}
                     </a>
@@ -130,19 +130,19 @@ export function Footer() {
                 ) : null}
                 {address && (
                   <li className="flex items-start gap-2.5">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6BFF]" />
                     <span>{address}</span>
                   </li>
                 )}
                 {!settings?.email && !settings?.phone && !address && (
-                  <li className="text-xs leading-relaxed text-[#64748B]">{t.contactPage.infoNotSet}</li>
+                  <li className="text-xs leading-relaxed text-[#7C8CB0]">{t.contactPage.infoNotSet}</li>
                 )}
                 <li className="pt-2">
                   <Link
                     to="/admin"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#2563EB]/50 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#D5DEF0] transition-colors hover:border-[#2F6BFF]/50 hover:text-white"
                   >
-                    <Lock className="h-3.5 w-3.5 text-[#60A5FA]" />
+                    <Lock className="h-3.5 w-3.5 text-[#7AA6FF]" />
                     <span>{t.footer.adminPortal}</span>
                   </Link>
                 </li>
@@ -151,7 +151,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#64748B] sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#7C8CB0] sm:flex-row sm:items-center">
           <p>
             © {year} {settings?.companyName || 'MMA Zone'}. {t.common.copyright}
           </p>

@@ -8,7 +8,7 @@ export function ProjectCard({ project }) {
 
   return (
     <article className="aurora-panel aurora-panel-hover group flex h-full flex-col overflow-hidden rounded-2xl">
-      <Link to={`/projects/${project.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-[#0D1629] focus-ring">
+      <Link to={`/projects/${project.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-[#081020] focus-ring">
         {project.imageUrl ? (
           <img
             src={project.imageUrl}
@@ -17,23 +17,23 @@ export function ProjectCard({ project }) {
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2563EB]/20 via-[#101B30] to-[#06B6D4]/20">
-            <FolderKanban className="h-12 w-12 text-[#60A5FA]/70" />
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2F6BFF]/20 via-[#0B1630] to-[#2F6BFF]/20">
+            <FolderKanban className="h-12 w-12 text-[#7AA6FF]/70" />
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080F1F]/80 via-transparent to-transparent" />
-        <span className="absolute start-4 top-4 rounded-full border border-white/15 bg-[#080F1F]/75 px-3 py-1 text-xs font-medium text-[#E2E8F0] backdrop-blur-md">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050A16]/80 via-transparent to-transparent" />
+        <span className="absolute start-4 top-4 rounded-full border border-white/15 bg-[#050A16]/75 px-3 py-1 text-xs font-medium text-[#EAF0FA] backdrop-blur-md">
           {pick(project, 'categoryLabel')}
         </span>
       </Link>
 
       <div className="flex flex-1 flex-col p-6">
         <Link to={`/projects/${project.slug}`} className="focus-ring">
-          <h3 className="text-lg font-bold text-white transition-colors group-hover:text-[#67E8F9]">
+          <h3 className="text-lg font-bold text-white transition-colors group-hover:text-[#8FB4FF]">
             {pick(project, 'title')}
           </h3>
         </Link>
-        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#94A3B8] line-clamp-3">
+        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#A7B4D1] line-clamp-3">
           {pick(project, 'summary')}
         </p>
 
@@ -42,7 +42,7 @@ export function ProjectCard({ project }) {
             {project.technologies.slice(0, 4).map((tech) => (
               <span
                 key={tech}
-                className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-[#CBD5E1]"
+                className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-[#D5DEF0]"
               >
                 {tech}
               </span>
@@ -53,7 +53,7 @@ export function ProjectCard({ project }) {
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
           <Link
             to={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#60A5FA] transition-colors hover:text-[#22D3EE]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7AA6FF] transition-colors hover:text-[#5B8CFF]"
           >
             <span>{t.common.viewDetails}</span>
             <Arrow className="h-4 w-4" />
@@ -64,7 +64,7 @@ export function ProjectCard({ project }) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D5DEF0] transition-colors hover:text-white"
             >
               <span>{t.common.liveDemo}</span>
               <ExternalLink className="h-3.5 w-3.5" />

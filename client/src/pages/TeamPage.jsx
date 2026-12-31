@@ -36,14 +36,14 @@ export function TeamPage() {
       <section className="pb-16 pt-14 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/40 bg-[#2563EB]/15 px-3.5 py-1 text-xs font-semibold text-[#93C5FD]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 px-3.5 py-1 text-xs font-semibold text-[#A9C4FF]">
               <Users className="h-3.5 w-3.5" />
               <span>{t.teamPage.badge}</span>
             </span>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               <span className="aurora-gradient-text">{t.teamPage.title}</span>
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-[#A7B4D1] sm:text-lg">
               {t.teamPage.subtitle}
             </p>
           </FadeInSection>
@@ -68,7 +68,7 @@ export function TeamPage() {
                 {members.map((member) => (
                   <StaggerItem key={member.id}>
                     <article className="aurora-panel aurora-panel-hover flex h-full flex-col overflow-hidden rounded-2xl">
-                      <div className="aspect-[4/3] w-full bg-[#0D1629]">
+                      <div className="aspect-[4/3] w-full bg-[#081020]">
                         {member.imageUrl ? (
                           <img
                             src={member.imageUrl}
@@ -77,16 +77,16 @@ export function TeamPage() {
                             className="h-full w-full object-cover object-top"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2563EB]/20 to-[#06B6D4]/20">
-                            <Users className="h-14 w-14 text-[#60A5FA]/70" />
+                          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2F6BFF]/20 to-[#2F6BFF]/20">
+                            <Users className="h-14 w-14 text-[#7AA6FF]/70" />
                           </div>
                         )}
                       </div>
                       <div className="flex flex-1 flex-col p-6">
                         <h2 className="text-lg font-bold text-white">{pick(member, 'name')}</h2>
-                        <p className="mt-1 text-sm font-medium text-[#22D3EE]">{pick(member, 'role')}</p>
+                        <p className="mt-1 text-sm font-medium text-[#5B8CFF]">{pick(member, 'role')}</p>
                         {pick(member, 'bio') && (
-                          <p className="mt-3 flex-1 text-sm leading-relaxed text-[#94A3B8]">
+                          <p className="mt-3 flex-1 text-sm leading-relaxed text-[#A7B4D1]">
                             {pick(member, 'bio')}
                           </p>
                         )}
@@ -95,9 +95,9 @@ export function TeamPage() {
                             {member.email && (
                               <a
                                 href={`mailto:${member.email}`}
-                                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white"
+                                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D5DEF0] hover:text-white"
                               >
-                                <Mail className="h-3.5 w-3.5 text-[#06B6D4]" />
+                                <Mail className="h-3.5 w-3.5 text-[#2F6BFF]" />
                                 <span>{t.teamPage.emailLabel}</span>
                               </a>
                             )}
@@ -106,9 +106,9 @@ export function TeamPage() {
                                 href={member.linkedinUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white"
+                                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D5DEF0] hover:text-white"
                               >
-                                <Linkedin className="h-3.5 w-3.5 text-[#60A5FA]" />
+                                <Linkedin className="h-3.5 w-3.5 text-[#7AA6FF]" />
                                 <span>{t.teamPage.linkedinLabel}</span>
                               </a>
                             )}
