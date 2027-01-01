@@ -1,19 +1,11 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import rateLimit from 'express-rate-limit';
 import { prisma } from '../lib/prisma.js';
 import { changePasswordSchema, loginSchema } from '../lib/validation.js';
 import { requireAuth, signToken } from '../middleware/auth.js';
+import { accountLockout, clearLoginFailures, loginIpLimiter, recordLoginFailure } from '../lib/loginGuard.js';
 
 const router = Router();
-
-const loginLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Too many login attempts. Please try again in 15 minutes.' },
-});
 
 const cookieOptions = {
   httpOnly: true,
@@ -22,20 +14,24 @@ const cookieOptions = {
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
 
-router.post('/login', loginLimiter, async (req, res, next) => {
+router.post('/login', loginIpLimiter, accountLockout, async (req, res, next) => {
   try {
     const data = loginSchema.parse(req.body);
     const email = data.email.toLowerCase();
 
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user) {
+      recordLoginFailure(email);
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
 
     const valid = await bcrypt.compare(data.password, user.passwordHash);
     if (!valid) {
+      recordLoginFailure(email);
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
+
+    clearLoginFailures(email);
 
     const token = signToken(user);
     res.cookie('mmazone_token', token, cookieOptions);

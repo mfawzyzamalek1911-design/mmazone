@@ -1,19 +1,11 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import rateLimit from 'express-rate-limit';
 import { prisma } from '../lib/prisma.js';
 import { clientLoginSchema } from '../lib/validation.js';
 import { requireClient, signClientToken } from '../middleware/auth.js';
+import { accountLockout, clearLoginFailures, loginIpLimiter, recordLoginFailure } from '../lib/loginGuard.js';
 
 const router = Router();
-
-const loginLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 20,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Too many attempts. Please try again in 15 minutes.' },
-});
 
 // Client-facing status wording, mapped from the admin's status set.
 const CLIENT_STATUS = {
@@ -25,14 +17,21 @@ const CLIENT_STATUS = {
   CLOSED: 'DONE',
 };
 
-router.post('/login', loginLimiter, async (req, res, next) => {
+router.post('/login', loginIpLimiter, accountLockout, async (req, res, next) => {
   try {
     const data = clientLoginSchema.parse(req.body);
     const email = data.email.toLowerCase();
     const client = await prisma.client.findUnique({ where: { email } });
-    if (!client) return res.status(401).json({ error: 'Invalid email or password.' });
+    if (!client) {
+      recordLoginFailure(email);
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
     const valid = await bcrypt.compare(data.password, client.passwordHash);
-    if (!valid) return res.status(401).json({ error: 'Invalid email or password.' });
+    if (!valid) {
+      recordLoginFailure(email);
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
+    clearLoginFailures(email);
     res.json({
       token: signClientToken(client),
       client: { id: client.id, name: client.name, email: client.email },
