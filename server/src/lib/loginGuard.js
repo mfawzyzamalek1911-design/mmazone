@@ -16,12 +16,30 @@ const WINDOW_MS = 15 * 60 * 1000;
 const MAX_IP_FAILURES = 10;
 const MAX_ACCOUNT_FAILURES = 5;
 
+// The client address, taken from the proxy headers rather than req.ip: behind
+// Vercel's rewrite the hop count can vary, which would otherwise split one
+// visitor across several counters. Vercel sets x-real-ip to the connecting
+// address and puts it first in x-forwarded-for. IPv6 keys collapse to the /64
+// so a single host cannot rotate addresses inside its own block.
+function clientKey(req) {
+  const real = req.headers['x-real-ip'];
+  const forwarded = req.headers['x-forwarded-for'];
+  let ip =
+    (typeof real === 'string' && real.trim()) ||
+    (typeof forwarded === 'string' && forwarded.split(',')[0].trim()) ||
+    req.ip ||
+    'unknown';
+  if (ip.includes(':')) ip = `${ip.split(':').slice(0, 4).join(':')}::/64`;
+  return ip;
+}
+
 export const loginIpLimiter = rateLimit({
   windowMs: WINDOW_MS,
   max: MAX_IP_FAILURES,
   standardHeaders: true,
   legacyHeaders: false,
   skipSuccessfulRequests: true,
+  keyGenerator: clientKey,
   message: { error: 'Too many login attempts. Please try again in 15 minutes.' },
 });
 
