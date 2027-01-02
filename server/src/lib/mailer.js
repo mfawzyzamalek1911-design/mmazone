@@ -182,4 +182,81 @@ export async function notifyServiceRequest({ request, service, category }) {
   return { channel: 'email', delivered: false, reason: result.reason, to: recipients, error: result.message };
 }
 
+
+// Automatic acknowledgement to the customer who submitted the form, so the
+// first reply comes from the site instead of waiting for a manual email.
+// Resend only delivers to arbitrary recipients once a domain is verified
+// (onboarding@resend.dev is restricted to the account owner), so this stays off
+// until MAIL_CUSTOMER_ACK=on and MAIL_FROM points at a verified domain.
+export function customerAckReady() {
+  const from = process.env.MAIL_FROM || '';
+  const flag = (process.env.MAIL_CUSTOMER_ACK || '').toLowerCase();
+  return flag === 'on' && Boolean(from) && !from.includes('resend.dev');
+}
+
+function buildCustomerAckText({ request, service }) {
+  const ref = formatRef(request.refNo) || request.id;
+  return [
+    `${request.customerName}، أهلاً بك في MMA Zone.`,
+    '',
+    'وصلنا طلبك وسجّلناه، وهذا تأكيد الاستلام:',
+    `رقم الطلب: ${ref}`,
+    `الخدمة: ${request.serviceName}${service ? ` (${service.slug})` : ''}`,
+    `الوقت: ${formatWhen(request.createdAt)} (توقيت القاهرة)`,
+    '',
+    'هنراجع الطلب ونرد عليك خلال يوم عمل واحد على هذا الإيميل أو على رقم الموبايل اللي كتبته.',
+    'لو حابب تضيف أي تفاصيل، رد على الإيميل ده وهيوصلنا مباشرة.',
+    '',
+    'MMA Zone — Technology & Business Solutions',
+    'كابيتال مول، خلف المحكمة، التجمع الخامس، القاهرة الجديدة، القاهرة',
+  ].join('\n');
+}
+
+function buildCustomerAckHtml({ request, service }) {
+  const ref = formatRef(request.refNo) || request.id;
+  const row = (k, v) =>
+    `<tr><td style="padding:6px 12px;color:#5e88b8;font-size:13px;white-space:nowrap">${k}</td><td style="padding:6px 12px;color:#0f172a;font-size:14px">${v}</td></tr>`;
+  return `<div dir="rtl" style="font-family:Segoe UI,Tahoma,Arial,sans-serif;background:#eef4fc;padding:24px">
+  <div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #dbe6f5;border-radius:12px;overflow:hidden">
+    <div style="background:#0D3058;color:#ffffff;padding:18px 20px">
+      <div style="font-size:18px;font-weight:700">تم استلام طلبك</div>
+      <div style="font-size:13px;color:#b9d3f5;margin-top:4px">MMA Zone — Technology &amp; Business Solutions</div>
+    </div>
+    <div style="padding:18px 20px 4px;font-size:14px;color:#0f172a;line-height:1.7">
+      ${request.customerName}، أهلاً بك. وصلنا طلبك وسجّلناه، وهذا تأكيد الاستلام.
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-top:8px">
+      ${row('رقم الطلب', `<span dir="ltr" style="font-weight:700">${ref}</span>`)}
+      ${row('الخدمة', request.serviceName)}
+      ${row('الوقت', `${formatWhen(request.createdAt)} (توقيت القاهرة)`)}
+    </table>
+    <div style="padding:8px 20px 20px;font-size:14px;color:#334155;line-height:1.8">
+      هنراجع الطلب ونرد عليك خلال يوم عمل واحد على هذا الإيميل أو على رقم الموبايل اللي كتبته.<br/>
+      لو حابب تضيف أي تفاصيل، رد على الإيميل ده وهيوصلنا مباشرة.
+      <div style="margin-top:14px;font-size:12px;color:#64748b">MMA Zone — كابيتال مول، خلف المحكمة، التجمع الخامس، القاهرة الجديدة، القاهرة</div>
+    </div>
+  </div>
+</div>`;
+}
+
+export async function sendCustomerAck({ request, service }) {
+  if (!customerAckReady()) return { attempted: false, sent: false, reason: 'not_configured' };
+  if (!request.email) return { attempted: false, sent: false, reason: 'no_customer_email' };
+  const ref = formatRef(request.refNo) || request.id;
+  const subject = `[MMA Zone] تأكيد استلام طلبك ${ref}`;
+  const result = await sendEmail({
+    to: request.email,
+    subject,
+    text: buildCustomerAckText({ request, service }),
+    html: buildCustomerAckHtml({ request, service }),
+    replyTo: parseList(process.env.MAIL_TO_SOFTWARE)[0],
+  });
+  if (result.ok) {
+    console.log(`[mail] customer ack ${ref} sent to ${request.email} (id ${result.id})`);
+    return { attempted: true, sent: true };
+  }
+  console.error(`[mail] customer ack ${ref} failed: ${result.reason} ${result.message || ''}`);
+  return { attempted: true, sent: false, reason: result.reason };
+}
+
 export { sendEmail };

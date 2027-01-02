@@ -4,7 +4,7 @@ import { signClientToken } from '../middleware/auth.js';
 import rateLimit from 'express-rate-limit';
 import { prisma } from '../lib/prisma.js';
 import { contactMessageSchema, serviceRequestSchema } from '../lib/validation.js';
-import { notifyServiceRequest } from '../lib/mailer.js';
+import { notifyServiceRequest, sendCustomerAck } from '../lib/mailer.js';
 
 const router = Router();
 
@@ -245,10 +245,22 @@ router.post('/service-requests', formLimiter, async (req, res, next) => {
       category,
     });
 
+    const customerAck = await sendCustomerAck({
+      request: {
+        ...request,
+        customerName: data.customerName,
+        phone: data.phone,
+        email: data.email,
+        description: data.description,
+      },
+      service,
+    });
+
     res.status(201).json({
       message: 'Your service request has been submitted successfully.',
       request,
       routedTo: category,
+      customerAck,
       notified: notified.delivered,
       notifyChannel: notified.channel,
       notifyReason: notified.reason || null,

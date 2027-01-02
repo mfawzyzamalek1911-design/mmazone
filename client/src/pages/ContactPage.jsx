@@ -248,6 +248,11 @@ export function ContactPage() {
                         <span className="text-[#AEC8E6]">{t.contactPage.requestForm.referenceLabel}: </span>
                         <span className="font-mono font-semibold text-[#8FC3FF]">{reqSuccess.refNo ? `#${String(reqSuccess.refNo).padStart(4, '0')}` : reqSuccess.id}</span>
                       </div>
+                      {reqSuccess.customerAck?.sent && (
+                        <p className="mt-3 max-w-md text-xs leading-relaxed text-[#8FC3FF]">
+                          {t.contactPage.requestForm.ackSent}
+                        </p>
+                      )}
                       {reqSuccess.clientToken || reqSuccess.client ? (
                         <a
                           href="/account"
