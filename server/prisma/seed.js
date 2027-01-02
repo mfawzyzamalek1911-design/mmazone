@@ -495,8 +495,8 @@ async function main() {
     email: 'mfawzyzamalek1911@gmail.com',
     phone: '+201004995155',
     whatsapp: '+201004995155',
-    addressEn: 'Kafr El-Sheikh, Egypt',
-    addressAr: 'كفر الشيخ، مصر',
+    addressEn: 'Capital Mall, behind the Court, Fifth Settlement, New Cairo, Cairo, Egypt',
+    addressAr: 'كابيتال مول، خلف المحكمة، التجمع الخامس، القاهرة الجديدة، القاهرة',
   };
 
   await prisma.siteSetting.upsert({

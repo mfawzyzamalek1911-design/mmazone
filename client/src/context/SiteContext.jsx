@@ -16,8 +16,8 @@ const defaultSettings = {
     'تقدم MMA Zone خدمات تطوير البرمجيات والمحاسبة الاحترافية لدعم الشركات الحديثة.',
   email: 'mfawzyzamalek1911@gmail.com',
   phone: '+201004995155',
-  addressEn: 'Kafr El-Sheikh, Egypt',
-  addressAr: 'كفر الشيخ، مصر',
+  addressEn: 'Capital Mall, behind the Court, Fifth Settlement, New Cairo, Cairo, Egypt',
+  addressAr: 'كابيتال مول، خلف المحكمة، التجمع الخامس، القاهرة الجديدة، القاهرة',
   contacts: [
     { nameEn: 'Mohamed Fawzy', nameAr: 'محمد فوزي', roleEn: 'Accountant & Finance Manager', roleAr: 'محاسب ومدير مالي', phone: '+201065471234' },
     { nameEn: 'Abdelfattah Hamed', nameAr: 'عبدالفتاح حامد', roleEn: 'Accountant', roleAr: 'محاسب', phone: '+201095604095' },
